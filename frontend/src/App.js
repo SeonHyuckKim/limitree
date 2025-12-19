@@ -1,6 +1,8 @@
-import { Suspense, lazy } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import ScrollToTop from "./helpers/scroll-top";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
+import { userLoginCheck } from "./util/loginCheck";
 
 // home pages
 const HomeGridBanner = lazy(() => import("./pages/home/HomeGridBanner"));
@@ -21,8 +23,27 @@ const Compare = lazy(() => import("./pages/other/Compare"));
 const Checkout = lazy(() => import("./pages/other/Checkout"));
 const NotFound = lazy(() => import("./pages/other/NotFound"));
 
+export const UserContext = React.createContext(null);
+
+
 const App = () => {
+   const [loginStatus, setLoginStatus] = useState({
+    isLogin: false,
+    loginUser: {}
+  });
+   useEffect(() => {
+    (async () => {
+      const { isLogin, member } = userLoginCheck();
+      setLoginStatus({
+        isLogin,
+        loginUser: member
+      });
+    })();
+  }, []);
+  console.log(">>> App.jsx update")
+  console.log(">>> App.jsx loginStatus:", loginStatus);
   return (
+    <UserContext.Provider value={{ loginStatus, setLoginStatus }}>
       <Router>
         <ScrollToTop>
           <Suspense
@@ -100,6 +121,7 @@ const App = () => {
           </Suspense>
         </ScrollToTop>
       </Router>
+      </UserContext.Provider>
   );
 };
 
