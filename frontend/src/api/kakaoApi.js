@@ -1,7 +1,7 @@
 
 import { BACKEND_SERVER } from "./userApi";
 const rest_api_key = `4c35ca8aa57dce8c012fbd79aaa84c16` //REST키값 
-const redirect_uri = `http://localhost:5173/member/kakao`
+const redirect_uri = `http://localhost:3000/member/kakao`
 const auth_code_path = `https://kauth.kakao.com/oauth/authorize`
 //엑세스 토큰 얻기 
 const access_token_url = `https://kauth.kakao.com/oauth/token` //추가 

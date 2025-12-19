@@ -7,7 +7,7 @@ const KakaoLoginComponent = () => {
     const link = getKakaoLoginLink()
 
     return (
-        <Link to={link}><img height={30} width={30} src='image/kakao-talk_3669973.png' /></Link>
+        <Link to={link}>kakao</Link>
 
     )
 }

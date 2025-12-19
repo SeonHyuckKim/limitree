@@ -5,15 +5,16 @@ import Nav from "react-bootstrap/Nav";
 import SEO from "../../components/seo";
 import LayoutOne from "../../layouts/LayoutOne";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
-
+import { useTranslation } from "react-i18next";
 import * as userApi from "../../api/userApi";
 import * as ResponseStatusCode from "../../api/ResponseStatusCode";
 import * as ResponseMessage from "../../api/ResponseMessage";
 import { setCookie } from "../../util/cookieUtil";
 import { UserContext } from "../../App";
-
+import KakaoLoginComponent from "../../components/KakaoLoginComponent";
 
 const LoginRegister = () => {
+  const { t } = useTranslation();
   let { pathname } = useLocation();
     const { loginStatus, setLoginStatus } = useContext(UserContext);
   const loginFormRef = useRef();
@@ -111,8 +112,8 @@ const LoginRegister = () => {
         {/* breadcrumb */}
         <Breadcrumb 
           pages={[
-            {label: "Home", path: process.env.PUBLIC_URL + "/" },
-            {label: "Login Register", path: process.env.PUBLIC_URL + pathname }
+            {label: t("home"), path: process.env.PUBLIC_URL + "/" },
+            {label: t("Login Register"), path: process.env.PUBLIC_URL + pathname }
           ]} 
         />
         <div className="login-register-area pt-100 pb-100">
@@ -124,12 +125,12 @@ const LoginRegister = () => {
                     <Nav variant="pills" className="login-register-tab-list">
                       <Nav.Item>
                         <Nav.Link eventKey="login">
-                          <h4>Login</h4>
+                          <h4>{t("Login")}</h4>
                         </Nav.Link>
                       </Nav.Item>
                       <Nav.Item>
                         <Nav.Link eventKey="register">
-                          <h4>Register</h4>
+                          <h4>{t("Register")}</h4>
                         </Nav.Link>
                       </Nav.Item>
                     </Nav>
@@ -141,7 +142,7 @@ const LoginRegister = () => {
                               <input
                                 type="text"
                                 name="userId"
-                                placeholder="Username"
+                                placeholder={t("Username")}
                                 value={user.userId}
                                 onChange={handleChangeLoginForm}
                               />
@@ -151,7 +152,7 @@ const LoginRegister = () => {
                               <input
                                 type="password"
                                 name="password"
-                                placeholder="Password"
+                                placeholder={t("Password")}
                                  value={user.password}
                                  onChange={handleChangeLoginForm}
                               />
@@ -161,15 +162,19 @@ const LoginRegister = () => {
                               <div className="button-box">
                                 <div className="login-toggle-btn">
                                   <input type="checkbox" />
-                                  <label className="ml-10">Remember me</label>
+                                  <label className="ml-10">{t("Remember me")}</label>
                                   <Link to={process.env.PUBLIC_URL + "/"}>
-                                    Forgot Password?
+                                    {t("Forgot Password?")}
                                   </Link>
                                 </div>
                                 <button type="button"  onClick={userLoginAction}>
-                                  <span>Login</span>
+                                  <span>{t("Login")}</span>
+                                </button>
+                                <button type="button" className="kakao-button-box">
+                                 <KakaoLoginComponent />
                                 </button>
                               </div>
+                              
                             </form>
                           </div>
                         </div>
@@ -181,29 +186,30 @@ const LoginRegister = () => {
                               <input
                                 type="text"
                                 name="userId"
-                                placeholder="Username"
+                                placeholder={t("Username")}
                                 value={user.userId}
                                 onChange={handleChangeLoginForm}
                               />
                               <input
                                 type="password"
                                 name="password"
-                                placeholder="Password"
+                                placeholder={t("Password")}
                                  value={user.password}
                                  onChange={handleChangeLoginForm}
                               />
                               <input
                                 type="email"
                                  name="email"
-                                placeholder="Email"
+                                placeholder={t("Email")}
                                  value={user.email}
                                  onChange={handleChangeLoginForm}
                               />
                               <div className="button-box">
                                 <button type="button"  onClick={userWriteAction}>
-                                  <span>Register</span>
+                                  <span>{t("Register")}</span>
                                 </button>
-                              </div>
+                              </div>               
+
                             </form>
                           </div>
                         </div>
