@@ -1,15 +1,106 @@
-import React, { Fragment } from "react";
-import { Link, useLocation} from "react-router-dom"; 
+import React, { Fragment, useContext, useRef, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom"; 
 import Tab from "react-bootstrap/Tab";
 import Nav from "react-bootstrap/Nav";
 import SEO from "../../components/seo";
 import LayoutOne from "../../layouts/LayoutOne";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
 
+import * as userApi from "../../api/userApi";
+import * as ResponseStatusCode from "../../api/ResponseStatusCode";
+import * as ResponseMessage from "../../api/ResponseMessage";
+import { setCookie } from "../../util/cookieUtil";
+import { UserContext } from "../../App";
+
 
 const LoginRegister = () => {
   let { pathname } = useLocation();
+    const { loginStatus, setLoginStatus } = useContext(UserContext);
+  const loginFormRef = useRef();
+  const navigate = useNavigate();
+  const [user, setUser] = useState({
+    userId: "",
+    password: "",
+    name: "",
+    email: ""
+  });
+  const [message, setMessage] = useState({
+    id: "",
+    password: ""
+  });
+  const handleChangeLoginForm = (e) => {
+    setUser({
+      ...user,
+      [e.target.name]: e.target.value
+    });
+  };
+  const userLoginAction = async () => {
+    const f = loginFormRef.current;
+    if (f.userId.value === "") {
+      alert("사용자아이디를 입력하세요");
+      f.userId.focus();
+      return;
+    }
+    if (f.password.value === "") {
+      alert("비밀번호를 입력하세요"); 
+      f.password.focus();
+      return;
+    }
+    const responseJsonObject = await userApi.userLoginAction(user);
+    console.log("UserLoginFormPage response:", responseJsonObject);
+    switch (responseJsonObject.status) {
+      case ResponseStatusCode.LOGIN_SUCCESS:
+        setCookie("member", JSON.stringify(responseJsonObject.data), 1);
+        
+        setLoginStatus({
+          isLogin: true,
+          loginUser: responseJsonObject.data
+        });
+        navigate("/");
+        break;
+      case ResponseStatusCode.LOGIN_FAIL_NOT_FOUND_USER:
+        setMessage({
+          id: ResponseMessage.LOGIN_FAIL_NOT_FOUND_USER
+        });
+        break;
+      case ResponseStatusCode.LOGIN_FAIL_PASSWORD_MISMATCH_USER:
+        setMessage({
+          password: ResponseMessage.LOGIN_FAIL_PASSWORD_MISMATCH_USER
+        });
+        break;
+          default:
+         alert("알 수 없는 로그인 오류가 발생했습니다.");
+    }
+  }
+  const userWriteAction = async () => {
+    const f = loginFormRef.current;
+    if (f.userId.value === "") {
+      alert("사용자 아이디를 입력하세요");
+      f.userId.focus();
+      return;
+    }
+    if (f.password.value === "") {
+      alert("비밀번호를 입력하십시요.");
+      f.password.focus();
+      return;
+    }
+    if (f.email.value === "") {
+      alert("이메일 주소를 입력하십시요.");
+      f.email.focus();
+      return;
+    }
+    const responseJsonObject = await userApi.userWriteAction(user);
+    console.log(">>> UserWriteFormPage response:", responseJsonObject);
+    switch (responseJsonObject.status) {
+      case ResponseStatusCode.CREATED_USER:
+        navigate(`/`) 
+        break;
+      case ResponseStatusCode.CREATE_FAIL_EXISTED_USER:
+        setMessage(ResponseMessage.CREATE_FAIL_EXISTED_USER);
+        break; 
+    }
 
+  }
   return (
     <Fragment>
       <SEO
@@ -46,17 +137,27 @@ const LoginRegister = () => {
                       <Tab.Pane eventKey="login">
                         <div className="login-form-container">
                           <div className="login-register-form">
-                            <form>
+                            <form ref={loginFormRef}  >
                               <input
                                 type="text"
-                                name="user-name"
+                                name="userId"
                                 placeholder="Username"
+                                value={user.userId}
+                                onChange={handleChangeLoginForm}
                               />
+                              <font color="red" id="idMessage">
+                              {message.id}
+                              </font>
                               <input
                                 type="password"
-                                name="user-password"
+                                name="password"
                                 placeholder="Password"
+                                 value={user.password}
+                                 onChange={handleChangeLoginForm}
                               />
+                              <font color="red" id="passwordMessage">
+                              {message.password}
+                              </font>
                               <div className="button-box">
                                 <div className="login-toggle-btn">
                                   <input type="checkbox" />
@@ -65,7 +166,7 @@ const LoginRegister = () => {
                                     Forgot Password?
                                   </Link>
                                 </div>
-                                <button type="submit">
+                                <button type="button"  onClick={userLoginAction}>
                                   <span>Login</span>
                                 </button>
                               </div>
@@ -76,24 +177,30 @@ const LoginRegister = () => {
                       <Tab.Pane eventKey="register">
                         <div className="login-form-container">
                           <div className="login-register-form">
-                            <form>
+                            <form ref={loginFormRef}>
                               <input
                                 type="text"
-                                name="user-name"
+                                name="userId"
                                 placeholder="Username"
+                                value={user.userId}
+                                onChange={handleChangeLoginForm}
                               />
                               <input
                                 type="password"
-                                name="user-password"
+                                name="password"
                                 placeholder="Password"
+                                 value={user.password}
+                                 onChange={handleChangeLoginForm}
                               />
                               <input
-                                name="user-email"
-                                placeholder="Email"
                                 type="email"
+                                 name="email"
+                                placeholder="Email"
+                                 value={user.email}
+                                 onChange={handleChangeLoginForm}
                               />
                               <div className="button-box">
-                                <button type="submit">
+                                <button type="button"  onClick={userWriteAction}>
                                   <span>Register</span>
                                 </button>
                               </div>
@@ -113,4 +220,4 @@ const LoginRegister = () => {
   );
 };
 
-export default LoginRegister;
+ export default LoginRegister;
