@@ -61,6 +61,7 @@ public class CustomSecurityConfig {
           .requestMatchers("/user/login", "/user/context", "/api/member/**", "/error").permitAll()
           // 회원가입 POST 허용
           .requestMatchers(HttpMethod.POST, "/user").permitAll()
+          .requestMatchers(HttpMethod.POST, "/cart").permitAll()
           .anyRequest().authenticated();
     });
     http.formLogin(config -> {

@@ -42,7 +42,10 @@ public class JWTCheckFilter extends OncePerRequestFilter {
         path.startsWith("/v3/api-docs") ||
         path.startsWith("/swagger-ui") ||
         path.startsWith("/api-docs") ||
-        path.startsWith("/error")) {
+        path.startsWith("/error")
+        ) 
+
+        {
       return true;
     }
 
