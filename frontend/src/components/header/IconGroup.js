@@ -4,11 +4,24 @@ import { useSelector } from "react-redux";
 import clsx from "clsx";
 import MenuCart from "./sub-components/MenuCart";
 import { useTranslation } from "react-i18next";
-
+import { useContext } from "react";
+import * as userApi from "../../api/userApi";
+import { UserContext } from "../../App";
+import { removeCookie } from "../../util/cookieUtil";
 
 const IconGroup = ({ iconWhiteClass }) => {
+  const { loginStatus, setLoginStatus } = useContext(UserContext);
+  const userLogoutAction = async () => {
+    const responseJsonObject = await userApi.userLogoutAction();
+    setLoginStatus({
+      isLogin: false,
+      loginUser: {},
+    });
+    removeCookie("member");
+  };
+
   const { t } = useTranslation();
-  const handleClick = e => {
+  const handleClick = (e) => {
     e.currentTarget.nextSibling.classList.toggle("active");
   };
 
@@ -23,29 +36,55 @@ const IconGroup = ({ iconWhiteClass }) => {
   const { cartItems } = useSelector((state) => state.cart);
 
   return (
-    <div className={clsx("header-right-wrap", iconWhiteClass)} >
+    <div className={clsx("header-right-wrap", iconWhiteClass)}>
       <div className="same-style account-setting d-none d-lg-block">
         <button
           className="account-setting-active"
-          onClick={e => handleClick(e)}
+          onClick={(e) => handleClick(e)}
         >
           <i className="pe-7s-user-female" />
         </button>
         <div className="account-dropdown">
           <ul>
-            <li>
-              <Link to={process.env.PUBLIC_URL + "/login-register"}>{t("Login")}</Link>
-            </li>
-            <li>
-              <Link to={process.env.PUBLIC_URL + "/login-register"}>
-                {t("Register")}
-              </Link>
-            </li>
-            <li>
-              <Link to={process.env.PUBLIC_URL + "/my-account"}>
-               {t("my account")}
-              </Link>
-            </li>
+            {!loginStatus.isLogin ? (
+              <>
+                {/* 로그인전 start*/}
+                <li>
+                  <Link to={process.env.PUBLIC_URL + "/login-register"}>
+                    {t("Login")}
+                  </Link>
+                </li>
+                <li>
+                  <Link to={process.env.PUBLIC_URL + "/login-register"}>
+                    {t("Register")}
+                  </Link>
+                </li>
+                {/* 로그인전 end */}
+              </>
+            ) : (
+              <>
+                {/*로그인후 start */}
+                <li>
+                  <Link to={""}>{loginStatus.loginUser.userId} 님</Link>
+                </li>
+                <li>
+                  <Link
+                    to={
+                      process.env.PUBLIC_URL +
+                      `/my-account/`
+                    }
+                  >
+                    {t("my account")}
+                  </Link>
+                </li>
+                <li>
+                  <Link to={""} onClick={userLogoutAction}>
+                    로그아웃
+                  </Link>
+                </li>
+                {/*로그인후 end */}
+              </>
+            )}
           </ul>
         </div>
       </div>
@@ -66,7 +105,7 @@ const IconGroup = ({ iconWhiteClass }) => {
         </Link>
       </div>
       <div className="same-style cart-wrap d-none d-lg-block">
-        <button className="icon-cart" onClick={e => handleClick(e)}>
+        <button className="icon-cart" onClick={(e) => handleClick(e)}>
           <i className="pe-7s-shopbag" />
           <span className="count-style">
             {cartItems && cartItems.length ? cartItems.length : 0}
@@ -98,7 +137,5 @@ const IconGroup = ({ iconWhiteClass }) => {
 IconGroup.propTypes = {
   iconWhiteClass: PropTypes.string,
 };
-
-
 
 export default IconGroup;

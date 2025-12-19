@@ -38,10 +38,7 @@ const KakaoRedirectPage = () => {
   }, [authCode]);
 
   return (
-    <div>
-      <div>Kakao Login Redirect</div>
-      <div>{authCode}</div>
-    </div>
+   <></>
   )
 }
 

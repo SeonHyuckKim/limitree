@@ -119,6 +119,10 @@ const App = () => {
                 path={process.env.PUBLIC_URL + "/member/kakao"}
                 element={<KakaoRedirectPage/>}
               /> 
+              <Route
+                path={process.env.PUBLIC_URL + "/"}
+                element={<KakaoRedirectPage/>}
+              /> 
               <Route path="*" element={<NotFound/>} />
             </Routes>
           </Suspense>
