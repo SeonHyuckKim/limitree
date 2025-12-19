@@ -1,10 +1,11 @@
 import React, { Fragment } from "react";
-import { Link, useLocation } from "react-router-dom"; 
+import { Link, useLocation} from "react-router-dom"; 
 import Tab from "react-bootstrap/Tab";
 import Nav from "react-bootstrap/Nav";
 import SEO from "../../components/seo";
 import LayoutOne from "../../layouts/LayoutOne";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
+
 
 const LoginRegister = () => {
   let { pathname } = useLocation();
