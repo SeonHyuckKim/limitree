@@ -94,11 +94,11 @@ const LoginRegister = () => {
     console.log(">>> UserWriteFormPage response:", responseJsonObject);
     switch (responseJsonObject.status) {
       case ResponseStatusCode.CREATED_USER:
-        navigate(`/`)
+        navigate(`/`) 
         break;
       case ResponseStatusCode.CREATE_FAIL_EXISTED_USER:
         setMessage(ResponseMessage.CREATE_FAIL_EXISTED_USER);
-        break;
+        break; 
     }
 
   }
