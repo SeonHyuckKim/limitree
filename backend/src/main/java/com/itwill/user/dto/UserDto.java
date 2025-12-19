@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.itwill.user.entity.Cart;
 import com.itwill.user.entity.User;
 import com.itwill.user.entity.UserRole;
 
@@ -27,6 +28,8 @@ public class UserDto {
     private boolean social;
     @Default
     private List<UserRole> roles = new ArrayList<>();
+    @Default
+    private List<Cart> cart = new ArrayList<>();
 
     public static UserDto toDto(User userEntity) {
 
