@@ -15,7 +15,7 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
       <nav>
         <ul>
           <li>
-            <Link to={process.env.PUBLIC_URL + "/"}>
+            <Link to={process.env.PUBLIC_URL + "/shop-grid-standard"}>
               {t("menu_all")}
               {sidebarMenu ? (
                 <span>
@@ -115,7 +115,7 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
               </li>
               <li>
                 <Link to={process.env.PUBLIC_URL + "/my-account"}>
-                  {t("my_account")}
+                  {t("my account")}
                 </Link>
               </li>
               <li>

@@ -1,7 +1,7 @@
 import React, { Suspense, lazy, useEffect, useState } from "react";
 import ScrollToTop from "./helpers/scroll-top";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-
+import KakaoRedirectPage from "./kakaopage/KakaoRedirectPage";
 import { userLoginCheck } from "./util/loginCheck";
 
 // home pages
@@ -55,7 +55,7 @@ const App = () => {
                 </div>
               </div>
             }
-          >
+          > 
             <Routes>
               <Route
                 path={process.env.PUBLIC_URL + "/"}
@@ -115,7 +115,10 @@ const App = () => {
                 path={process.env.PUBLIC_URL + "/checkout"}
                 element={<Checkout/>}
               /> 
-
+              <Route
+                path={process.env.PUBLIC_URL + "/member/kakao"}
+                element={<KakaoRedirectPage/>}
+              /> 
               <Route path="*" element={<NotFound/>} />
             </Routes>
           </Suspense>

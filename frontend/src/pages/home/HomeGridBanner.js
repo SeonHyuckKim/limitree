@@ -39,10 +39,7 @@ const HomeGridBanner = () => {
                         Jeans
                       </Link>
                     </h4>
-                    <div className="price-4 price-4-center">
-                      <span>$ 60.00</span>
-                      <span className="old">$ 80.00</span>
-                    </div>
+                   
                   </div>
                 </div>
               </div>
@@ -64,10 +61,7 @@ const HomeGridBanner = () => {
                         Jeans
                       </Link>
                     </h4>
-                    <div className="price-4">
-                      <span>$ 60.00</span>
-                      <span className="old">$ 80.00</span>
-                    </div>
+                 
                   </div>
                 </div>
               </div>
@@ -89,10 +83,7 @@ const HomeGridBanner = () => {
                         Jeans
                       </Link>
                     </h4>
-                    <div className="price-4">
-                      <span>$ 60.00</span>
-                      <span className="old">$ 80.00</span>
-                    </div>
+       
                   </div>
                 </div>
               </div>
@@ -114,10 +105,7 @@ const HomeGridBanner = () => {
                         Jeans
                       </Link>
                     </h4>
-                    <div className="price-4">
-                      <span>$ 60.00</span>
-                      <span className="old">$ 80.00</span>
-                    </div>
+
                   </div>
                 </div>
               </div>
@@ -139,10 +127,7 @@ const HomeGridBanner = () => {
                         Jeans
                       </Link>
                     </h4>
-                    <div className="price-4">
-                      <span>$ 60.00</span>
-                      <span className="old">$ 80.00</span>
-                    </div>
+
                   </div>
                 </div>
               </div>
@@ -164,10 +149,7 @@ const HomeGridBanner = () => {
                         Jeans
                       </Link>
                     </h4>
-                    <div className="price-4">
-                      <span>$ 60.00</span>
-                      <span className="old">$ 80.00</span>
-                    </div>
+
                   </div>
                 </div>
               </div>
@@ -189,10 +171,7 @@ const HomeGridBanner = () => {
                         Jeans
                       </Link>
                     </h4>
-                    <div className="price-4">
-                      <span>$ 60.00</span>
-                      <span className="old">$ 80.00</span>
-                    </div>
+
                   </div>
                 </div>
               </div>
@@ -214,10 +193,7 @@ const HomeGridBanner = () => {
                         Jeans
                       </Link>
                     </h4>
-                    <div className="price-4">
-                      <span>$ 60.00</span>
-                      <span className="old">$ 80.00</span>
-                    </div>
+
                   </div>
                 </div>
               </div>
