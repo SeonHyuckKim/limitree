@@ -62,6 +62,8 @@ public class UserBackendApplication implements CommandLineRunner {
 		userRepository.save(user3);
 		userRepository.save(user4);
 
+
+		
 	}
 
 }

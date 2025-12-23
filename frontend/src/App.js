@@ -4,6 +4,11 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import KakaoRedirectPage from "./kakaopage/KakaoRedirectPage";
 import { userLoginCheck } from "./util/loginCheck";
 
+// 백앤드 서버로부터 상품 리스트 가져오기 위한 imports (선혁 추가)
+import { useDispatch } from 'react-redux';
+import { setProducts } from './store/slices/product-slice';
+import { productListAction } from './api/productApi';
+/********************************************************** */
 // home pages
 const HomeGridBanner = lazy(() => import("./pages/home/HomeGridBanner"));
 // shop pages
@@ -31,6 +36,8 @@ const App = () => {
     isLogin: false,
     loginUser: {}
   });
+    const dispatch = useDispatch(); // 선혁 추가 
+
    useEffect(() => {
     (async () => {
       const { isLogin, member } = userLoginCheck();
@@ -38,6 +45,10 @@ const App = () => {
         isLogin,
         loginUser: member
       });
+      // 선혁 추가 - App.js 실행하는 동시에 서버로부터 상품 리스트들을 가져옵니다. 
+      const products = await productListAction();
+      dispatch(setProducts(products));
+      /******** ****************************************************/
     })();
   }, []);
   console.log(">>> App.jsx update")

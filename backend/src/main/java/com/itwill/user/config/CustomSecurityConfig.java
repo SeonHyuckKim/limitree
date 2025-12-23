@@ -63,6 +63,7 @@ public class CustomSecurityConfig {
           .requestMatchers(HttpMethod.POST, "/user").permitAll()
           .requestMatchers(HttpMethod.POST, "/cart").permitAll()
           .requestMatchers(HttpMethod.POST, "/product").permitAll()
+          .requestMatchers(HttpMethod.GET,"/product/**").permitAll() // 선혁 추가 (상품목록 같이 get Mehtod swagger 테스트를 위해 추가)
           .anyRequest().authenticated();
     });
     http.formLogin(config -> {

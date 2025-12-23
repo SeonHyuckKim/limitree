@@ -11,6 +11,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.itwill.cart.entity.Cart;
 import com.itwill.product.dto.ProductDto;
 
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -29,7 +31,7 @@ import lombok.ToString;
 @AllArgsConstructor
 @Builder
 @NoArgsConstructor
-@ToString
+@ToString(exclude = "reviews")
 @Entity
 public class Product {
 
@@ -58,8 +60,12 @@ public class Product {
 	@Column(name = "created_at",updatable = false)
 	private LocalDateTime createdAt;
 	@UpdateTimestamp
+
 	@Column(name = "updated_at")
 	private LocalDateTime updatedAt;
+
+	/* @OneToMany(mappedBy = "product",cascade = CascadeType.ALL,orphanRemoval = true) // cascade(상품 삭제시 리뷰도 모두 삭제), orphanRemoval = true(상품에서 리뷰 제거시 db에서도 삭제)
+	private List<Review> reviews = new ArrayList<>(); */
 
 	@OneToMany(mappedBy = "product")
     @Builder.Default
