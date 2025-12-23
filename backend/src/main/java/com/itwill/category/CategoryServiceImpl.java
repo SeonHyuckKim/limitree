@@ -20,18 +20,25 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public CategoryDto create(CategoryDto categoryDto) {
-        Category saved = categoryRepository.save(Category.toEntity(categoryDto));
-        return toDto(saved);
+        Category category = Category.builder()
+                .cgName(categoryDto.getCgName())
+                .build();
+
+        Category saved = categoryRepository.save(category);
+
+        return CategoryDto.toDto(saved);
     }
 
     @Override
     public CategoryDto update(CategoryDto categoryDto) {
         Long cgNo = categoryDto.getCgNo();
+
         Category category = categoryRepository.findById(cgNo)
                 .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 카테고리: " + cgNo));
 
-        category.setCgName(categoryDto.getCgName()); 
-        return toDto(category);
+        category.setCgName(categoryDto.getCgName());
+
+        return CategoryDto.toDto(category);
     }
 
     @Override
@@ -47,7 +54,8 @@ public class CategoryServiceImpl implements CategoryService {
     public CategoryDto findById(Long cgNo) {
         Category category = categoryRepository.findById(cgNo)
                 .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 카테고리: " + cgNo));
-        return toDto(category);
+
+        return CategoryDto.toDto(category);
     }
 
     @Override
@@ -55,14 +63,7 @@ public class CategoryServiceImpl implements CategoryService {
     public List<CategoryDto> findAll() {
         return categoryRepository.findAll()
                 .stream()
-                .map(this::toDto)
+                .map(CategoryDto::toDto)
                 .toList();
-    }
-
-    private CategoryDto toDto(Category category) {
-        return CategoryDto.builder()
-                .cgNo(category.getCgNo())
-                .cgName(category.getCgName())
-                .build();
     }
 }
