@@ -18,6 +18,9 @@ import com.itwill.product.service.ProductService;
 
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController
 @RequiredArgsConstructor
@@ -39,7 +42,7 @@ public ResponseEntity<Map<String,Object>> productInsert(@RequestBody ProductDto 
 			System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"+insertProductDto);
 			status=1;
 			msg="물건등록성공";
-			//data.add(productDto);
+			data.add(insertProductDto);
 		} catch (Exception e) {
 			e.printStackTrace();
 			status=2;
@@ -54,6 +57,37 @@ public ResponseEntity<Map<String,Object>> productInsert(@RequestBody ProductDto 
 				.header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
 				.body(resultMap);
 	}
+
+	@Operation(summary = "상품 목록 조회")
+	@GetMapping("/list")
+	public ResponseEntity<Map<String,Object>> productList (){
+		 Map<String, Object> resultMap = new HashMap<>();
+		int status ;
+		String msg ;
+		List<ProductDto> data = new ArrayList<ProductDto>();
+
+		try{
+			List<ProductDto> productList = productService.productList();
+			System.out.println(">>>>>>>>>>>>>>"+productList);
+			status=1;
+			msg="상품 리스트 조회성공";
+			data=productList;
+
+		} catch(Exception e){
+			e.printStackTrace();
+			status=2;
+			msg="상품 리스트 조회실패";
+		}
+		resultMap.put("status", status);
+		resultMap.put("msg", msg);
+		resultMap.put("data", data);
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
+				.body(resultMap);
+	
+	}
+	
 } 
 
 

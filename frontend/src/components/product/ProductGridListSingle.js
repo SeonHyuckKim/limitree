@@ -122,7 +122,7 @@ const ProductGridListSingle = ({
           </div>
           <div className="product-content text-center">
             <h3>
-              <Link to={process.env.PUBLIC_URL + "/product/" + product.id}>
+              <Link to={process.env.PUBLIC_URL + "/product-fixed-image/" + product.id}>
                 {product.name}
               </Link>
             </h3>
