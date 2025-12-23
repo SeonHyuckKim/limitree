@@ -52,6 +52,7 @@ public class Cart {
                 .cNo(cartDto.getCNo())
                 .cQty(cartDto.getCQty())
                 .user(User.builder().userId(cartDto.getUserId()).build()) 
+                .product(Product.builder().pNo(cartDto.getPNo()).build())
                 .build();
     }
 }
