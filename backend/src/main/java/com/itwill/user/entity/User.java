@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.itwill.cart.entity.Cart;
+import com.itwill.order.entity.Order;
 import com.itwill.user.dto.UserDto;
 
 import jakarta.persistence.CollectionTable;
@@ -59,6 +60,10 @@ public class User {
 	@JsonIgnore
     private List<Cart> cart = new ArrayList<Cart>();
 
+	@OneToMany(mappedBy = "user")
+    @Builder.Default
+	@JsonIgnore
+    private List<Order> orders = new ArrayList<Order>();
 
 	public void addRole(UserRole userRole) {
 		roles.add(userRole);
