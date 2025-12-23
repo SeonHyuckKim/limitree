@@ -1,40 +1,38 @@
 package com.itwill.category.entity;
 
 import com.itwill.category.dto.CategoryDto;
-import jakarta.persistence.*;
 
-import lombok.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.SequenceGenerator;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 
 @Setter
 @Getter
 @AllArgsConstructor
-@NoArgsConstructor
 @Builder
+@NoArgsConstructor
 @ToString
-@Entity
-@Table(name = "category")
+@Entity(name="category")
 public class Category {
 
     @Id
-    @SequenceGenerator(
-        name = "category_seq_gen",
-        sequenceName = "CATEGORY_SEQ",
-        allocationSize = 1
-    )
-    @GeneratedValue(
-        strategy = GenerationType.SEQUENCE,
-        generator = "category_seq_gen"
-    )
-    @Column(name = "cg_no")
+	@SequenceGenerator(name = "category_seq", initialValue = 1,allocationSize = 1)
+	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "category_seq")
     private Long cgNo;
-
-    @Column(name = "cg_name", nullable = false, length = 200)
     private String cgName;
 
     public static Category toEntity(CategoryDto categoryDto) {
         return Category.builder()
-                .cgNo(categoryDto.getCgNo())
-                .cgName(categoryDto.getCgName())
-                .build();
+                    .cgNo(categoryDto.getCgNo())
+                    .cgName(categoryDto.getCgName())
+                    .build();
     }
 }
