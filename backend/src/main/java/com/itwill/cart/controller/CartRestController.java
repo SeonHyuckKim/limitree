@@ -40,8 +40,8 @@ public class CartRestController {
 				System.out.println("%%%%%%%%%%%%%%%%%%%%%%cartDto2 " + cartDto2.getCQty());
 				System.out.println("%%%%%%%%%%%%%%%%%%%%%%cartDto2 " + cartDto2.getPNo());
 			}
-			//Long insertCartNo = cartService.cartWrite(cartDto);
-			//System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"+insertCartNo);
+			Long insertCartNo = cartService.cartWrite(cartDto);
+			System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"+insertCartNo);
 			status=1;
 			msg="성공";
 			//data.add(cartDto);
