@@ -2,7 +2,6 @@ package com.itwill.product.config;
 
 import java.time.LocalDateTime;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
@@ -17,7 +16,7 @@ import lombok.RequiredArgsConstructor;
 public class DataInitializer implements ApplicationRunner {
 
     private final ProductRepository productRepository; 
-    
+
     @Override
     public void run(ApplicationArguments args) throws Exception {
 
