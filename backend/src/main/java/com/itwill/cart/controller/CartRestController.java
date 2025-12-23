@@ -27,11 +27,13 @@ public class CartRestController {
 	@Operation(summary = "카트 쓰기")
 	@PostMapping(value="/cart")
 	public ResponseEntity<Map<String, Object>> cart_write_action(@RequestBody CartDto cartDto) {
+		
+		System.out.println("############################# cartDto    -- " + cartDto.getPNo());
 		Map<String, Object> resultMap = new HashMap<>();
 		int status = 1;
 		String msg = "성공";
 		List<CartDto> data = new ArrayList<CartDto>();
-		System.out.println("############################# data    -- " + data);
+		System.out.println("############################# data    -- " + data.size());
 		/******************************************/
 		try {
 			for (CartDto cartDto2 : data) {
@@ -42,6 +44,7 @@ public class CartRestController {
 			}
 			Long insertCartNo = cartService.cartWrite(cartDto);
 			System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"+insertCartNo);
+			data.add(cartDto);
 			status=1;
 			msg="성공";
 			//data.add(cartDto);

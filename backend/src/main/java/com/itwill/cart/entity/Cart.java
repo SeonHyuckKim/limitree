@@ -2,7 +2,9 @@ package com.itwill.cart.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.itwill.cart.dto.CartDto;
+import com.itwill.product.dto.ProductDto;
 import com.itwill.product.entity.Product;
+import com.itwill.user.dto.UserDto;
 import com.itwill.user.entity.User;
 
 import jakarta.persistence.Entity;

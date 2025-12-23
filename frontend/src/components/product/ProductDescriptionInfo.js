@@ -55,8 +55,10 @@ const ProductDescriptionInfo = ({
     setCart({
       ...cart,
       cQty: quantityCount,
-      userId : getCookie2.userId,
-      pNo : product.id
+      //userId : getCookie2.userId,
+      userId : "guard2",
+      //pNo : product.id
+      pNo : 3
     });
     console.log("product.id :: " + cart.cQty + "  :::::    " + cart.pNo);
     const responseJsonObject = await cartApi.cartWriteAction(cart);

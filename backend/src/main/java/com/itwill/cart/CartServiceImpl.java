@@ -13,43 +13,55 @@ import com.itwill.cart.dto.CartDto;
 import com.itwill.cart.entity.Cart;
 import com.itwill.cart.repository.CartRepository;
 import com.itwill.product.entity.Product;
+import com.itwill.product.repository.ProductRepository;
 import com.itwill.user.entity.User;
+import com.itwill.user.repository.UserRepository;
+
+import jakarta.transaction.Transactional;
 
 @Builder
 @Service
 public class CartServiceImpl implements CartService{
     @Autowired
     private CartRepository cartRepository;
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private ProductRepository productRepository;
     @Autowired
     private ModelMapper modelMapper;
 
-	public void modelMapperUse(){
-		CartDto cartDto=new CartDto();
-		Cart cartEntity=new Cart();
+   public void modelMapperUse(){
+      CartDto cartDto=new CartDto();
+      Cart cartEntity=new Cart();
 
-		modelMapper.map(cartDto,cartEntity);
-		Cart mappedUserEntity=  modelMapper.map(cartDto,Cart.class);
-		modelMapper.map(cartEntity,cartDto);
-		CartDto mappUserDto= modelMapper.map(cartEntity,CartDto.class);
+      modelMapper.map(cartDto,cartEntity);
+      Cart mappedUserEntity=  modelMapper.map(cartDto,Cart.class);
+      modelMapper.map(cartEntity,cartDto);
+      CartDto mappUserDto= modelMapper.map(cartEntity,CartDto.class);
 
-	}
+   }
 
     @Override
+    @Transactional
     public Long cartWrite(CartDto cartDto) throws Exception {
-		Cart cart = Cart.toEntity(cartDto);
-		Cart cartEntity = cartRepository.save(cart);
-            User user =         User.builder()
-                .userId(cartDto.getUserId())
-                .build();
-            Product product =         Product.builder()
-                .pNo(cartDto.getPNo())
-                .build();      
-        List<Cart> cartEntity2 = cartRepository.findByUser(user );
+        System.out.println("########################cartDto.getPNo()    :::: " + cartDto.getPNo());
+      Cart cartEntity = Cart.toEntity(cartDto);
+        User userEntity = userRepository.findById(cartDto.getUserId()).get();
+        Product productEntity = productRepository.findById(cartDto.getPNo()).get();
+        cartEntity.setUser(userEntity);
+        cartEntity.setProduct(productEntity);
+      cartEntity = cartRepository.save(cartEntity);
+            
+    
+        List<Cart> cartEntity2 = cartRepository.findByUser(userEntity);
         System.out.println("cartEntity2>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>" + cartEntity2 + " :::: " + cartEntity2.size());
         for (Cart cart2 : cartEntity2) {
             System.out.println(">>>>>>>>>>>>>>>>>>> " + cart2.getUser().getUserId());
         }
-		return cartEntity.getCNo();
+      return cartEntity.getCNo();
     }
     /*
 
