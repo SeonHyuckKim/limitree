@@ -1,14 +1,15 @@
 import { Fragment, useContext } from "react";
 import { Link } from "react-router-dom";
-import { useSelector, useDispatch } from "react-redux";
 import { getDiscountPrice } from "../../../helpers/product";
-import { deleteFromCart } from "../../../store/slices/cart-slice"
 import { ShopGlobalCommonContext } from "../../../App"
 const MenuCart = () => {
-  const dispatch = useDispatch();
-  const currency = useSelector((state) => state.currency);
- const { cartItems } = useContext(ShopGlobalCommonContext);
+ const { cartItems,setCartItems,currency } = useContext(ShopGlobalCommonContext);
   let cartTotalPrice = 0;
+  const deleteFromCart = (cartItemId) => {
+  setCartItems((prev) =>
+    prev.filter((item) => item.cartItemId !== cartItemId)
+  );
+};
 
   return (
     <div className="shopping-cart-content">
@@ -68,7 +69,7 @@ const MenuCart = () => {
                     )}
                   </div>
                   <div className="shopping-cart-delete">
-                    <button onClick={() => dispatch(deleteFromCart(item.cartItemId))}>
+                    <button onClick={() => deleteFromCart(item.cartItemId)}>
                       <i className="fa fa-times-circle" />
                     </button>
                   </div>
