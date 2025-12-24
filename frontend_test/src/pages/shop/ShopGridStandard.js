@@ -1,4 +1,4 @@
-import { Fragment, useState, useEffect } from 'react';
+import { Fragment, useState, useEffect, useContext } from 'react';
 import Paginator from 'react-hooks-paginator';
 import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom"
@@ -9,6 +9,8 @@ import Breadcrumb from '../../wrappers/breadcrumb/Breadcrumb';
 import ShopSidebar from '../../wrappers/product/ShopSidebar';
 import ShopTopbar from '../../wrappers/product/ShopTopbar';
 import ShopProducts from '../../wrappers/product/ShopProducts';
+import {ShopGlobalCommonContext} from "../../App"
+import products from "../../data/products.json";
 
 const ShopGridStandard = () => {
     const [layout, setLayout] = useState('grid three-column');
@@ -20,8 +22,10 @@ const ShopGridStandard = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const [currentData, setCurrentData] = useState([]);
     const [sortedProducts, setSortedProducts] = useState([]);
-    const { products } = useSelector((state) => state.product);
-
+    //const { products } = useSelector((state) => state.product);
+    //const { products } =useContext(ShopGlobalCommonContext);
+    
+    
     const pageLimit = 15;
     let { pathname } = useLocation();
 
@@ -38,13 +42,16 @@ const ShopGridStandard = () => {
         setFilterSortType(sortType);
         setFilterSortValue(sortValue);
     }
-
+    
     useEffect(() => {
+        //producApi로 productList 요청
+        alert('producApi로 productList 요청');
         let sortedProducts = getSortedProducts(products, sortType, sortValue);
         const filterSortedProducts = getSortedProducts(sortedProducts, filterSortType, filterSortValue);
         sortedProducts = filterSortedProducts;
         setSortedProducts(sortedProducts);
         setCurrentData(sortedProducts.slice(offset, offset + pageLimit));
+        
     }, [offset, products, sortType, sortValue, filterSortType, filterSortValue ]);
 
     return (

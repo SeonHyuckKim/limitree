@@ -1,6 +1,7 @@
-import { Suspense, lazy } from "react";
+import { Suspense, createContext, lazy, useContext, useState } from "react";
 import ScrollToTop from "./helpers/scroll-top";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
 
 // home pages
 const HomeFashion = lazy(() => import("./pages/home/HomeFashion"));
@@ -104,8 +105,101 @@ const Checkout = lazy(() => import("./pages/other/Checkout"));
 
 const NotFound = lazy(() => import("./pages/other/NotFound"));
 
+export const ShopGlobalCommonContext = createContext([]);
+
 const App = () => {
+  const [products, setProducts] = useState([
+    {
+      id: "1",
+      sku: "asdf123",
+      name: "Lorem ipsum jacket",
+      price: 12.45,
+      discount: 10,
+      offerEnd: "October 5, 2024 12:11:00",
+      new: false,
+      rating: 4,
+      saleCount: 54,
+      category: ["fashion", "men"],
+      tag: ["fashion", "men", "jacket", "full sleeve"],
+      variation: [
+        {
+          color: "white",
+          image: "/assets/img/product/fashion/1.jpg",
+          size: [
+            {
+              name: "x",
+              stock: 3,
+            },
+            {
+              name: "m",
+              stock: 2,
+            },
+            {
+              name: "xl",
+              stock: 5,
+            },
+          ],
+        },
+        {
+          color: "black",
+          image: "/assets/img/product/fashion/8.jpg",
+          size: [
+            {
+              name: "x",
+              stock: 4,
+            },
+            {
+              name: "m",
+              stock: 7,
+            },
+            {
+              name: "xl",
+              stock: 9,
+            },
+            {
+              name: "xxl",
+              stock: 1,
+            },
+          ],
+        },
+        {
+          color: "brown",
+          image: "/assets/img/product/fashion/3.jpg",
+          size: [
+            {
+              name: "x",
+              stock: 1,
+            },
+            {
+              name: "m",
+              stock: 2,
+            },
+            {
+              name: "xl",
+              stock: 4,
+            },
+            {
+              name: "xxl",
+              stock: 0,
+            },
+          ],
+        },
+      ],
+      image: [
+        "/assets/img/product/fashion/1.jpg",
+        "/assets/img/product/fashion/3.jpg",
+        "/assets/img/product/fashion/6.jpg",
+        "/assets/img/product/fashion/8.jpg",
+        "/assets/img/product/fashion/9.jpg",
+      ],
+      shortDescription:
+        "Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur.",
+      fullDescription:
+        "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur? Nor again is there anyone who loves or pursues or desires to obtain pain of itself, because it is pain, but because occasionally circumstances occur in which toil and pain can procure him some great pleasure. To take a trivial example, which of us ever undertakes laborious physical exercise, except to obtain some advantage from it? But who has any right to find fault with a man who chooses to enjoy a pleasure that has no annoying consequences, or one who avoids a pain that produces no resultant pleasure?",
+    },
+  ]);
   return (
+    <ShopGlobalCommonContext.Provider value={{products,setProducts}}>
       <Router>
         <ScrollToTop>
           <Suspense
@@ -121,199 +215,199 @@ const App = () => {
             <Routes>
               <Route
                 path={process.env.PUBLIC_URL + "/"}
-                element={<HomeFashion/>}
+                element={<HomeFashion />}
               />
 
               {/* Homepages */}
               <Route
                 path={process.env.PUBLIC_URL + "/home-fashion"}
-                element={<HomeFashion/>}
+                element={<HomeFashion />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-fashion-two"}
-                element={<HomeFashionTwo/>}
+                element={<HomeFashionTwo />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-fashion-three"}
-                element={<HomeFashionThree/>}
+                element={<HomeFashionThree />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-fashion-four"}
-                element={<HomeFashionFour/>}
+                element={<HomeFashionFour />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-fashion-five"}
-                element={<HomeFashionFive/>}
+                element={<HomeFashionFive />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-fashion-six"}
-                element={<HomeFashionSix/>}
+                element={<HomeFashionSix />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-fashion-seven"}
-                element={<HomeFashionSeven/>}
+                element={<HomeFashionSeven />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-fashion-eight"}
-                element={<HomeFashionEight/>}
+                element={<HomeFashionEight />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-kids-fashion"}
-                element={<HomeKidsFashion/>}
+                element={<HomeKidsFashion />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-cosmetics"}
-                element={<HomeCosmetics/>}
+                element={<HomeCosmetics />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-furniture"}
-                element={<HomeFurniture/>}
+                element={<HomeFurniture />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-furniture-two"}
-                element={<HomeFurnitureTwo/>}
+                element={<HomeFurnitureTwo />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-furniture-three"}
-                element={<HomeFurnitureThree/>}
+                element={<HomeFurnitureThree />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-furniture-four"}
-                element={<HomeFurnitureFour/>}
+                element={<HomeFurnitureFour />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-furniture-five"}
-                element={<HomeFurnitureFive/>}
+                element={<HomeFurnitureFive />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-furniture-six"}
-                element={<HomeFurnitureSix/>}
+                element={<HomeFurnitureSix />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-furniture-seven"}
-                element={<HomeFurnitureSeven/>}
+                element={<HomeFurnitureSeven />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-electronics"}
-                element={<HomeElectronics/>}
+                element={<HomeElectronics />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-electronics-two"}
-                element={<HomeElectronicsTwo/>}
+                element={<HomeElectronicsTwo />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-electronics-three"}
-                element={<HomeElectronicsThree/>}
+                element={<HomeElectronicsThree />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-book-store"}
-                element={<HomeBookStore/>}
+                element={<HomeBookStore />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-book-store-two"}
-                element={<HomeBookStoreTwo/>}
+                element={<HomeBookStoreTwo />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-plants"}
-                element={<HomePlants/>}
+                element={<HomePlants />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-flower-shop"}
-                element={<HomeFlowerShop/>}
+                element={<HomeFlowerShop />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-flower-shop-two"}
-                element={<HomeFlowerShopTwo/>}
+                element={<HomeFlowerShopTwo />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-organic-food"}
-                element={<HomeOrganicFood/>}
+                element={<HomeOrganicFood />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-organic-food-two"}
-                element={<HomeOrganicFoodTwo/>}
+                element={<HomeOrganicFoodTwo />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-onepage-scroll"}
-                element={<HomeOnepageScroll/>}
+                element={<HomeOnepageScroll />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-grid-banner"}
-                element={<HomeGridBanner/>}
+                element={<HomeGridBanner />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-auto-parts"}
-                element={<HomeAutoParts/>}
+                element={<HomeAutoParts />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-cake-shop"}
-                element={<HomeCakeShop/>}
+                element={<HomeCakeShop />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-handmade"}
-                element={<HomeHandmade/>}
+                element={<HomeHandmade />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-pet-food"}
-                element={<HomePetFood/>}
+                element={<HomePetFood />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-medical-equipment"}
-                element={<HomeMedicalEquipment/>}
+                element={<HomeMedicalEquipment />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-christmas"}
-                element={<HomeChristmas/>}
+                element={<HomeChristmas />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-black-friday"}
-                element={<HomeBlackFriday/>}
+                element={<HomeBlackFriday />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-black-friday-two"}
-                element={<HomeBlackFridayTwo/>}
+                element={<HomeBlackFridayTwo />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/home-valentines-day"}
-                element={<HomeValentinesDay/>}
+                element={<HomeValentinesDay />}
               />
 
               {/* Shop pages */}
               <Route
                 path={process.env.PUBLIC_URL + "/shop-grid-standard"}
-                element={<ShopGridStandard/>}
+                element={<ShopGridStandard />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/shop-grid-filter"}
-                element={<ShopGridFilter/>}
+                element={<ShopGridFilter />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/shop-grid-two-column"}
-                element={<ShopGridTwoColumn/>}
+                element={<ShopGridTwoColumn />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/shop-grid-no-sidebar"}
-                element={<ShopGridNoSidebar/>}
+                element={<ShopGridNoSidebar />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/shop-grid-full-width"}
-                element={<ShopGridFullWidth/>}
+                element={<ShopGridFullWidth />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/shop-grid-right-sidebar"}
-                element={<ShopGridRightSidebar/>}
+                element={<ShopGridRightSidebar />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/shop-list-standard"}
-                element={<ShopListStandard/>}
+                element={<ShopListStandard />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/shop-list-full-width"}
-                element={<ShopListFullWidth/>}
+                element={<ShopListFullWidth />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/shop-list-two-column"}
-                element={<ShopListTwoColumn/>}
+                element={<ShopListTwoColumn />}
               />
 
               {/* Shop product pages */}
@@ -323,83 +417,84 @@ const App = () => {
               />
               <Route
                 path={process.env.PUBLIC_URL + "/product-tab-left/:id"}
-                element={<ProductTabLeft/>}
+                element={<ProductTabLeft />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/product-tab-right/:id"}
-                element={<ProductTabRight/>}
+                element={<ProductTabRight />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/product-sticky/:id"}
-                element={<ProductSticky/>}
+                element={<ProductSticky />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/product-slider/:id"}
-                element={<ProductSlider/>}
+                element={<ProductSlider />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/product-fixed-image/:id"}
-                element={<ProductFixedImage/>}
-              /> 
+                element={<ProductFixedImage />}
+              />
 
               {/* Blog pages */}
               <Route
                 path={process.env.PUBLIC_URL + "/blog-standard"}
-                element={<BlogStandard/>}
+                element={<BlogStandard />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/blog-no-sidebar"}
-                element={<BlogNoSidebar/>}
+                element={<BlogNoSidebar />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/blog-right-sidebar"}
-                element={<BlogRightSidebar/>}
+                element={<BlogRightSidebar />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/blog-details-standard"}
-                element={<BlogDetailsStandard/>}
-              /> 
+                element={<BlogDetailsStandard />}
+              />
 
               {/* Other pages */}
               <Route
                 path={process.env.PUBLIC_URL + "/about"}
-                element={<About/>}
+                element={<About />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/contact"}
-                element={<Contact/>}
+                element={<Contact />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/my-account"}
-                element={<MyAccount/>}
+                element={<MyAccount />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/login-register"}
-                element={<LoginRegister/>}
+                element={<LoginRegister />}
               />
 
               <Route
                 path={process.env.PUBLIC_URL + "/cart"}
-                element={<Cart/>}
+                element={<Cart />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/wishlist"}
-                element={<Wishlist/>}
+                element={<Wishlist />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/compare"}
-                element={<Compare/>}
+                element={<Compare />}
               />
               <Route
                 path={process.env.PUBLIC_URL + "/checkout"}
-                element={<Checkout/>}
-              /> 
+                element={<Checkout />}
+              />
 
-              <Route path="*" element={<NotFound/>} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </ScrollToTop>
       </Router>
+    </ShopGlobalCommonContext.Provider>
   );
 };
 

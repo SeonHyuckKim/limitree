@@ -3,14 +3,18 @@ import PropTypes from "prop-types";
 import { useSelector } from "react-redux";
 import { getProducts } from "../../helpers/product";
 import ProductGridSingle from "../../components/product/ProductGridSingle";
-
+import {ShopGlobalCommonContext} from "../../App"
+import { useContext } from "react";
 const ProductGrid = ({
   spaceBottomClass,
   category,
   type,
   limit
 }) => {
-  const { products } = useSelector((state) => state.product);
+  const { products } =useContext(ShopGlobalCommonContext);
+  //const { products } = useSelector((state) => state.product);
+  
+
   const currency = useSelector((state) => state.currency);
   const { cartItems } = useSelector((state) => state.cart);
   const { wishlistItems } = useSelector((state) => state.wishlist);

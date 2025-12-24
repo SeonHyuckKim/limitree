@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
 import App from "./App";
@@ -13,13 +13,14 @@ import "yet-another-react-lightbox/plugins/thumbnails.css";
 import "./assets/scss/style.scss";
 import "./i18n";
 
-
 store.dispatch(setProducts(products));
+
+
 
 const container = document.getElementById('root');
 const root = createRoot(container);
 root.render(
-    <Provider store={store}>
+    <Provider store={store}   >
       <PersistProvider>
         <App />
       </PersistProvider>
