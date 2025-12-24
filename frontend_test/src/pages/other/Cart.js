@@ -1,24 +1,76 @@
-import { Fragment, useState, useContext  } from "react";
-//import { useDispatch, useSelector } from "react-redux";
+import { Fragment, useContext, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation } from "react-router-dom";
 import SEO from "../../components/seo";
 import { getDiscountPrice } from "../../helpers/product";
 import LayoutOne from "../../layouts/LayoutOne";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
 //import { addToCart, decreaseQuantity, deleteFromCart, deleteAllFromCart } from "../../store/slices/cart-slice";
-import { cartItemStock } from "../../helpers/product";
+//import { cartItemStock } from "../../helpers/product";
 import { ShopGlobalCommonContext } from "../../App";
 
 const Cart = () => {
   let cartTotalPrice = 0;
-  const { cart, setCart } = useContext(ShopGlobalCommonContext);
+  
   const [quantityCount] = useState(1);
-  //const dispatch = useDispatch();
+ //const dispatch = useDispatch();
   let { pathname } = useLocation();
   
   const currency = useSelector((state) => state.currency);
+  const {
+  cartItems,
+  setCartItems
+} = useContext(ShopGlobalCommonContext);
+  const addToCart = (product) => {
+  setCartItems((prev) => {
+    const exist = prev.find(
+      (item) =>
+        item.id === product.id &&
+        item.selectedProductColor === product.selectedProductColor &&
+        item.selectedProductSize === product.selectedProductSize
+    );
+
+    if (exist) {
+      return prev.map((item) =>
+        item.cartItemId === exist.cartItemId
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      );
+    }
+
+    return [
+      ...prev,
+      {
+        ...product,
+        quantity: 1,
+        cartItemId: Date.now()
+      }
+    ];
+  });
+};
+
+const decreaseQuantity = (product) => {
+  setCartItems((prev) =>
+    product.quantity === 1
+      ? prev.filter((i) => i.cartItemId !== product.cartItemId)
+      : prev.map((i) =>
+          i.cartItemId === product.cartItemId
+            ? { ...i, quantity: i.quantity - 1 }
+            : i
+        )
+  );
+};
+
+const deleteFromCart = (cartItemId) => {
+  setCartItems((prev) =>
+    prev.filter((item) => item.cartItemId !== cartItemId)
+  );
+};
+
+const deleteAllFromCart = () => setCartItems([]);
+
   //const { cartItems } = useSelector((state) => state.cart);
-  
+  console.log(cartItems);
   return (
     <Fragment>
       <SEO
@@ -36,7 +88,7 @@ const Cart = () => {
         />
         <div className="cart-main-area pt-90 pb-100">
           <div className="container">
-            {cart && cart.length >= 1 ? (
+            {cartItems && cartItems.length >= 1 ? (
               <Fragment>
                 <h3 className="cart-page-title">Your cart items</h3>
                 <div className="row">
@@ -54,7 +106,7 @@ const Cart = () => {
                           </tr>
                         </thead>
                         <tbody>
-                          {cart.map((cartItem, key) => {
+                          {cartItems.map((cartItem, key) => {
                             const discountedPrice = getDiscountPrice(
                               cartItem.price,
                               cartItem.discount
@@ -142,7 +194,7 @@ const Cart = () => {
                                     <button
                                       className="dec qtybutton"
                                       onClick={() =>
-                                        dispatch(decreaseQuantity(cartItem))
+                                        decreaseQuantity(cartItem)
                                       }
                                     >
                                       -
@@ -156,12 +208,12 @@ const Cart = () => {
                                     <button
                                       className="inc qtybutton"
                                       onClick={() =>
-                                        dispatch(addToCart({
+                                        addToCart({
                                           ...cartItem,
                                           quantity: quantityCount
-                                        }))
+                                        })
                                       }
-                                      disabled={
+                                     /*  disabled={
                                         cartItem !== undefined &&
                                         cartItem.quantity &&
                                         cartItem.quantity >=
@@ -170,7 +222,7 @@ const Cart = () => {
                                             cartItem.selectedProductColor,
                                             cartItem.selectedProductSize
                                           )
-                                      }
+                                      } */
                                     >
                                       +
                                     </button>
@@ -191,7 +243,7 @@ const Cart = () => {
                                 <td className="product-remove">
                                   <button
                                     onClick={() =>
-                                      dispatch(deleteFromCart(cartItem.cartItemId))
+                                      deleteFromCart(cartItem.cartItemId)
                                     }
                                   >
                                     <i className="fa fa-times"></i>
@@ -216,7 +268,7 @@ const Cart = () => {
                         </Link>
                       </div>
                       <div className="cart-clear">
-                        <button onClick={() => dispatch(deleteAllFromCart())}>
+                        <button onClick={() => deleteAllFromCart()}>
                           Clear Shopping Cart
                         </button>
                       </div>

@@ -2,6 +2,7 @@ import { Suspense, createContext, lazy, useContext, useState } from "react";
 import ScrollToTop from "./helpers/scroll-top";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import product from "./data/products.json";
+import cart from "./data/cart.json";
 
 
 // home pages
@@ -35,10 +36,10 @@ export const ShopGlobalCommonContext = createContext([]);
 
 const App = () => {
   const [products, setProducts] = useState(product); 
-  const [cart, setCart] = useState([]);
+  const [cartItems, setCartItems] = useState(cart);
 
   return (
-    <ShopGlobalCommonContext.Provider value={{products,setProducts,cart,setCart}}>
+    <ShopGlobalCommonContext.Provider value={{products,setProducts,cartItems,setCartItems}}>
       <Router>
         <ScrollToTop>
           <Suspense
