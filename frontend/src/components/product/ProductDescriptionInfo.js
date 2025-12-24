@@ -8,10 +8,6 @@ import { addToCart } from "../../store/slices/cart-slice";
 import { addToWishlist } from "../../store/slices/wishlist-slice";
 import { addToCompare } from "../../store/slices/compare-slice";
 import { formatPrice } from "../../helpers/price";
-//START 카트담기
-import { getCookie } from "../../util/cookieUtil";
-import * as cartApi from "../../api/cartApi";
-//END 카트담기
 
 const ProductDescriptionInfo = ({
   product,
@@ -41,30 +37,6 @@ const ProductDescriptionInfo = ({
     selectedProductColor,
     selectedProductSize
   );
-
-  //START 장바구니 추가 모듈
-  const [cart, setCart] = useState({
-    cNo: null,
-    cQty: 1,
-    userId: "",
-    pNo: null
-
-  });
-  const getCookie2 = JSON.parse(getCookie("member"));
-  const handleAddToCart=async ()=>{
-    setCart({
-      ...cart,
-      cQty: quantityCount,
-      //userId : getCookie2.userId,
-      userId : "guard2",
-      //pNo : product.id
-      pNo : 3
-    });
-    console.log("product.id :: " + cart.cQty + "  :::::    " + cart.pNo);
-    const responseJsonObject = await cartApi.cartWriteAction(cart);
-    console.log("제이슨 : " , responseJsonObject);    
-    };
-  //END 장바구니 추가 모듈
 
   return (
     <div className="product-details-content ml-70">
@@ -208,7 +180,14 @@ const ProductDescriptionInfo = ({
           <div className="pro-details-cart btn-hover">
             {productStock && productStock > 0 ? (
               <button
-                 onClick={handleAddToCart}
+                onClick={() =>
+                  dispatch(addToCart({
+                    ...product,
+                    quantity: quantityCount,
+                    selectedProductColor: selectedProductColor ? selectedProductColor : product.selectedProductColor ? product.selectedProductColor : null,
+                    selectedProductSize: selectedProductSize ? selectedProductSize : product.selectedProductSize ? product.selectedProductSize : null
+                  }))
+                }
                 disabled={productCartQty >= productStock}
               >
                 {" "}
