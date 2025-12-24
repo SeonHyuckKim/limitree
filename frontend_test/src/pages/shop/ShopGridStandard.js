@@ -1,6 +1,5 @@
 import { Fragment, useState, useEffect, useContext } from 'react';
 import Paginator from 'react-hooks-paginator';
-import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom"
 import { getSortedProducts } from '../../helpers/product';
 import SEO from "../../components/seo";
@@ -10,7 +9,6 @@ import ShopSidebar from '../../wrappers/product/ShopSidebar';
 import ShopTopbar from '../../wrappers/product/ShopTopbar';
 import ShopProducts from '../../wrappers/product/ShopProducts';
 import {ShopGlobalCommonContext} from "../../App"
-//import products from "../../data/products.json";
 
 const ShopGridStandard = () => {
     const [layout, setLayout] = useState('grid three-column');
@@ -22,7 +20,6 @@ const ShopGridStandard = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const [currentData, setCurrentData] = useState([]);
     const [sortedProducts, setSortedProducts] = useState([]);
-    //const { products } = useSelector((state) => state.product);
     const { products } =useContext(ShopGlobalCommonContext);
     
     

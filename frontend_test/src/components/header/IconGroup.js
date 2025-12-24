@@ -1,6 +1,5 @@
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
 import clsx from "clsx";
 import MenuCart from "./sub-components/MenuCart";
 import { ShopGlobalCommonContext } from "../../App";
@@ -16,8 +15,7 @@ const IconGroup = ({ iconWhiteClass }) => {
     );
     offcanvasMobileMenu.classList.add("active");
   };
-  const { compareItems } = useSelector((state) => state.compare);
-  const {cartItems,wishlistItems} = useContext(ShopGlobalCommonContext);
+  const {cartItems,wishlistItems,compareItems} = useContext(ShopGlobalCommonContext);
   return (
     <div className={clsx("header-right-wrap", iconWhiteClass)} >
       <div className="same-style header-search d-none d-lg-block">
