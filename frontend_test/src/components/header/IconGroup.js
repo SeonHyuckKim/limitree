@@ -17,8 +17,7 @@ const IconGroup = ({ iconWhiteClass }) => {
     offcanvasMobileMenu.classList.add("active");
   };
   const { compareItems } = useSelector((state) => state.compare);
-  const { wishlistItems } = useSelector((state) => state.wishlist);
-  const {cartItems} = useContext(ShopGlobalCommonContext);
+  const {cartItems,wishlistItems} = useContext(ShopGlobalCommonContext);
   return (
     <div className={clsx("header-right-wrap", iconWhiteClass)} >
       <div className="same-style header-search d-none d-lg-block">

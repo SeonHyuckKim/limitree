@@ -1,21 +1,74 @@
-import { Fragment } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { Fragment, useContext } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { getDiscountPrice } from "../../helpers/product";
 import SEO from "../../components/seo";
 import LayoutOne from "../../layouts/LayoutOne";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
-import { addToCart } from "../../store/slices/cart-slice";
-import { deleteFromWishlist, deleteAllFromWishlist } from "../../store/slices/wishlist-slice"
+import { ShopGlobalCommonContext } from "../../App";
+import cogoToast from "cogo-toast";
 
 const Wishlist = () => {
-  const dispatch = useDispatch();
   let { pathname } = useLocation();
-  
-  const currency = useSelector((state) => state.currency);
-  const { wishlistItems } = useSelector((state) => state.wishlist);
-  const { cartItems } = useSelector((state) => state.cart);
-  
+  const {
+    cartItems,
+    currency,
+    setCartItems,
+    wishlistItems,
+    setWishlistItems
+  } = useContext(ShopGlobalCommonContext);
+  const addToCart = (product) => {
+  setCartItems((prev) => {
+    const exist = prev.find(
+      (item) =>
+        item.id === product.id &&
+        item.selectedProductColor === product.selectedProductColor &&
+        item.selectedProductSize === product.selectedProductSize
+    );
+
+    if (exist) {
+      return prev.map((item) =>
+        item.cartItemId === exist.cartItemId
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      );
+    }
+
+    return [
+      ...prev,
+      {
+        ...product,
+        quantity: 1,
+        cartItemId: Date.now()
+      }
+    ];
+  });
+};
+const addToWishlist = product => {
+  setWishlistItems(prev => {
+    const isInWishlist = prev.findIndex(
+      item => item.id === product.id
+    );
+
+    if (isInWishlist > -1) {
+      cogoToast.info("Product already in wishlist", {
+        position: "bottom-left"
+      });
+      return prev;
+    }
+
+    cogoToast.success("Added To wishlist", {
+      position: "bottom-left"
+    });
+
+    return [...prev, product];
+  });
+};
+const deleteFromWishlist = id => {
+  setWishlistItems(prev => prev.filter(item => item.id !== id));
+};
+const deleteAllFromWishlist = () => {
+  setWishlistItems([]);
+};
 
   return (
     <Fragment>
@@ -138,7 +191,7 @@ const Wishlist = () => {
                                     wishlistItem.stock > 0 ? (
                                     <button
                                       onClick={() =>
-                                        dispatch(addToCart(wishlistItem))
+                                        addToCart(wishlistItem)
                                       }
                                       className={
                                         cartItem !== undefined &&
@@ -171,7 +224,7 @@ const Wishlist = () => {
                                 <td className="product-remove">
                                   <button
                                     onClick={() =>
-                                      dispatch(deleteFromWishlist(wishlistItem.id))
+                                      deleteFromWishlist(wishlistItem.id)
                                     }
                                   >
                                     <i className="fa fa-times"></i>
@@ -197,7 +250,7 @@ const Wishlist = () => {
                         </Link>
                       </div>
                       <div className="cart-clear">
-                        <button onClick={() => dispatch(deleteAllFromWishlist())}>
+                        <button onClick={() => deleteAllFromWishlist()}>
                           Clear Wishlist
                         </button>
                       </div>

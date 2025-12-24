@@ -5,18 +5,14 @@ import SEO from "../../components/seo";
 import { getDiscountPrice } from "../../helpers/product";
 import LayoutOne from "../../layouts/LayoutOne";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
-//import { addToCart, decreaseQuantity, deleteFromCart, deleteAllFromCart } from "../../store/slices/cart-slice";
-//import { cartItemStock } from "../../helpers/product";
 import { ShopGlobalCommonContext } from "../../App";
 
 const Cart = () => {
   let cartTotalPrice = 0;
   
   const [quantityCount] = useState(1);
- //const dispatch = useDispatch();
   let { pathname } = useLocation();
   
- // const currency = useSelector((state) => state.currency);
   const {
   cartItems,
   setCartItems,
@@ -70,8 +66,6 @@ const deleteFromCart = (cartItemId) => {
 
 const deleteAllFromCart = () => setCartItems([]);
 
-  //const { cartItems } = useSelector((state) => state.cart);
-  console.log(cartItems);
   return (
     <Fragment>
       <SEO
