@@ -1,13 +1,13 @@
-import { Fragment } from "react";
+import { Fragment, useContext } from "react";
 import { Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { getDiscountPrice } from "../../../helpers/product";
 import { deleteFromCart } from "../../../store/slices/cart-slice"
-
+import { ShopGlobalCommonContext } from "../../../App"
 const MenuCart = () => {
   const dispatch = useDispatch();
   const currency = useSelector((state) => state.currency);
-  const { cartItems } = useSelector((state) => state.cart);
+ const { cartItems } = useContext(ShopGlobalCommonContext);
   let cartTotalPrice = 0;
 
   return (

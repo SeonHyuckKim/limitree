@@ -1,19 +1,26 @@
-import PropTypes from "prop-types";
-import { useDispatch } from "react-redux";
+import { useContext } from "react";
 import { useTranslation } from "react-i18next";
-import { setCurrency } from "../../../store/slices/currency-slice"
+import { ShopGlobalCommonContext } from "../../../App";
 
-const LanguageCurrencyChanger = ({ currency }) => {
+
+const LanguageCurrencyChanger = () => {
   const { i18n } = useTranslation();
-  const dispatch = useDispatch();
+  const { currency, setCurrency } = useContext(ShopGlobalCommonContext);
+  
   const changeLanguageTrigger = e => {
-    const languageCode = e.target.value;
-    i18n.changeLanguage(languageCode);
+     i18n.changeLanguage(e.target.value);
   };
 
   const setCurrencyTrigger = e => {
     const currencyName = e.target.value;
-    dispatch(setCurrency(currencyName));
+    const currencyMap = {
+      USD: { currencyName: "USD", currencySymbol: "$", currencyRate: 1 },
+      EUR: { currencyName: "EUR", currencySymbol: "€", currencyRate: 0.93 },
+      GBP: { currencyName: "GBP", currencySymbol: "£", currencyRate: 0.79 },
+      KRW: { currencyName: "KRW", currencySymbol: "₩", currencyRate: 1350 }
+    };
+
+    setCurrency(currencyMap[currencyName]);
   };
 
   return (
@@ -26,27 +33,34 @@ const LanguageCurrencyChanger = ({ currency }) => {
             ? "French"
             : i18n.resolvedLanguage === "de"
             ? "Germany"
+            : i18n.resolvedLanguage === "ko"
+            ? "Korean"
             : ""}{" "}
           <i className="fa fa-angle-down" />
         </span>
         <div className="lang-car-dropdown">
-          <ul>
-            <li>
-              <button value="en" onClick={e => changeLanguageTrigger(e)}>
-                English
-              </button>
-            </li>
-            <li>
-              <button value="fn" onClick={e => changeLanguageTrigger(e)}>
-                French
-              </button>
-            </li>
-            <li>
-              <button value="de" onClick={e => changeLanguageTrigger(e)}>
-                Germany
-              </button>
-            </li>
-          </ul>
+         <ul>
+          <li>
+            <button value="en" onClick={changeLanguageTrigger}>
+              English
+            </button>
+          </li>
+          <li>
+            <button value="fn" onClick={changeLanguageTrigger}>
+              French
+            </button>
+          </li>
+          <li>
+            <button value="de" onClick={changeLanguageTrigger}>
+              Germany
+            </button>
+          </li>
+          <li>
+            <button value="ko" onClick={changeLanguageTrigger}>
+              Korean
+            </button>
+          </li>
+        </ul>
         </div>
       </div>
       <div className="same-language-currency use-style">
@@ -56,18 +70,23 @@ const LanguageCurrencyChanger = ({ currency }) => {
         <div className="lang-car-dropdown">
           <ul>
             <li>
-              <button value="USD" onClick={e => setCurrencyTrigger(e)}>
+              <button value="USD" onClick={setCurrencyTrigger}>
                 USD
               </button>
             </li>
             <li>
-              <button value="EUR" onClick={e => setCurrencyTrigger(e)}>
+              <button value="EUR" onClick={setCurrencyTrigger}>
                 EUR
               </button>
             </li>
             <li>
-              <button value="GBP" onClick={e => setCurrencyTrigger(e)}>
+              <button value="GBP" onClick={setCurrencyTrigger}>
                 GBP
+              </button>
+            </li>
+            <li>
+              <button value="KRW" onClick={setCurrencyTrigger}>
+                KRW
               </button>
             </li>
           </ul>
@@ -80,8 +99,5 @@ const LanguageCurrencyChanger = ({ currency }) => {
   );
 };
 
-LanguageCurrencyChanger.propTypes = {
-  currency: PropTypes.shape({}),
-};
 
 export default LanguageCurrencyChanger;

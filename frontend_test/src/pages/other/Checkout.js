@@ -1,17 +1,19 @@
-import { Fragment } from "react";
+import { Fragment, useContext } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { getDiscountPrice } from "../../helpers/product";
 import SEO from "../../components/seo";
 import LayoutOne from "../../layouts/LayoutOne";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
+import { ShopGlobalCommonContext } from "../../App";
+
 
 const Checkout = () => {
   let cartTotalPrice = 0;
-
+  const {cartItems,currency} = useContext(ShopGlobalCommonContext);
   let { pathname } = useLocation();
-  const currency = useSelector((state) => state.currency);
-  const { cartItems } = useSelector((state) => state.cart);
+  //const currency = useSelector((state) => state.currency);
+  
 
   return (
     <Fragment>

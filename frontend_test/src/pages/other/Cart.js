@@ -16,10 +16,11 @@ const Cart = () => {
  //const dispatch = useDispatch();
   let { pathname } = useLocation();
   
-  const currency = useSelector((state) => state.currency);
+ // const currency = useSelector((state) => state.currency);
   const {
   cartItems,
-  setCartItems
+  setCartItems,
+  currency
 } = useContext(ShopGlobalCommonContext);
   const addToCart = (product) => {
   setCartItems((prev) => {

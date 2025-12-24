@@ -3,6 +3,8 @@ import ScrollToTop from "./helpers/scroll-top";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import product from "./data/products.json";
 import cart from "./data/cart.json";
+import "./i18n";
+
 
 
 // home pages
@@ -37,9 +39,12 @@ export const ShopGlobalCommonContext = createContext([]);
 const App = () => {
   const [products, setProducts] = useState(product); 
   const [cartItems, setCartItems] = useState(cart);
+  const [currency, setCurrency] = useState({
+    currencyName: "KRW", currencySymbol: "₩", currencyRate: 1350
+  });
 
   return (
-    <ShopGlobalCommonContext.Provider value={{products,setProducts,cartItems,setCartItems}}>
+    <ShopGlobalCommonContext.Provider value={{products,setProducts,cartItems,setCartItems,currency,setCurrency}}>
       <Router>
         <ScrollToTop>
           <Suspense
