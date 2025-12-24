@@ -1,22 +1,66 @@
-import { Fragment } from "react";
+import { Fragment, useContext } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
 import { getDiscountPrice } from "../../helpers/product";
 import SEO from "../../components/seo";
 import LayoutOne from "../../layouts/LayoutOne";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
 import Rating from "../../components/product/sub-components/ProductRating";
-import { addToCart } from "../../store/slices/cart-slice";
-import { deleteFromCompare } from "../../store/slices/compare-slice";
+import { ShopGlobalCommonContext } from "../../App";
+import cogoToast from "cogo-toast";
 
 const Compare = () => {
-  const dispatch = useDispatch();
   let { pathname } = useLocation();
 
-  const currency = useSelector((state) => state.currency);
-  const { compareItems } = useSelector((state) => state.compare);
-  const { cartItems } = useSelector((state) => state.cart);
+  const { cartItems, setCartItems, currency, compareItems, setCompareItems } =
+    useContext(ShopGlobalCommonContext);
+  const addToCart = (product) => {
+    setCartItems((prev) => {
+      const exist = prev.find(
+        (item) =>
+          item.id === product.id &&
+          item.selectedProductColor === product.selectedProductColor &&
+          item.selectedProductSize === product.selectedProductSize
+      );
 
+      if (exist) {
+        return prev.map((item) =>
+          item.cartItemId === exist.cartItemId
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      }
+
+      return [
+        ...prev,
+        {
+          ...product,
+          quantity: 1,
+          cartItemId: Date.now(),
+        },
+      ];
+    });
+  };
+const addToCompare = (product) => {
+    setCompareItems((prev) => {
+      const isInCompare = prev.findIndex((item) => item.id === product.id);
+      if (isInCompare > -1) {
+        cogoToast.info("Product already in compare", { position: "bottom-left" });
+        return prev;
+      }
+      cogoToast.success("Added To compare", { position: "bottom-left" });
+      return [...prev, product];
+    });
+  };
+
+  // Compare에서 삭제
+  const deleteFromCompare = (id) => {
+    setCompareItems((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  // Compare 전체 삭제
+  const deleteAllFromCompare = () => {
+    setCompareItems([]);
+  };
   return (
     <Fragment>
       <SEO
@@ -25,11 +69,11 @@ const Compare = () => {
       />
       <LayoutOne headerTop="visible">
         {/* breadcrumb */}
-        <Breadcrumb 
+        <Breadcrumb
           pages={[
-            {label: "Home", path: process.env.PUBLIC_URL + "/" },
-            {label: "Compare", path: process.env.PUBLIC_URL + pathname }
-          ]} 
+            { label: "Home", path: process.env.PUBLIC_URL + "/" },
+            { label: "Compare", path: process.env.PUBLIC_URL + pathname },
+          ]}
         />
         <div className="compare-main-area pt-90 pb-100">
           <div className="container">
@@ -44,14 +88,14 @@ const Compare = () => {
                             <th className="title-column">Product Info</th>
                             {compareItems.map((compareItem, key) => {
                               const cartItem = cartItems.find(
-                                item => item.id === compareItem.id
+                                (item) => item.id === compareItem.id
                               );
                               return (
                                 <td className="product-image-title" key={key}>
                                   <div className="compare-remove">
                                     <button
                                       onClick={() =>
-                                        dispatch(deleteFromCompare(compareItem.id))
+                                        deleteFromCompare(compareItem.id)
                                       }
                                     >
                                       <i className="pe-7s-trash" />
@@ -105,9 +149,7 @@ const Compare = () => {
                                     ) : compareItem.stock &&
                                       compareItem.stock > 0 ? (
                                       <button
-                                        onClick={() =>
-                                          dispatch(addToCart(compareItem))
-                                        }
+                                        onClick={() => addToCart(compareItem)}
                                         className={
                                           cartItem !== undefined &&
                                           cartItem.quantity > 0
@@ -232,4 +274,3 @@ const Compare = () => {
 };
 
 export default Compare;
-

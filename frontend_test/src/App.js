@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import product from "./data/products.json";
 import cart from "./data/cart.json";
 import wishlist from "./data/wishlist.json";
+import compare from "./data/compare.json";
 
 import "./i18n";
 
@@ -45,9 +46,9 @@ const App = () => {
     currencyName: "KRW", currencySymbol: "₩", currencyRate: 1350
   });
   const [wishlistItems, setWishlistItems] = useState(wishlist);
-
+  const [compareItems, setCompareItems ] = useState(compare);
   return (
-    <ShopGlobalCommonContext.Provider value={{products,setProducts,cartItems,setCartItems,currency,setCurrency,wishlistItems,setWishlistItems}}>
+    <ShopGlobalCommonContext.Provider value={{products,setProducts,cartItems,setCartItems,currency,setCurrency,wishlistItems,setWishlistItems,compareItems, setCompareItems}}>
       <Router>
         <ScrollToTop>
           <Suspense
