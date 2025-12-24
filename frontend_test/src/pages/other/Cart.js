@@ -1,23 +1,24 @@
-import { Fragment, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { Fragment, useState, useContext  } from "react";
+//import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation } from "react-router-dom";
 import SEO from "../../components/seo";
 import { getDiscountPrice } from "../../helpers/product";
 import LayoutOne from "../../layouts/LayoutOne";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
-import { addToCart, decreaseQuantity, deleteFromCart, deleteAllFromCart } from "../../store/slices/cart-slice";
+//import { addToCart, decreaseQuantity, deleteFromCart, deleteAllFromCart } from "../../store/slices/cart-slice";
 import { cartItemStock } from "../../helpers/product";
+import { ShopGlobalCommonContext } from "../../App";
 
 const Cart = () => {
   let cartTotalPrice = 0;
-
+  const { cart, setCart } = useContext(ShopGlobalCommonContext);
   const [quantityCount] = useState(1);
-  const dispatch = useDispatch();
+  //const dispatch = useDispatch();
   let { pathname } = useLocation();
   
   const currency = useSelector((state) => state.currency);
-  const { cartItems } = useSelector((state) => state.cart);
-
+  //const { cartItems } = useSelector((state) => state.cart);
+  
   return (
     <Fragment>
       <SEO
@@ -35,7 +36,7 @@ const Cart = () => {
         />
         <div className="cart-main-area pt-90 pb-100">
           <div className="container">
-            {cartItems && cartItems.length >= 1 ? (
+            {cart && cart.length >= 1 ? (
               <Fragment>
                 <h3 className="cart-page-title">Your cart items</h3>
                 <div className="row">
@@ -53,7 +54,7 @@ const Cart = () => {
                           </tr>
                         </thead>
                         <tbody>
-                          {cartItems.map((cartItem, key) => {
+                          {cart.map((cartItem, key) => {
                             const discountedPrice = getDiscountPrice(
                               cartItem.price,
                               cartItem.discount

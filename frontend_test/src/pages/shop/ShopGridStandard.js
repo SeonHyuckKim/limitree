@@ -10,7 +10,7 @@ import ShopSidebar from '../../wrappers/product/ShopSidebar';
 import ShopTopbar from '../../wrappers/product/ShopTopbar';
 import ShopProducts from '../../wrappers/product/ShopProducts';
 import {ShopGlobalCommonContext} from "../../App"
-import products from "../../data/products.json";
+//import products from "../../data/products.json";
 
 const ShopGridStandard = () => {
     const [layout, setLayout] = useState('grid three-column');
@@ -23,7 +23,7 @@ const ShopGridStandard = () => {
     const [currentData, setCurrentData] = useState([]);
     const [sortedProducts, setSortedProducts] = useState([]);
     //const { products } = useSelector((state) => state.product);
-    //const { products } =useContext(ShopGlobalCommonContext);
+    const { products } =useContext(ShopGlobalCommonContext);
     
     
     const pageLimit = 15;
