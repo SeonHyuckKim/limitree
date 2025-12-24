@@ -1,16 +1,17 @@
 import PropTypes from "prop-types";
-import React, { Fragment } from "react";
-import { useSelector } from "react-redux";
+import React, { Fragment, useContext } from "react";
 import ProductGridListSingle from "../../components/product/ProductGridListSingle";
+import { ShopGlobalCommonContext } from "../../App"; // Redux 대신 context import
+
+
+
 
 const ProductGridList = ({
   products,
   spaceBottomClass
 }) => {
-  const currency = useSelector((state) => state.currency);
-  const { cartItems } = useSelector((state) => state.cart);
-  const { wishlistItems } = useSelector((state) => state.wishlist);
-  const { compareItems } = useSelector((state) => state.compare);
+   const { currency,cartItems, setCartItems, wishlistItems, setWishlistItems, compareItems, setCompareItems } = useContext(ShopGlobalCommonContext);
+  
   
   return (
     <Fragment>

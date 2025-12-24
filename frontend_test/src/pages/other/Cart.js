@@ -19,16 +19,16 @@ const Cart = () => {
   currency
 } = useContext(ShopGlobalCommonContext);
   const addToCart = (product) => {
-  setCartItems((prev) => {
+  setCartItems(prev => {
     const exist = prev.find(
-      (item) =>
+      item =>
         item.id === product.id &&
-        item.selectedProductColor === product.selectedProductColor &&
-        item.selectedProductSize === product.selectedProductSize
+        (item.selectedProductColor ?? null) === (product.selectedProductColor ?? null) &&
+        (item.selectedProductSize ?? null) === (product.selectedProductSize ?? null)
     );
 
     if (exist) {
-      return prev.map((item) =>
+      return prev.map(item =>
         item.cartItemId === exist.cartItemId
           ? { ...item, quantity: item.quantity + 1 }
           : item
