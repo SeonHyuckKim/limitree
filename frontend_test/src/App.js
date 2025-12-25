@@ -54,6 +54,7 @@ const App = () => {
     currencyName: 'KRW',
     currencySymbol: '₩',
     currencyRate: 1350,
+    decimal: 0,
   });
 
   /* ======================
