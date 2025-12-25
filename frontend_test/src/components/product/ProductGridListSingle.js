@@ -96,11 +96,11 @@ const ProductGridListSingle = ({
               </button>
             </div>
 
-            <div className="pro-same-action pro-quickview">
+            {/* <div className="pro-same-action pro-quickview">
               <button onClick={() => setModalShow(true)} title="Quick View">
                 <i className="pe-7s-look" />
               </button>
-            </div>
+            </div> */}
           </div>
         </div>
 

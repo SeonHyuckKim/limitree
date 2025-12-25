@@ -1,278 +1,143 @@
-import { Fragment, useContext } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { getDiscountPrice } from "../../helpers/product";
-import SEO from "../../components/seo";
-import LayoutOne from "../../layouts/LayoutOne";
-import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
-import { ShopGlobalCommonContext } from "../../App";
-import cogoToast from "cogo-toast";
+import { Fragment, useContext } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { getDiscountPrice } from '../../helpers/product';
+import SEO from '../../components/seo';
+import LayoutOne from '../../layouts/LayoutOne';
+import Breadcrumb from '../../wrappers/breadcrumb/Breadcrumb';
+import { ShopGlobalCommonContext } from '../../App';
 
 const Wishlist = () => {
   let { pathname } = useLocation();
+
+  /* ===============================
+     App Context에서 필요한 것만 사용
+     =============================== */
   const {
     cartItems,
     currency,
-    setCartItems,
     wishlistItems,
-    setWishlistItems
+    addToCartHandler,
+    deleteFromWishlistHandler,
+    deleteAllFromWishlistHandler,
   } = useContext(ShopGlobalCommonContext);
-  const addToCart = (product) => {
-  setCartItems((prev) => {
-    const exist = prev.find(
-      (item) =>
-        item.id === product.id &&
-        item.selectedProductColor === product.selectedProductColor &&
-        item.selectedProductSize === product.selectedProductSize
-    );
-
-    if (exist) {
-      return prev.map((item) =>
-        item.cartItemId === exist.cartItemId
-          ? { ...item, quantity: item.quantity + 1 }
-          : item
-      );
-    }
-
-    return [
-      ...prev,
-      {
-        ...product,
-        quantity: 1,
-        cartItemId: Date.now()
-      }
-    ];
-  });
-};
-const addToWishlist = product => {
-  setWishlistItems(prev => {
-    const isInWishlist = prev.findIndex(
-      item => item.id === product.id
-    );
-
-    if (isInWishlist > -1) {
-      cogoToast.info("Product already in wishlist", {
-        position: "bottom-left"
-      });
-      return prev;
-    }
-
-    cogoToast.success("Added To wishlist", {
-      position: "bottom-left"
-    });
-
-    return [...prev, product];
-  });
-};
-const deleteFromWishlist = id => {
-  setWishlistItems(prev => prev.filter(item => item.id !== id));
-};
-const deleteAllFromWishlist = () => {
-  setWishlistItems([]);
-};
 
   return (
     <Fragment>
-      <SEO
-        titleTemplate="Wishlist"
-        description="Wishlist page of flone react minimalist eCommerce template."
-      />
+      <SEO titleTemplate="Wishlist" description="Wishlist page" />
+
       <LayoutOne headerTop="visible">
-        {/* breadcrumb */}
-        <Breadcrumb 
+        <Breadcrumb
           pages={[
-            {label: "Home", path: process.env.PUBLIC_URL + "/" },
-            {label: "Wishlist", path: process.env.PUBLIC_URL + pathname }
-          ]} 
+            { label: 'Home', path: process.env.PUBLIC_URL + '/' },
+            { label: 'Wishlist', path: process.env.PUBLIC_URL + pathname },
+          ]}
         />
+
         <div className="cart-main-area pt-90 pb-100">
           <div className="container">
-            {wishlistItems && wishlistItems.length >= 1 ? (
+            {wishlistItems && wishlistItems.length > 0 ? (
               <Fragment>
                 <h3 className="cart-page-title">Your wishlist items</h3>
-                <div className="row">
-                  <div className="col-12">
-                    <div className="table-content table-responsive cart-table-content">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>Image</th>
-                            <th>Product Name</th>
-                            <th>Unit Price</th>
-                            <th>Add To Cart</th>
-                            <th>action</th>
+
+                <div className="table-content table-responsive cart-table-content">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Image</th>
+                        <th>Product Name</th>
+                        <th>Unit Price</th>
+                        <th>Add To Cart</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      {wishlistItems.map((item) => {
+                        const discountedPrice = getDiscountPrice(item.price, item.discount);
+
+                        const finalPrice = (item.price * currency.currencyRate).toFixed(2);
+
+                        const finalDiscountedPrice = discountedPrice
+                          ? (discountedPrice * currency.currencyRate).toFixed(2)
+                          : null;
+
+                        const cartItem = cartItems.find((cart) => cart.id === item.id);
+
+                        return (
+                          <tr key={item.id}>
+                            {/* 이미지 */}
+                            <td className="product-thumbnail">
+                              <Link to={`/product/${item.id}`}>
+                                <img src={process.env.PUBLIC_URL + item.image[0]} alt="" />
+                              </Link>
+                            </td>
+
+                            {/* 상품명 */}
+                            <td className="product-name text-center">
+                              <Link to={`/product/${item.id}`}>{item.name}</Link>
+                            </td>
+
+                            {/* 가격 */}
+                            <td className="product-price-cart">
+                              {finalDiscountedPrice ? (
+                                <>
+                                  <span className="amount old">
+                                    {currency.currencySymbol + finalPrice}
+                                  </span>
+                                  <span className="amount">
+                                    {currency.currencySymbol + finalDiscountedPrice}
+                                  </span>
+                                </>
+                              ) : (
+                                <span className="amount">
+                                  {currency.currencySymbol + finalPrice}
+                                </span>
+                              )}
+                            </td>
+
+                            {/* 장바구니 */}
+                            <td className="product-wishlist-cart">
+                              <button
+                                onClick={() => addToCartHandler(item)}
+                                disabled={cartItem}
+                                className={cartItem ? 'active' : ''}
+                              >
+                                {cartItem ? 'Added' : 'Add to cart'}
+                              </button>
+                            </td>
+
+                            {/* 삭제 */}
+                            <td className="product-remove">
+                              <button onClick={() => deleteFromWishlistHandler(item.id)}>
+                                <i className="fa fa-times" />
+                              </button>
+                            </td>
                           </tr>
-                        </thead>
-                        <tbody>
-                          {wishlistItems.map((wishlistItem, key) => {
-                            const discountedPrice = getDiscountPrice(
-                              wishlistItem.price,
-                              wishlistItem.discount
-                            );
-                            const finalProductPrice = (
-                              wishlistItem.price * currency.currencyRate
-                            ).toFixed(2);
-                            const finalDiscountedPrice = (
-                              discountedPrice * currency.currencyRate
-                            ).toFixed(2);
-                            const cartItem = cartItems.find(
-                              item => item.id === wishlistItem.id
-                            );
-                            return (
-                              <tr key={key}>
-                                <td className="product-thumbnail">
-                                  <Link
-                                    to={
-                                      process.env.PUBLIC_URL +
-                                      "/product/" +
-                                      wishlistItem.id
-                                    }
-                                  >
-                                    <img
-                                      className="img-fluid"
-                                      src={
-                                        process.env.PUBLIC_URL +
-                                        wishlistItem.image[0]
-                                      }
-                                      alt=""
-                                    />
-                                  </Link>
-                                </td>
-
-                                <td className="product-name text-center">
-                                  <Link
-                                    to={
-                                      process.env.PUBLIC_URL +
-                                      "/product/" +
-                                      wishlistItem.id
-                                    }
-                                  >
-                                    {wishlistItem.name}
-                                  </Link>
-                                </td>
-
-                                <td className="product-price-cart">
-                                  {discountedPrice !== null ? (
-                                    <Fragment>
-                                      <span className="amount old">
-                                        {currency.currencySymbol +
-                                          finalProductPrice}
-                                      </span>
-                                      <span className="amount">
-                                        {currency.currencySymbol +
-                                          finalDiscountedPrice}
-                                      </span>
-                                    </Fragment>
-                                  ) : (
-                                    <span className="amount">
-                                      {currency.currencySymbol +
-                                        finalProductPrice}
-                                    </span>
-                                  )}
-                                </td>
-
-                                <td className="product-wishlist-cart">
-                                  {wishlistItem.affiliateLink ? (
-                                    <a
-                                      href={wishlistItem.affiliateLink}
-                                      rel="noopener noreferrer"
-                                      target="_blank"
-                                    >
-                                      {" "}
-                                      Buy now{" "}
-                                    </a>
-                                  ) : wishlistItem.variation &&
-                                    wishlistItem.variation.length >= 1 ? (
-                                    <Link
-                                      to={`${process.env.PUBLIC_URL}/product/${wishlistItem.id}`}
-                                    >
-                                      Select option
-                                    </Link>
-                                  ) : wishlistItem.stock &&
-                                    wishlistItem.stock > 0 ? (
-                                    <button
-                                      onClick={() =>
-                                        addToCart(wishlistItem)
-                                      }
-                                      className={
-                                        cartItem !== undefined &&
-                                        cartItem.quantity > 0
-                                          ? "active"
-                                          : ""
-                                      }
-                                      disabled={
-                                        cartItem !== undefined &&
-                                        cartItem.quantity > 0
-                                      }
-                                      title={
-                                        wishlistItem !== undefined
-                                          ? "Added to cart"
-                                          : "Add to cart"
-                                      }
-                                    >
-                                      {cartItem !== undefined &&
-                                      cartItem.quantity > 0
-                                        ? "Added"
-                                        : "Add to cart"}
-                                    </button>
-                                  ) : (
-                                    <button disabled className="active">
-                                      Out of stock
-                                    </button>
-                                  )}
-                                </td>
-
-                                <td className="product-remove">
-                                  <button
-                                    onClick={() =>
-                                      deleteFromWishlist(wishlistItem.id)
-                                    }
-                                  >
-                                    <i className="fa fa-times"></i>
-                                  </button>
-                                </td>
-                              </tr>
-                            );
-                          })}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
+                        );
+                      })}
+                    </tbody>
+                  </table>
                 </div>
 
-                <div className="row">
-                  <div className="col-lg-12">
-                    <div className="cart-shiping-update-wrapper">
-                      <div className="cart-shiping-update">
-                        <Link
-                          to={process.env.PUBLIC_URL + "/shop-grid-standard"}
-                        >
-                          Continue Shopping
-                        </Link>
-                      </div>
-                      <div className="cart-clear">
-                        <button onClick={() => deleteAllFromWishlist()}>
-                          Clear Wishlist
-                        </button>
-                      </div>
-                    </div>
+                {/* 하단 버튼 */}
+                <div className="cart-shiping-update-wrapper">
+                  <div className="cart-shiping-update">
+                    <Link to={process.env.PUBLIC_URL + '/shop-grid-standard'}>
+                      Continue Shopping
+                    </Link>
+                  </div>
+
+                  <div className="cart-clear">
+                    <button onClick={deleteAllFromWishlistHandler}>Clear Wishlist</button>
                   </div>
                 </div>
               </Fragment>
             ) : (
-              <div className="row">
-                <div className="col-lg-12">
-                  <div className="item-empty-area text-center">
-                    <div className="item-empty-area__icon mb-30">
-                      <i className="pe-7s-like"></i>
-                    </div>
-                    <div className="item-empty-area__text">
-                      No items found in wishlist <br />{" "}
-                      <Link to={process.env.PUBLIC_URL + "/shop-grid-standard"}>
-                        Add Items
-                      </Link>
-                    </div>
-                  </div>
-                </div>
+              /* 비어있을 때 */
+              <div className="item-empty-area text-center">
+                <i className="pe-7s-like" />
+                <p>No items found in wishlist</p>
+                <Link to="/shop-grid-standard">Add Items</Link>
               </div>
             )}
           </div>

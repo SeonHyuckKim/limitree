@@ -1,91 +1,46 @@
-import { Fragment, useContext, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { Link, useLocation } from "react-router-dom";
-import SEO from "../../components/seo";
-import { getDiscountPrice } from "../../helpers/product";
-import LayoutOne from "../../layouts/LayoutOne";
-import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
-import { ShopGlobalCommonContext } from "../../App";
+import { Fragment, useContext } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import SEO from '../../components/seo';
+import { getDiscountPrice } from '../../helpers/product';
+import LayoutOne from '../../layouts/LayoutOne';
+import Breadcrumb from '../../wrappers/breadcrumb/Breadcrumb';
+import { ShopGlobalCommonContext } from '../../App';
 
 const Cart = () => {
   let cartTotalPrice = 0;
-  
-  const [quantityCount] = useState(1);
   let { pathname } = useLocation();
-  
+
+  /* ===============================
+     ✅ Context에서만 가져옴
+  =============================== */
   const {
-  cartItems,
-  setCartItems,
-  currency
-} = useContext(ShopGlobalCommonContext);
-  const addToCart = (product) => {
-  setCartItems(prev => {
-    const exist = prev.find(
-      item =>
-        item.id === product.id &&
-        (item.selectedProductColor ?? null) === (product.selectedProductColor ?? null) &&
-        (item.selectedProductSize ?? null) === (product.selectedProductSize ?? null)
-    );
-
-    if (exist) {
-      return prev.map(item =>
-        item.cartItemId === exist.cartItemId
-          ? { ...item, quantity: item.quantity + 1 }
-          : item
-      );
-    }
-
-    return [
-      ...prev,
-      {
-        ...product,
-        quantity: 1,
-        cartItemId: Date.now()
-      }
-    ];
-  });
-};
-
-const decreaseQuantity = (product) => {
-  setCartItems((prev) =>
-    product.quantity === 1
-      ? prev.filter((i) => i.cartItemId !== product.cartItemId)
-      : prev.map((i) =>
-          i.cartItemId === product.cartItemId
-            ? { ...i, quantity: i.quantity - 1 }
-            : i
-        )
-  );
-};
-
-const deleteFromCart = (cartItemId) => {
-  setCartItems((prev) =>
-    prev.filter((item) => item.cartItemId !== cartItemId)
-  );
-};
-
-const deleteAllFromCart = () => setCartItems([]);
+    cartItems,
+    currency,
+    addToCartHandler,
+    decreaseCartHandler,
+    deleteFromCartHandler,
+    deleteAllFromCartHandler,
+  } = useContext(ShopGlobalCommonContext);
 
   return (
     <Fragment>
-      <SEO
-        titleTemplate="Cart"
-        description="Cart page of flone react minimalist eCommerce template."
-      />
+      <SEO titleTemplate="Cart" description="Cart page" />
 
       <LayoutOne headerTop="visible">
         {/* breadcrumb */}
-        <Breadcrumb 
+        <Breadcrumb
           pages={[
-            {label: "Home", path: process.env.PUBLIC_URL + "/" },
-            {label: "Cart", path: process.env.PUBLIC_URL + pathname }
-          ]} 
+            { label: 'Home', path: process.env.PUBLIC_URL + '/' },
+            { label: 'Cart', path: process.env.PUBLIC_URL + pathname },
+          ]}
         />
+
         <div className="cart-main-area pt-90 pb-100">
           <div className="container">
             {cartItems && cartItems.length >= 1 ? (
               <Fragment>
                 <h3 className="cart-page-title">Your cart items</h3>
+
                 <div className="row">
                   <div className="col-12">
                     <div className="table-content table-responsive cart-table-content">
@@ -100,86 +55,65 @@ const deleteAllFromCart = () => setCartItems([]);
                             <th>action</th>
                           </tr>
                         </thead>
+
                         <tbody>
-                          {cartItems.map((cartItem, key) => {
+                          {cartItems.map((cartItem) => {
                             const discountedPrice = getDiscountPrice(
                               cartItem.price,
                               cartItem.discount
                             );
+
                             const finalProductPrice = (
                               cartItem.price * currency.currencyRate
                             ).toFixed(2);
-                            const finalDiscountedPrice = (
-                              discountedPrice * currency.currencyRate
-                            ).toFixed(2);
 
-                            discountedPrice != null
-                              ? (cartTotalPrice +=
-                                  finalDiscountedPrice * cartItem.quantity)
-                              : (cartTotalPrice +=
-                                  finalProductPrice * cartItem.quantity);
+                            const finalDiscountedPrice = discountedPrice
+                              ? (discountedPrice * currency.currencyRate).toFixed(2)
+                              : null;
+
+                            discountedPrice
+                              ? (cartTotalPrice += finalDiscountedPrice * cartItem.quantity)
+                              : (cartTotalPrice += finalProductPrice * cartItem.quantity);
+
                             return (
-                              <tr key={key}>
+                              <tr key={cartItem.cartItemId}>
                                 <td className="product-thumbnail">
-                                  <Link
-                                    to={
-                                      process.env.PUBLIC_URL +
-                                      "/product/" +
-                                      cartItem.id
-                                    }
-                                  >
+                                  <Link to={process.env.PUBLIC_URL + '/product/' + cartItem.id}>
                                     <img
                                       className="img-fluid"
-                                      src={
-                                        process.env.PUBLIC_URL +
-                                        cartItem.image[0]
-                                      }
+                                      src={process.env.PUBLIC_URL + cartItem.image[0]}
                                       alt=""
                                     />
                                   </Link>
                                 </td>
 
                                 <td className="product-name">
-                                  <Link
-                                    to={
-                                      process.env.PUBLIC_URL +
-                                      "/product/" +
-                                      cartItem.id
-                                    }
-                                  >
+                                  <Link to={process.env.PUBLIC_URL + '/product/' + cartItem.id}>
                                     {cartItem.name}
                                   </Link>
+
                                   {cartItem.selectedProductColor &&
-                                  cartItem.selectedProductSize ? (
-                                    <div className="cart-item-variation">
-                                      <span>
-                                        Color: {cartItem.selectedProductColor}
-                                      </span>
-                                      <span>
-                                        Size: {cartItem.selectedProductSize}
-                                      </span>
-                                    </div>
-                                  ) : (
-                                    ""
-                                  )}
+                                    cartItem.selectedProductSize && (
+                                      <div className="cart-item-variation">
+                                        <span>Color: {cartItem.selectedProductColor}</span>
+                                        <span>Size: {cartItem.selectedProductSize}</span>
+                                      </div>
+                                    )}
                                 </td>
 
                                 <td className="product-price-cart">
-                                  {discountedPrice !== null ? (
+                                  {discountedPrice ? (
                                     <Fragment>
                                       <span className="amount old">
-                                        {currency.currencySymbol +
-                                          finalProductPrice}
+                                        {currency.currencySymbol + finalProductPrice}
                                       </span>
                                       <span className="amount">
-                                        {currency.currencySymbol +
-                                          finalDiscountedPrice}
+                                        {currency.currencySymbol + finalDiscountedPrice}
                                       </span>
                                     </Fragment>
                                   ) : (
                                     <span className="amount">
-                                      {currency.currencySymbol +
-                                        finalProductPrice}
+                                      {currency.currencySymbol + finalProductPrice}
                                     </span>
                                   )}
                                 </td>
@@ -188,58 +122,38 @@ const deleteAllFromCart = () => setCartItems([]);
                                   <div className="cart-plus-minus">
                                     <button
                                       className="dec qtybutton"
-                                      onClick={() =>
-                                        decreaseQuantity(cartItem)
-                                      }
+                                      onClick={() => decreaseCartHandler(cartItem.cartItemId)}
                                     >
                                       -
                                     </button>
+
                                     <input
                                       className="cart-plus-minus-box"
                                       type="text"
                                       value={cartItem.quantity}
                                       readOnly
                                     />
+
                                     <button
                                       className="inc qtybutton"
-                                      onClick={() =>
-                                        addToCart({
-                                          ...cartItem,
-                                          quantity: quantityCount
-                                        })
-                                      }
-                                     /*  disabled={
-                                        cartItem !== undefined &&
-                                        cartItem.quantity &&
-                                        cartItem.quantity >=
-                                          cartItemStock(
-                                            cartItem,
-                                            cartItem.selectedProductColor,
-                                            cartItem.selectedProductSize
-                                          )
-                                      } */
+                                      onClick={() => addToCartHandler(cartItem)}
                                     >
                                       +
                                     </button>
                                   </div>
                                 </td>
+
                                 <td className="product-subtotal">
-                                  {discountedPrice !== null
+                                  {discountedPrice
                                     ? currency.currencySymbol +
-                                      (
-                                        finalDiscountedPrice * cartItem.quantity
-                                      ).toFixed(2)
+                                      (finalDiscountedPrice * cartItem.quantity).toFixed(2)
                                     : currency.currencySymbol +
-                                      (
-                                        finalProductPrice * cartItem.quantity
-                                      ).toFixed(2)}
+                                      (finalProductPrice * cartItem.quantity).toFixed(2)}
                                 </td>
 
                                 <td className="product-remove">
                                   <button
-                                    onClick={() =>
-                                      deleteFromCart(cartItem.cartItemId)
-                                    }
+                                    onClick={() => deleteFromCartHandler(cartItem.cartItemId)}
                                   >
                                     <i className="fa fa-times"></i>
                                   </button>
@@ -252,25 +166,24 @@ const deleteAllFromCart = () => setCartItems([]);
                     </div>
                   </div>
                 </div>
+
+                {/* ===== 하단 버튼 ===== */}
                 <div className="row">
                   <div className="col-lg-12">
                     <div className="cart-shiping-update-wrapper">
                       <div className="cart-shiping-update">
-                        <Link
-                          to={process.env.PUBLIC_URL + "/shop-grid-standard"}
-                        >
+                        <Link to={process.env.PUBLIC_URL + '/shop-grid-standard'}>
                           Continue Shopping
                         </Link>
                       </div>
                       <div className="cart-clear">
-                        <button onClick={() => deleteAllFromCart()}>
-                          Clear Shopping Cart
-                        </button>
+                        <button onClick={deleteAllFromCartHandler}>Clear Shopping Cart</button>
                       </div>
                     </div>
                   </div>
                 </div>
 
+                {/* ===== 하단 3컬럼 (배송 / 쿠폰 / 총합) ===== */}
                 <div className="row">
                   <div className="col-lg-4 col-md-6">
                     <div className="cart-tax">
@@ -280,37 +193,29 @@ const deleteAllFromCart = () => setCartItems([]);
                         </h4>
                       </div>
                       <div className="tax-wrapper">
-                        <p>
-                          Enter your destination to get a shipping estimate.
-                        </p>
+                        <p>Enter your destination to get a shipping estimate.</p>
                         <div className="tax-select-wrapper">
                           <div className="tax-select">
                             <label>* Country</label>
                             <select className="email s-email s-wid">
                               <option>Bangladesh</option>
                               <option>Albania</option>
-                              <option>Åland Islands</option>
-                              <option>Afghanistan</option>
                               <option>Belgium</option>
                             </select>
                           </div>
                           <div className="tax-select">
                             <label>* Region / State</label>
                             <select className="email s-email s-wid">
-                              <option>Bangladesh</option>
-                              <option>Albania</option>
-                              <option>Åland Islands</option>
-                              <option>Afghanistan</option>
-                              <option>Belgium</option>
+                              <option>Dhaka</option>
+                              <option>Tirana</option>
+                              <option>Brussels</option>
                             </select>
                           </div>
                           <div className="tax-select">
                             <label>* Zip/Postal Code</label>
                             <input type="text" />
                           </div>
-                          <button className="cart-btn-2" type="submit">
-                            Get A Quote
-                          </button>
+                          <button className="cart-btn-2">Get A Quote</button>
                         </div>
                       </div>
                     </div>
@@ -319,17 +224,13 @@ const deleteAllFromCart = () => setCartItems([]);
                   <div className="col-lg-4 col-md-6">
                     <div className="discount-code-wrapper">
                       <div className="title-wrap">
-                        <h4 className="cart-bottom-title section-bg-gray">
-                          Use Coupon Code
-                        </h4>
+                        <h4 className="cart-bottom-title section-bg-gray">Use Coupon Code</h4>
                       </div>
                       <div className="discount-code">
                         <p>Enter your coupon code if you have one.</p>
                         <form>
-                          <input type="text" required name="name" />
-                          <button className="cart-btn-2" type="submit">
-                            Apply Coupon
-                          </button>
+                          <input type="text" />
+                          <button className="cart-btn-2">Apply Coupon</button>
                         </form>
                       </div>
                     </div>
@@ -338,26 +239,17 @@ const deleteAllFromCart = () => setCartItems([]);
                   <div className="col-lg-4 col-md-12">
                     <div className="grand-totall">
                       <div className="title-wrap">
-                        <h4 className="cart-bottom-title section-bg-gary-cart">
-                          Cart Total
-                        </h4>
+                        <h4 className="cart-bottom-title section-bg-gary-cart">Cart Total</h4>
                       </div>
                       <h5>
-                        Total products{" "}
-                        <span>
-                          {currency.currencySymbol + cartTotalPrice.toFixed(2)}
-                        </span>
+                        Total products{' '}
+                        <span>{currency.currencySymbol + cartTotalPrice.toFixed(2)}</span>
                       </h5>
-
                       <h4 className="grand-totall-title">
-                        Grand Total{" "}
-                        <span>
-                          {currency.currencySymbol + cartTotalPrice.toFixed(2)}
-                        </span>
+                        Grand Total{' '}
+                        <span>{currency.currencySymbol + cartTotalPrice.toFixed(2)}</span>
                       </h4>
-                      <Link to={process.env.PUBLIC_URL + "/checkout"}>
-                        Proceed to Checkout
-                      </Link>
+                      <Link to={process.env.PUBLIC_URL + '/checkout'}>Proceed to Checkout</Link>
                     </div>
                   </div>
                 </div>
@@ -370,10 +262,8 @@ const deleteAllFromCart = () => setCartItems([]);
                       <i className="pe-7s-cart"></i>
                     </div>
                     <div className="item-empty-area__text">
-                      No items found in cart <br />{" "}
-                      <Link to={process.env.PUBLIC_URL + "/shop-grid-standard"}>
-                        Shop Now
-                      </Link>
+                      No items found in cart <br />
+                      <Link to={process.env.PUBLIC_URL + '/shop-grid-standard'}>Shop Now</Link>
                     </div>
                   </div>
                 </div>

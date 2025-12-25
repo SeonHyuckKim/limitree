@@ -1,15 +1,10 @@
-import { Fragment, useContext } from "react";
-import { Link } from "react-router-dom";
-import { getDiscountPrice } from "../../../helpers/product";
-import { ShopGlobalCommonContext } from "../../../App"
+import { Fragment, useContext } from 'react';
+import { Link } from 'react-router-dom';
+import { getDiscountPrice } from '../../../helpers/product';
+import { ShopGlobalCommonContext } from '../../../App';
 const MenuCart = () => {
- const { cartItems,setCartItems,currency } = useContext(ShopGlobalCommonContext);
+  const { cartItems, currency, deleteFromCartHandler } = useContext(ShopGlobalCommonContext);
   let cartTotalPrice = 0;
-  const deleteFromCart = (cartItemId) => {
-  setCartItems((prev) =>
-    prev.filter((item) => item.cartItemId !== cartItemId)
-  );
-};
 
   return (
     <div className="shopping-cart-content">
@@ -17,16 +12,9 @@ const MenuCart = () => {
         <Fragment>
           <ul>
             {cartItems.map((item) => {
-              const discountedPrice = getDiscountPrice(
-                item.price,
-                item.discount
-              );
-              const finalProductPrice = (
-                item.price * currency.currencyRate
-              ).toFixed(2);
-              const finalDiscountedPrice = (
-                discountedPrice * currency.currencyRate
-              ).toFixed(2);
+              const discountedPrice = getDiscountPrice(item.price, item.discount);
+              const finalProductPrice = (item.price * currency.currencyRate).toFixed(2);
+              const finalDiscountedPrice = (discountedPrice * currency.currencyRate).toFixed(2);
 
               discountedPrice != null
                 ? (cartTotalPrice += finalDiscountedPrice * item.quantity)
@@ -35,7 +23,7 @@ const MenuCart = () => {
               return (
                 <li className="single-shopping-cart" key={item.cartItemId}>
                   <div className="shopping-cart-img">
-                    <Link to={process.env.PUBLIC_URL + "/product/" + item.id}>
+                    <Link to={process.env.PUBLIC_URL + '/product/' + item.id}>
                       <img
                         alt=""
                         src={process.env.PUBLIC_URL + item.image[0]}
@@ -45,12 +33,7 @@ const MenuCart = () => {
                   </div>
                   <div className="shopping-cart-title">
                     <h4>
-                      <Link
-                        to={process.env.PUBLIC_URL + "/product/" + item.id}
-                      >
-                        {" "}
-                        {item.name}{" "}
-                      </Link>
+                      <Link to={process.env.PUBLIC_URL + '/product/' + item.id}> {item.name} </Link>
                     </h4>
                     <h6>Qty: {item.quantity}</h6>
                     <span>
@@ -58,18 +41,17 @@ const MenuCart = () => {
                         ? currency.currencySymbol + finalDiscountedPrice
                         : currency.currencySymbol + finalProductPrice}
                     </span>
-                    {item.selectedProductColor &&
-                    item.selectedProductSize ? (
+                    {item.selectedProductColor && item.selectedProductSize ? (
                       <div className="cart-item-variation">
                         <span>Color: {item.selectedProductColor}</span>
                         <span>Size: {item.selectedProductSize}</span>
                       </div>
                     ) : (
-                      ""
+                      ''
                     )}
                   </div>
                   <div className="shopping-cart-delete">
-                    <button onClick={() => deleteFromCart(item.cartItemId)}>
+                    <button onClick={() => deleteFromCartHandler(item.cartItemId)}>
                       <i className="fa fa-times-circle" />
                     </button>
                   </div>
@@ -79,20 +61,17 @@ const MenuCart = () => {
           </ul>
           <div className="shopping-cart-total">
             <h4>
-              Total :{" "}
+              Total :{' '}
               <span className="shop-total">
                 {currency.currencySymbol + cartTotalPrice.toFixed(2)}
               </span>
             </h4>
           </div>
           <div className="shopping-cart-btn btn-hover text-center">
-            <Link className="default-btn" to={process.env.PUBLIC_URL + "/cart"}>
+            <Link className="default-btn" to={process.env.PUBLIC_URL + '/cart'}>
               view cart
             </Link>
-            <Link
-              className="default-btn"
-              to={process.env.PUBLIC_URL + "/checkout"}
-            >
+            <Link className="default-btn" to={process.env.PUBLIC_URL + '/checkout'}>
               checkout
             </Link>
           </div>
