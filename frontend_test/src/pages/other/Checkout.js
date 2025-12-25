@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { Fragment, useContext } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import SEO from '../../components/seo';
@@ -7,13 +8,27 @@ import { getDiscountPrice } from '../../helpers/product';
 import { ShopGlobalCommonContext } from '../../App';
 
 const Checkout = () => {
+  const navigate = useNavigate();
   let cartTotalPrice = 0;
   let { pathname } = useLocation();
-
   /* ===============================
-     ✅ Context 사용
+    Context 사용
   =============================== */
-  const { cartItems, currency } = useContext(ShopGlobalCommonContext);
+  const { cartItems, currency, deleteAllFromCartHandler } = useContext(ShopGlobalCommonContext);
+  /* ===============================
+    placeOrderHandler 사용
+  =============================== */
+  const placeOrderHandler = () => {
+    if (!cartItems || cartItems.length === 0) return;
+
+    // 여기서 결제 API 호출
+
+    // 1️⃣ 장바구니 비우기
+    deleteAllFromCartHandler();
+
+    // 2️⃣ 주문완료 페이지로 이동
+    navigate(process.env.PUBLIC_URL + '/order-complete');
+  };
 
   return (
     <Fragment>
@@ -235,7 +250,9 @@ const Checkout = () => {
                       </div>
 
                       <div className="place-order mt-25">
-                        <button className="btn-hover">Place Order</button>
+                        <button className="btn-hover" type="button" onClick={placeOrderHandler}>
+                          Place Order
+                        </button>
                       </div>
                     </div>
                   </div>

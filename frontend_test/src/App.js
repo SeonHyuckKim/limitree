@@ -1,4 +1,4 @@
-import { Fragment, Suspense, createContext, lazy, useState } from 'react';
+import { Suspense, createContext, lazy } from 'react';
 import ScrollToTop from './helpers/scroll-top';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
@@ -6,9 +6,13 @@ import productsData from './data/products.json';
 import cartData from './data/cart.json';
 import wishlistData from './data/wishlist.json';
 import compareData from './data/compare.json';
+import ordersData from './data/orders.json';
 
 import './i18n';
-import cogoToast from 'cogo-toast';
+import { useCart } from './hooks/useCart';
+import { useWishlist } from './hooks/useWishlist';
+import { useCompare } from './hooks/useCompare';
+import { useOrders } from './hooks/useOrders';
 
 /* ======================
    Lazy Pages
@@ -35,6 +39,7 @@ const Wishlist = lazy(() => import('./pages/other/Wishlist'));
 const Compare = lazy(() => import('./pages/other/Compare'));
 const Checkout = lazy(() => import('./pages/other/Checkout'));
 const NotFound = lazy(() => import('./pages/other/NotFound'));
+const OrderComplete = lazy(() => import('./pages/other/OrderComplete'));
 
 /* ======================
    Context
@@ -43,130 +48,18 @@ export const ShopGlobalCommonContext = createContext(null);
 
 const App = () => {
   /* ======================
-     Global State
+     Global StateNotFound
   ====================== */
-  const [products] = useState(productsData);
-  const [cartItems, setCartItems] = useState(cartData);
-  const [wishlistItems, setWishlistItems] = useState(wishlistData);
-  const [compareItems, setCompareItems] = useState(compareData);
+  const products = productsData;
+  const currency = { currencyName: 'KRW', currencySymbol: '₩', currencyRate: 1350, decimal: 0 };
 
-  const [currency] = useState({
-    currencyName: 'KRW',
-    currencySymbol: '₩',
-    currencyRate: 1350,
-    decimal: 0,
-  });
-
-  /* ======================
-     Cart
-  ====================== */
-  const addToCartHandler = (product) => {
-    setCartItems((prev) => {
-      const exist = prev.find(
-        (item) =>
-          item.id === product.id &&
-          (item.selectedProductColor ?? null) === (product.selectedProductColor ?? null) &&
-          (item.selectedProductSize ?? null) === (product.selectedProductSize ?? null)
-      );
-
-      if (exist) {
-        cogoToast.info('Product already in cart', { position: 'bottom-left' });
-        return prev.map((item) =>
-          item.cartItemId === exist.cartItemId ? { ...item, quantity: item.quantity + 1 } : item
-        );
-      }
-
-      cogoToast.success('Added to cart', { position: 'bottom-left' });
-      return [
-        ...prev,
-        {
-          ...product,
-          quantity: 1,
-          cartItemId: Date.now(),
-        },
-      ];
-    });
-  };
-  const decreaseCartHandler = (cartItemId) => {
-    setCartItems((prev) =>
-      prev
-        .map((item) =>
-          item.cartItemId === cartItemId ? { ...item, quantity: item.quantity - 1 } : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
-  };
-  const deleteFromCartHandler = (cartItemId) => {
-    setCartItems((prev) => prev.filter((item) => item.cartItemId !== cartItemId));
-    cogoToast.error('Removed from cart', { position: 'bottom-left' });
-  };
-
-  const deleteAllFromCartHandler = () => {
-    setCartItems([]);
-    cogoToast.error('Cart cleared', { position: 'bottom-left' });
-  };
-
-  /* ======================
-     Wishlist
-  ====================== */
-  const addToWishlistHandler = (product) => {
-    setWishlistItems((prev) => {
-      const exists = prev.find((item) => item.id === product.id);
-      if (exists) {
-        cogoToast.info('Product already in wishlist', {
-          position: 'bottom-left',
-        });
-        return prev;
-      }
-      cogoToast.success('Added to wishlist', {
-        position: 'bottom-left',
-      });
-      return [...prev, product];
-    });
-  };
-
-  const deleteFromWishlistHandler = (productId) => {
-    setWishlistItems((prev) => prev.filter((item) => item.id !== productId));
-    cogoToast.error('Removed from wishlist', {
-      position: 'bottom-left',
-    });
-  };
-  const deleteAllFromWishlistHandler = () => {
-    setWishlistItems([]); // ⭐ 핵심
-  };
-
-  /* ======================
-     Compare
-  ====================== */
-  const addToCompareHandler = (product) => {
-    setCompareItems((prev) => {
-      const exists = prev.find((item) => item.id === product.id);
-      if (exists) {
-        cogoToast.info('Product already in compare', {
-          position: 'bottom-left',
-        });
-        return prev;
-      }
-      cogoToast.success('Added to compare', {
-        position: 'bottom-left',
-      });
-      return [...prev, product];
-    });
-  };
-
-  const deleteFromCompareHandler = (item) => {
-    setCompareItems((prev) => prev.filter((compareItem) => compareItem.id !== item.id));
-    cogoToast.error('Removed from compare', {
-      position: 'bottom-left',
-    });
-  };
-
-  const deleteAllFromCompareHandler = () => {
-    setCompareItems([]);
-    cogoToast.error('Compare list cleared', {
-      position: 'bottom-left',
-    });
-  };
+  const { cartItems, addToCart, decreaseCart, deleteFromCart, deleteAllFromCart } =
+    useCart(cartData);
+  const { wishlistItems, addToWishlist, deleteFromWishlist, deleteAllFromWishlist } =
+    useWishlist(wishlistData);
+  const { compareItems, addToCompare, deleteFromCompare, deleteAllFromCompare } =
+    useCompare(compareData);
+  const { orders, setOrders, addOrder, deleteOrder, deleteAllOrders } = useOrders(ordersData);
 
   /* ======================
      Provider
@@ -180,19 +73,25 @@ const App = () => {
         cartItems,
         wishlistItems,
         compareItems,
+        orders,
 
-        addToCartHandler,
-        decreaseCartHandler,
-        deleteFromCartHandler,
-        deleteAllFromCartHandler,
+        addToCartHandler: addToCart,
+        decreaseCartHandler: decreaseCart,
+        deleteFromCartHandler: deleteFromCart,
+        deleteAllFromCartHandler: deleteAllFromCart,
 
-        addToWishlistHandler,
-        deleteFromWishlistHandler,
-        deleteAllFromWishlistHandler,
+        addToWishlistHandler: addToWishlist,
+        deleteFromWishlistHandler: deleteFromWishlist,
+        deleteAllFromWishlistHandler: deleteAllFromWishlist,
 
-        addToCompareHandler,
-        deleteFromCompareHandler,
-        deleteAllFromCompareHandler,
+        addToCompareHandler: addToCompare,
+        deleteFromCompareHandler: deleteFromCompare,
+        deleteAllFromCompareHandler: deleteAllFromCompare,
+
+        setOrders,
+        addOrder,
+        deleteOrder,
+        deleteAllOrders,
       }}
     >
       <Router>
@@ -227,6 +126,7 @@ const App = () => {
               <Route path="/wishlist" element={<Wishlist />} />
               <Route path="/compare" element={<Compare />} />
               <Route path="/checkout" element={<Checkout />} />
+              <Route path="/order-complete" element={<OrderComplete />} />
 
               <Route path="*" element={<NotFound />} />
             </Routes>
