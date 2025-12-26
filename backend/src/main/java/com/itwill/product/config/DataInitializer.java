@@ -15,10 +15,11 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class DataInitializer implements ApplicationRunner {
 
-    private final ProductRepository productRepository; 
-
+        @Autowired
+        private ProductRepository productRepository;
     @Override
     public void run(ApplicationArguments args) throws Exception {
+
 
 
 

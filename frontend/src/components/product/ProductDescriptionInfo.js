@@ -38,6 +38,33 @@ const ProductDescriptionInfo = ({
     selectedProductSize
   );
 
+
+  //START 장바구니 추가 모듈
+  const [cart, setCart] = useState({
+    cNo: null,
+    cQty: 1,
+    userId: "",
+    pNo: null
+
+  });
+  //const getCookie2 = JSON.parse(getCookie("member"));
+  const handleAddToCart=async ()=>{
+    console.log(">>>>>>>>>>>>>>>>>>>>", cart);
+    setCart({
+      ...cart,
+      cQty: 4,
+      userId : "guard2",
+      
+      pNo : 1
+    });
+    console.log(">>>>>>>>>>>>>>>>>>>>", cart);
+    console.log("product.id :: " + cart.cQty + "  :::::    " + cart.pNo);
+    const responseJsonObject = await cartApi.cartWriteAction(cart);
+    console.log("제이슨 : " , responseJsonObject);    
+    };
+  //END 장바구니 추가 모듈
+
+
   return (
     <div className="product-details-content ml-70">
       <h2>{product.name}</h2>
@@ -179,6 +206,8 @@ const ProductDescriptionInfo = ({
           </div>
           <div className="pro-details-cart btn-hover">
             {productStock && productStock > 0 ? (
+
+
               <button
                 onClick={() =>
                   dispatch(addToCart({
@@ -188,8 +217,9 @@ const ProductDescriptionInfo = ({
                     selectedProductSize: selectedProductSize ? selectedProductSize : product.selectedProductSize ? product.selectedProductSize : null
                   }))
                 }
+
                 disabled={productCartQty >= productStock}
-              >
+
                 {" "}
                 장바구니 담기{" "}
               </button>
