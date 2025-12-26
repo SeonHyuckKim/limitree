@@ -8,10 +8,6 @@ import { addToCart } from "../../store/slices/cart-slice";
 import { addToWishlist } from "../../store/slices/wishlist-slice";
 import { addToCompare } from "../../store/slices/compare-slice";
 import { formatPrice } from "../../helpers/price";
-//START 카트담기
-import { getCookie } from "../../util/cookieUtil";
-import * as cartApi from "../../api/cartApi";
-//END 카트담기
 
 const ProductDescriptionInfo = ({
   product,
@@ -42,6 +38,7 @@ const ProductDescriptionInfo = ({
     selectedProductSize
   );
 
+
   //START 장바구니 추가 모듈
   const [cart, setCart] = useState({
     cNo: null,
@@ -66,6 +63,7 @@ const ProductDescriptionInfo = ({
     console.log("제이슨 : " , responseJsonObject);    
     };
   //END 장바구니 추가 모듈
+
 
   return (
     <div className="product-details-content ml-70">
@@ -208,10 +206,20 @@ const ProductDescriptionInfo = ({
           </div>
           <div className="pro-details-cart btn-hover">
             {productStock && productStock > 0 ? (
-              <button 
-                onClick={handleAddToCart}
+
+
+              <button
+                onClick={() =>
+                  dispatch(addToCart({
+                    ...product,
+                    quantity: quantityCount,
+                    selectedProductColor: selectedProductColor ? selectedProductColor : product.selectedProductColor ? product.selectedProductColor : null,
+                    selectedProductSize: selectedProductSize ? selectedProductSize : product.selectedProductSize ? product.selectedProductSize : null
+                  }))
+                }
+
                 disabled={productCartQty >= productStock}
-              >
+
                 {" "}
                 장바구니 담기{" "}
               </button>

@@ -36,9 +36,9 @@ const App = () => {
     isLogin: false,
     loginUser: {}
   });
-    const dispatch = useDispatch(); // 선혁 추가 
-
-   useEffect(() => {
+ /*    const dispatch = useDispatch(); // 선혁 추가 
+ */
+ /*   useEffect(() => {
     (async () => {
       const { isLogin, member } = userLoginCheck();
       setLoginStatus({
@@ -48,9 +48,9 @@ const App = () => {
       // 선혁 추가 - App.js 실행하는 동시에 서버로부터 상품 리스트들을 가져옵니다. 
       const products = await productListAction();
       dispatch(setProducts(products));
-      /******** ****************************************************/
+      
     })();
-  }, []);
+  }, []); */
   console.log(">>> App.jsx update")
   console.log(">>> App.jsx loginStatus:", loginStatus);
   return (
