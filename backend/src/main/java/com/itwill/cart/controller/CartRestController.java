@@ -29,12 +29,13 @@ public class CartRestController {
 	public ResponseEntity<Map<String, Object>> cart_write_action(@RequestBody CartDto cartDto) {
 		
 		System.out.println("############################# cartDto    -- " + cartDto.getPNo());
+		System.out.println("############################# cartDto    -- " + cartDto.getUserId());
 		Map<String, Object> resultMap = new HashMap<>();
 		int status = 1;
 		String msg = "성공";
 		List<CartDto> data = new ArrayList<CartDto>();
 		System.out.println("############################# data    -- " + data.size());
-		/******************************************/
+		/******************************************
 		try {
 			for (CartDto cartDto2 : data) {
 				System.out.println("%%%%%%%%%%%%%%%%%%%%%%cartDto2 " + cartDto2.getUserId());
@@ -53,7 +54,7 @@ public class CartRestController {
 			status=2;
 			msg="카트쓰기실패";
 		}
-		/******************************************/
+		******************************************/
 		resultMap.put("status", status);
 		resultMap.put("msg", msg);
 		resultMap.put("data", data);

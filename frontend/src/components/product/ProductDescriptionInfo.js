@@ -50,16 +50,17 @@ const ProductDescriptionInfo = ({
     pNo: null
 
   });
-  const getCookie2 = JSON.parse(getCookie("member"));
+  //const getCookie2 = JSON.parse(getCookie("member"));
   const handleAddToCart=async ()=>{
+    console.log(">>>>>>>>>>>>>>>>>>>>", cart);
     setCart({
       ...cart,
-      cQty: quantityCount,
-      //userId : getCookie2.userId,
+      cQty: 4,
       userId : "guard2",
-      //pNo : product.id
-      pNo : 3
+      
+      pNo : 1
     });
+    console.log(">>>>>>>>>>>>>>>>>>>>", cart);
     console.log("product.id :: " + cart.cQty + "  :::::    " + cart.pNo);
     const responseJsonObject = await cartApi.cartWriteAction(cart);
     console.log("제이슨 : " , responseJsonObject);    
@@ -207,8 +208,8 @@ const ProductDescriptionInfo = ({
           </div>
           <div className="pro-details-cart btn-hover">
             {productStock && productStock > 0 ? (
-              <button
-                 onClick={handleAddToCart}
+              <button 
+                onClick={handleAddToCart}
                 disabled={productCartQty >= productStock}
               >
                 {" "}

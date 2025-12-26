@@ -12,12 +12,12 @@ import com.itwill.product.repository.ProductRepository;
 
 @Component
 public class DataInitializer implements ApplicationRunner {
-
+        @Autowired
+        private ProductRepository productRepository;
     @Override
     public void run(ApplicationArguments args) throws Exception {
 
-        @Autowired
-        private ProductRepository productRepository;
+
 
 
         Product product= Product.builder()
