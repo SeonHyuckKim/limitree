@@ -1,4 +1,4 @@
-import { Suspense, createContext, lazy } from 'react';
+import { Suspense, createContext, lazy, useState } from 'react';
 import ScrollToTop from './helpers/scroll-top';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
@@ -51,8 +51,12 @@ const App = () => {
      Global StateNotFound
   ====================== */
   const products = productsData;
-  const currency = { currencyName: 'KRW', currencySymbol: '₩', currencyRate: 1350, decimal: 0 };
-
+  const [currency, setCurrency] = useState({
+    currencyName: 'KRW',
+    currencySymbol: '₩',
+    currencyRate: 1350,
+    decimal: 0,
+  });
   const { cartItems, addToCart, decreaseCart, deleteFromCart, deleteAllFromCart } =
     useCart(cartData);
   const { wishlistItems, addToWishlist, deleteFromWishlist, deleteAllFromWishlist } =
@@ -69,6 +73,7 @@ const App = () => {
       value={{
         products,
         currency,
+        setCurrency,
 
         cartItems,
         wishlistItems,
