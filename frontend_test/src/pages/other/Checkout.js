@@ -1,6 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import { Fragment, useContext } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+
 import SEO from '../../components/seo';
 import LayoutOne from '../../layouts/LayoutOne';
 import Breadcrumb from '../../wrappers/breadcrumb/Breadcrumb';
@@ -8,38 +10,32 @@ import { getDiscountPrice } from '../../helpers/product';
 import { ShopGlobalCommonContext } from '../../App';
 
 const Checkout = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   let cartTotalPrice = 0;
   let { pathname } = useLocation();
-  /* ===============================
-    Context 사용
-  =============================== */
+
   const { cartItems, currency, deleteAllFromCartHandler } = useContext(ShopGlobalCommonContext);
-  /* ===============================
-    placeOrderHandler 사용
-  =============================== */
+
   const placeOrderHandler = () => {
     if (!cartItems || cartItems.length === 0) return;
 
-    // 여기서 결제 API 호출
-
-    // 1️⃣ 장바구니 비우기
     deleteAllFromCartHandler();
-
-    // 2️⃣ 주문완료 페이지로 이동
     navigate(process.env.PUBLIC_URL + '/order-complete');
   };
 
   return (
     <Fragment>
-      <SEO titleTemplate="Checkout" description="Checkout page" />
+      <SEO titleTemplate={t('checkout.title')} description={t('checkout.description')} />
 
       <LayoutOne headerTop="visible">
-        {/* breadcrumb */}
         <Breadcrumb
           pages={[
-            { label: 'Home', path: process.env.PUBLIC_URL + '/' },
-            { label: 'Checkout', path: process.env.PUBLIC_URL + pathname },
+            { label: t('breadcrumb.home'), path: process.env.PUBLIC_URL + '/' },
+            {
+              label: t('breadcrumb.checkout'),
+              path: process.env.PUBLIC_URL + pathname,
+            },
           ]}
         />
 
@@ -50,76 +46,85 @@ const Checkout = () => {
                 {/* ================= LEFT ================= */}
                 <div className="col-lg-7">
                   <div className="billing-info-wrap">
-                    <h3>Billing Details</h3>
+                    <h3>{t('checkout.billing_details')}</h3>
 
                     <div className="row">
                       <div className="col-lg-6 col-md-6">
                         <div className="billing-info mb-20">
-                          <label>First Name</label>
+                          <label>{t('checkout.first_name')}</label>
                           <input type="text" />
                         </div>
                       </div>
+
                       <div className="col-lg-6 col-md-6">
                         <div className="billing-info mb-20">
-                          <label>Last Name</label>
+                          <label>{t('checkout.last_name')}</label>
                           <input type="text" />
                         </div>
                       </div>
+
                       <div className="col-lg-12">
                         <div className="billing-info mb-20">
-                          <label>Company Name</label>
+                          <label>{t('checkout.company_name')}</label>
                           <input type="text" />
                         </div>
                       </div>
+
                       <div className="col-lg-12">
                         <div className="billing-select mb-20">
-                          <label>Country</label>
+                          <label>{t('checkout.country')}</label>
                           <select>
-                            <option>Select a country</option>
+                            <option>{t('checkout.select_country')}</option>
                             <option>Bangladesh</option>
                             <option>Albania</option>
                             <option>Belgium</option>
                           </select>
                         </div>
                       </div>
+
                       <div className="col-lg-12">
                         <div className="billing-info mb-20">
-                          <label>Street Address</label>
+                          <label>{t('checkout.street_address')}</label>
                           <input
                             className="billing-address"
-                            placeholder="House number and street name"
+                            placeholder={t('checkout.address_line_1')}
                             type="text"
                           />
-                          <input placeholder="Apartment, suite, unit etc." type="text" />
+                          <input placeholder={t('checkout.address_line_2')} type="text" />
                         </div>
                       </div>
+
                       <div className="col-lg-12">
                         <div className="billing-info mb-20">
-                          <label>Town / City</label>
+                          <label>{t('checkout.city')}</label>
                           <input type="text" />
                         </div>
                       </div>
+
                       <div className="col-lg-6 col-md-6">
                         <div className="billing-info mb-20">
-                          <label>State</label>
+                          <label>{t('checkout.state')}</label>
                           <input type="text" />
                         </div>
                       </div>
+
                       <div className="col-lg-6 col-md-6">
                         <div className="billing-info mb-20">
-                          <label>Zip</label>
+                          <label>{t('checkout.zip')}</label>
                           <input type="text" />
                         </div>
                       </div>
+
                       <div className="col-lg-6 col-md-6">
                         <div className="billing-info mb-20">
-                          <label>Phone</label>
+                          <label>{t('checkout.phone')}</label>
                           <input type="text" />
                         </div>
                       </div>
+
                       <div className="col-lg-6 col-md-6">
                         <div className="billing-info mb-20">
-                          <label>Email Address</label>
+                          <label>{t('checkout.email')}</label>
                           <input type="text" />
                         </div>
                       </div>
@@ -127,20 +132,20 @@ const Checkout = () => {
 
                     <div className="checkout-account mb-50">
                       <input type="checkbox" />
-                      <span>Create an account?</span>
+                      <span>{t('checkout.create_account')}</span>
                     </div>
 
                     <div className="checkout-account-toggle open-toggle mb-30">
-                      <input placeholder="Email address" type="email" />
-                      <input placeholder="Password" type="password" />
-                      <button className="btn-hover checkout-btn">Register</button>
+                      <input placeholder={t('checkout.email')} type="email" />
+                      <input placeholder={t('checkout.password')} type="password" />
+                      <button className="btn-hover checkout-btn">{t('checkout.register')}</button>
                     </div>
 
                     <div className="additional-info-wrap">
-                      <h4>Additional information</h4>
+                      <h4>{t('checkout.additional_info')}</h4>
                       <div className="additional-info">
-                        <label>Order notes</label>
-                        <textarea placeholder="Notes about your order." />
+                        <label>{t('checkout.order_notes')}</label>
+                        <textarea placeholder={t('checkout.order_notes_placeholder')} />
                       </div>
                     </div>
                   </div>
@@ -149,14 +154,14 @@ const Checkout = () => {
                 {/* ================= RIGHT ================= */}
                 <div className="col-lg-5">
                   <div className="your-order-area">
-                    <h3>Your order</h3>
+                    <h3>{t('checkout.your_order')}</h3>
 
                     <div className="your-order-wrap gray-bg-4">
                       <div className="your-order-product-info">
                         <div className="your-order-top">
                           <ul>
-                            <li>Product</li>
-                            <li>Total</li>
+                            <li>{t('checkout.product')}</li>
+                            <li>{t('checkout.total')}</li>
                           </ul>
                         </div>
 
@@ -183,7 +188,7 @@ const Checkout = () => {
                               return (
                                 <li key={cartItem.cartItemId}>
                                   <span className="order-middle-left">
-                                    {cartItem.name} X {cartItem.quantity}
+                                    {cartItem.name} × {cartItem.quantity}
                                   </span>
                                   <span className="order-price">
                                     {discountedPrice
@@ -200,14 +205,14 @@ const Checkout = () => {
 
                         <div className="your-order-bottom">
                           <ul>
-                            <li className="your-order-shipping">Shipping</li>
-                            <li>Free shipping</li>
+                            <li className="your-order-shipping">{t('checkout.shipping')}</li>
+                            <li>{t('checkout.free_shipping')}</li>
                           </ul>
                         </div>
 
                         <div className="your-order-total">
                           <ul>
-                            <li className="order-total">Total</li>
+                            <li className="order-total">{t('checkout.total')}</li>
                             <li>{currency.currencySymbol + cartTotalPrice.toFixed(2)}</li>
                           </ul>
                         </div>
@@ -221,13 +226,13 @@ const Checkout = () => {
                             <div className="panel-heading">
                               <h4 className="panel-title">
                                 <a className="collapsed" data-bs-toggle="collapse" href="#method1">
-                                  Direct Bank Transfer
+                                  {t('checkout.bank_transfer')}
                                 </a>
                               </h4>
                             </div>
                             <div id="method1" className="panel-collapse collapse">
                               <div className="panel-body">
-                                <p>Make your payment directly into our bank account.</p>
+                                <p>{t('checkout.bank_transfer_desc')}</p>
                               </div>
                             </div>
                           </div>
@@ -236,13 +241,13 @@ const Checkout = () => {
                             <div className="panel-heading">
                               <h4 className="panel-title">
                                 <a className="collapsed" data-bs-toggle="collapse" href="#method2">
-                                  Cash on Delivery
+                                  {t('checkout.cod')}
                                 </a>
                               </h4>
                             </div>
                             <div id="method2" className="panel-collapse collapse">
                               <div className="panel-body">
-                                <p>Pay with cash upon delivery.</p>
+                                <p>{t('checkout.cod_desc')}</p>
                               </div>
                             </div>
                           </div>
@@ -251,7 +256,7 @@ const Checkout = () => {
 
                       <div className="place-order mt-25">
                         <button className="btn-hover" type="button" onClick={placeOrderHandler}>
-                          Place Order
+                          {t('checkout.place_order')}
                         </button>
                       </div>
                     </div>
@@ -261,8 +266,10 @@ const Checkout = () => {
             ) : (
               <div className="row">
                 <div className="col-lg-12 text-center">
-                  <h3>No items found in cart</h3>
-                  <Link to={process.env.PUBLIC_URL + '/shop-grid-standard'}>Shop Now</Link>
+                  <h3>{t('checkout.empty_cart')}</h3>
+                  <Link to={process.env.PUBLIC_URL + '/shop-grid-standard'}>
+                    {t('checkout.shop_now')}
+                  </Link>
                 </div>
               </div>
             )}

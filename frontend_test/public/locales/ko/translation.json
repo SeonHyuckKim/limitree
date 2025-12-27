@@ -64,8 +64,6 @@
   "product_affiliate": "제휴 상품",
   "collection": "컬렉션",
   "pages": "페이지",
-  "cart": "장바구니",
-  "checkout": "결제",
   "wishlist": "위시리스트",
   "compare": "상품 비교",
   "my_account": "마이페이지",
@@ -79,5 +77,102 @@
   "blog_right_sidebar": "오른쪽 사이드바 블로그",
   "blog_details_standard": "블로그 상세",
   "blog_details_video": "블로그 영상 상세",
-  "blog_details_slider": "블로그 슬라이더 상세"
+  "blog_details_slider": "블로그 슬라이더 상세",
+  "order": {
+    "loading": "주문 정보를 불러오는 중입니다...",
+    "complete_title": "주문 완료",
+    "complete_description": "주문이 성공적으로 완료되었습니다",
+    "thank_you": "주문해 주셔서 감사합니다!",
+    "success_message": "주문이 정상적으로 접수되었습니다.",
+    "total": "주문 총액",
+    "continue_shopping": "쇼핑 계속하기",
+    "summary": "주문 요약"
+  },
+  "breadcrumb": {
+    "home": "홈",
+    "cart": "장바구니",
+    "checkout": "결제"
+  },
+
+  "cart": {
+    "title": "장바구니",
+    "description": "장바구니 페이지",
+    "your_items": "장바구니 상품",
+
+    "table": {
+      "image": "이미지",
+      "product_name": "상품명",
+      "unit_price": "가격",
+      "qty": "수량",
+      "subtotal": "소계",
+      "action": "삭제"
+    },
+
+    "color": "색상",
+    "size": "사이즈",
+
+    "continue_shopping": "쇼핑 계속하기",
+    "clear_cart": "장바구니 비우기",
+
+    "shipping_tax": "배송비 및 세금 계산",
+    "shipping_desc": "배송지를 입력하면 예상 배송비를 확인할 수 있습니다.",
+    "get_quote": "배송비 계산",
+
+    "coupon_title": "쿠폰 코드 사용",
+    "coupon_desc": "보유한 쿠폰 코드가 있다면 입력하세요.",
+    "apply_coupon": "쿠폰 적용",
+
+    "total": "장바구니 합계",
+    "total_products": "상품 합계",
+    "grand_total": "총 결제금액",
+    "checkout": "결제하기",
+
+    "empty": "장바구니에 상품이 없습니다",
+    "shop_now": "쇼핑하러 가기"
+  },
+
+  "checkout": {
+    "title": "결제",
+    "description": "결제 페이지",
+
+    "billing_details": "결제 정보",
+    "first_name": "이름",
+    "last_name": "성",
+    "company_name": "회사명",
+    "country": "국가",
+    "select_country": "국가 선택",
+    "street_address": "주소",
+    "address_line_1": "도로명 및 번지",
+    "address_line_2": "상세 주소",
+    "city": "도시",
+    "state": "주 / 도",
+    "zip": "우편번호",
+    "phone": "전화번호",
+    "email": "이메일 주소",
+
+    "create_account": "계정 생성",
+    "password": "비밀번호",
+    "register": "회원가입",
+
+    "additional_info": "추가 정보",
+    "order_notes": "주문 메모",
+    "order_notes_placeholder": "주문 관련 요청사항을 입력하세요.",
+
+    "your_order": "주문 내역",
+    "product": "상품",
+    "total": "합계",
+    "shipping": "배송",
+    "free_shipping": "무료 배송",
+
+    "bank_transfer": "무통장 입금",
+    "bank_transfer_desc": "은행 계좌로 직접 입금해 주세요.",
+
+    "cod": "착불 결제",
+    "cod_desc": "상품 수령 시 현금으로 결제합니다.",
+
+    "place_order": "주문하기",
+
+    "empty_cart": "장바구니에 상품이 없습니다",
+    "shop_now": "쇼핑하러 가기"
+  }
 }

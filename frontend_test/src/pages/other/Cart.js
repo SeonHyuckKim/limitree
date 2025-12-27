@@ -1,5 +1,7 @@
 import { Fragment, useContext } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+
 import SEO from '../../components/seo';
 import { getDiscountPrice } from '../../helpers/product';
 import LayoutOne from '../../layouts/LayoutOne';
@@ -7,12 +9,10 @@ import Breadcrumb from '../../wrappers/breadcrumb/Breadcrumb';
 import { ShopGlobalCommonContext } from '../../App';
 
 const Cart = () => {
+  const { t } = useTranslation();
   let cartTotalPrice = 0;
   let { pathname } = useLocation();
 
-  /* ===============================
-     ✅ Context에서만 가져옴
-  =============================== */
   const {
     cartItems,
     currency,
@@ -24,14 +24,13 @@ const Cart = () => {
 
   return (
     <Fragment>
-      <SEO titleTemplate="Cart" description="Cart page" />
+      <SEO titleTemplate={t('cart.title')} description={t('cart.description')} />
 
       <LayoutOne headerTop="visible">
-        {/* breadcrumb */}
         <Breadcrumb
           pages={[
-            { label: 'Home', path: process.env.PUBLIC_URL + '/' },
-            { label: 'Cart', path: process.env.PUBLIC_URL + pathname },
+            { label: t('breadcrumb.home'), path: process.env.PUBLIC_URL + '/' },
+            { label: t('breadcrumb.cart'), path: process.env.PUBLIC_URL + pathname },
           ]}
         />
 
@@ -39,7 +38,7 @@ const Cart = () => {
           <div className="container">
             {cartItems && cartItems.length >= 1 ? (
               <Fragment>
-                <h3 className="cart-page-title">Your cart items</h3>
+                <h3 className="cart-page-title">{t('cart.your_items')}</h3>
 
                 <div className="row">
                   <div className="col-12">
@@ -47,15 +46,14 @@ const Cart = () => {
                       <table>
                         <thead>
                           <tr>
-                            <th>Image</th>
-                            <th>Product Name</th>
-                            <th>Unit Price</th>
-                            <th>Qty</th>
-                            <th>Subtotal</th>
-                            <th>action</th>
+                            <th>{t('cart.table.image')}</th>
+                            <th>{t('cart.table.product_name')}</th>
+                            <th>{t('cart.table.unit_price')}</th>
+                            <th>{t('cart.table.qty')}</th>
+                            <th>{t('cart.table.subtotal')}</th>
+                            <th>{t('cart.table.action')}</th>
                           </tr>
                         </thead>
-
                         <tbody>
                           {cartItems.map((cartItem) => {
                             const discountedPrice = getDiscountPrice(
@@ -82,7 +80,7 @@ const Cart = () => {
                                     <img
                                       className="img-fluid"
                                       src={process.env.PUBLIC_URL + cartItem.image[0]}
-                                      alt=""
+                                      alt={cartItem.name}
                                     />
                                   </Link>
                                 </td>
@@ -95,8 +93,12 @@ const Cart = () => {
                                   {cartItem.selectedProductColor &&
                                     cartItem.selectedProductSize && (
                                       <div className="cart-item-variation">
-                                        <span>Color: {cartItem.selectedProductColor}</span>
-                                        <span>Size: {cartItem.selectedProductSize}</span>
+                                        <span>
+                                          {t('cart.color')}: {cartItem.selectedProductColor}
+                                        </span>
+                                        <span>
+                                          {t('cart.size')}: {cartItem.selectedProductSize}
+                                        </span>
                                       </div>
                                     )}
                                 </td>
@@ -126,14 +128,12 @@ const Cart = () => {
                                     >
                                       -
                                     </button>
-
                                     <input
                                       className="cart-plus-minus-box"
                                       type="text"
                                       value={cartItem.quantity}
                                       readOnly
                                     />
-
                                     <button
                                       className="inc qtybutton"
                                       onClick={() => addToCartHandler(cartItem)}
@@ -167,36 +167,37 @@ const Cart = () => {
                   </div>
                 </div>
 
-                {/* ===== 하단 버튼 ===== */}
+                {/* 하단 버튼 */}
                 <div className="row">
                   <div className="col-lg-12">
                     <div className="cart-shiping-update-wrapper">
                       <div className="cart-shiping-update">
                         <Link to={process.env.PUBLIC_URL + '/shop-grid-standard'}>
-                          Continue Shopping
+                          {t('cart.continue_shopping')}
                         </Link>
                       </div>
                       <div className="cart-clear">
-                        <button onClick={deleteAllFromCartHandler}>Clear Shopping Cart</button>
+                        <button onClick={deleteAllFromCartHandler}>{t('cart.clear_cart')}</button>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                {/* ===== 하단 3컬럼 (배송 / 쿠폰 / 총합) ===== */}
+                {/* 하단 3컬럼 */}
                 <div className="row">
                   <div className="col-lg-4 col-md-6">
                     <div className="cart-tax">
                       <div className="title-wrap">
                         <h4 className="cart-bottom-title section-bg-gray">
-                          Estimate Shipping And Tax
+                          {t('cart.shipping_tax')}
                         </h4>
                       </div>
                       <div className="tax-wrapper">
-                        <p>Enter your destination to get a shipping estimate.</p>
+                        <p>{t('cart.shipping_desc')}</p>
+
                         <div className="tax-select-wrapper">
                           <div className="tax-select">
-                            <label>* Country</label>
+                            <label>{t('cart.country')}</label>
                             <select className="email s-email s-wid">
                               <option>Bangladesh</option>
                               <option>Albania</option>
@@ -204,7 +205,7 @@ const Cart = () => {
                             </select>
                           </div>
                           <div className="tax-select">
-                            <label>* Region / State</label>
+                            <label>{t('cart.state')}</label>
                             <select className="email s-email s-wid">
                               <option>Dhaka</option>
                               <option>Tirana</option>
@@ -212,10 +213,10 @@ const Cart = () => {
                             </select>
                           </div>
                           <div className="tax-select">
-                            <label>* Zip/Postal Code</label>
+                            <label>{t('cart.zip')}</label>
                             <input type="text" />
                           </div>
-                          <button className="cart-btn-2">Get A Quote</button>
+                          <button className="cart-btn-2">{t('cart.get_quote')}</button>
                         </div>
                       </div>
                     </div>
@@ -224,13 +225,15 @@ const Cart = () => {
                   <div className="col-lg-4 col-md-6">
                     <div className="discount-code-wrapper">
                       <div className="title-wrap">
-                        <h4 className="cart-bottom-title section-bg-gray">Use Coupon Code</h4>
+                        <h4 className="cart-bottom-title section-bg-gray">
+                          {t('cart.coupon_title')}
+                        </h4>
                       </div>
                       <div className="discount-code">
-                        <p>Enter your coupon code if you have one.</p>
+                        <p>{t('cart.coupon_desc')}</p>
                         <form>
                           <input type="text" />
-                          <button className="cart-btn-2">Apply Coupon</button>
+                          <button className="cart-btn-2">{t('cart.apply_coupon')}</button>
                         </form>
                       </div>
                     </div>
@@ -239,17 +242,19 @@ const Cart = () => {
                   <div className="col-lg-4 col-md-12">
                     <div className="grand-totall">
                       <div className="title-wrap">
-                        <h4 className="cart-bottom-title section-bg-gary-cart">Cart Total</h4>
+                        <h4 className="cart-bottom-title section-bg-gary-cart">
+                          {t('cart.total')}
+                        </h4>
                       </div>
                       <h5>
-                        Total products{' '}
+                        {t('cart.total_products')}{' '}
                         <span>{currency.currencySymbol + cartTotalPrice.toFixed(2)}</span>
                       </h5>
                       <h4 className="grand-totall-title">
-                        Grand Total{' '}
+                        {t('cart.grand_total')}{' '}
                         <span>{currency.currencySymbol + cartTotalPrice.toFixed(2)}</span>
                       </h4>
-                      <Link to={process.env.PUBLIC_URL + '/checkout'}>Proceed to Checkout</Link>
+                      <Link to={process.env.PUBLIC_URL + '/checkout'}>{t('cart.checkout')}</Link>
                     </div>
                   </div>
                 </div>
@@ -262,8 +267,11 @@ const Cart = () => {
                       <i className="pe-7s-cart"></i>
                     </div>
                     <div className="item-empty-area__text">
-                      No items found in cart <br />
-                      <Link to={process.env.PUBLIC_URL + '/shop-grid-standard'}>Shop Now</Link>
+                      {t('cart.empty')}
+                      <br />
+                      <Link to={process.env.PUBLIC_URL + '/shop-grid-standard'}>
+                        {t('cart.shop_now')}
+                      </Link>
                     </div>
                   </div>
                 </div>
