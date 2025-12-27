@@ -3,7 +3,7 @@
     "id": "1",
     "sku": "asdf123",
     "name": "Lorem ipsum jacket",
-    "price": 12.45,
+    "price": 45000,
     "discount": 10,
     "offerEnd": "October 5, 2024 12:11:00",
     "new": false,
