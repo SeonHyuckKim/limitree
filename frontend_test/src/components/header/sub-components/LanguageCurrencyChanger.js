@@ -14,7 +14,7 @@ const LanguageCurrencyChanger = () => {
     const currencyName = e.target.value;
     const currencyMap = {
       USD: { currencyName: 'USD', currencySymbol: '$', currencyRate: 1, decimal: 2 },
-      KRW: { currencyName: 'KRW', currencySymbol: '₩', currencyRate: 1350, decimal: 0 },
+      KRW: { currencyName: 'KRW', currencySymbol: '₩', currencyRate: 1, decimal: 0 },
     };
 
     setCurrency(currencyMap[currencyName]);

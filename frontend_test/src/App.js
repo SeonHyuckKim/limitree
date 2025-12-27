@@ -54,7 +54,7 @@ const App = () => {
   const [currency, setCurrency] = useState({
     currencyName: 'KRW',
     currencySymbol: '₩',
-    currencyRate: 1350,
+    currencyRate: 1,
     decimal: 0,
   });
   const { cartItems, addToCart, decreaseCart, deleteFromCart, deleteAllFromCart } =
