@@ -1,9 +1,9 @@
-const BACKEND_SERVER='http://localhost:8080/cart';
+const BACKEND_SERVER='http://localhost:8080';
 
 
 //카트 저장
 export const cartWriteAction = async (sendJsonObject)=>{
-    const response= await fetch(`${BACKEND_SERVER}`,{
+    const response= await fetch(`${BACKEND_SERVER}/cart`,{
         method:'POST',
         headers:{
             'Content-type':'application/json'
@@ -14,6 +14,12 @@ export const cartWriteAction = async (sendJsonObject)=>{
     return resultJsonObject;
 }
 
+export const cartList=async(userId)=>{
+	const response= await fetch(`${BACKEND_SERVER}/carts/${userId}`);
+	const responseJsonObject= await response.json();
+	return responseJsonObject;
+}
+
 export const userDeleteAction=async(userId)=>{
 	const response= await fetch(`${BACKEND_SERVER}/user/${userId}`,
     {
@@ -22,11 +28,7 @@ export const userDeleteAction=async(userId)=>{
     const responseJsonObject= await response.json();
 	return responseJsonObject;
 }
-export const userView=async(userId)=>{
-	const response= await fetch(`${BACKEND_SERVER}/user/${userId}`);
-	const responseJsonObject= await response.json();
-	return responseJsonObject;
-}
+
 export const userModifyAction = async (sendJsonObject)=>{
     const response= await fetch(`${BACKEND_SERVER}/user/${sendJsonObject.userId}`,{
         method:'PUT',

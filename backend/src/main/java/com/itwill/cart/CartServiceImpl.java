@@ -1,5 +1,8 @@
 package com.itwill.cart;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,10 +10,11 @@ import org.springframework.stereotype.Service;
 
 import lombok.Builder;
 
-
+import com.itwill.cart.dto.CartDtoMulti;
 import com.itwill.cart.dto.CartDtoSingle;
 import com.itwill.cart.entity.Cart;
 import com.itwill.cart.repository.CartRepository;
+import com.itwill.user.entity.User;
 
 import jakarta.transaction.Transactional;
 
@@ -42,6 +46,23 @@ public class CartServiceImpl implements CartService{
       Cart saved = cartRepository.save(cartEntity);
       return saved.getCartItemId();
    
+    }
+
+
+    @Override
+    //public CartDtoMulti cartList(User user) throws Exception {
+    public List <CartDtoSingle> cartList(User user) throws Exception {
+      List <Cart> carts= cartRepository.findByUser(user);
+      List <CartDtoSingle> cartDtoSingles = new  ArrayList<CartDtoSingle>();
+      for (Cart cart : carts) {
+        cartDtoSingles.add(CartDtoSingle.toDto(cart));
+        System.out.println("베베 ############################# cartDtoSingle    -- " + cart.getCartItemId() + "  -- " + cart.getId() + "  ----- " + cart.getQuantity());
+      }
+
+      CartDtoMulti cartDtoMulti = CartDtoMulti.toDtoMulti(carts);
+      //System.out.println(cartDtoMulti.getUserId() + "############################# cartDtoMulti    -- " + cartDtoMulti.getCartItemId().size() + "  -- " + cartDtoMulti.getId().size() + "  ----- " + cartDtoMulti.getQuantity().size());
+
+      return cartDtoSingles;
     }
     /*
 
