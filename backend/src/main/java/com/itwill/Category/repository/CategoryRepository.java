@@ -1,9 +1,11 @@
-package com.itwill.Category.repository;
+package com.itwill.category.repository;
 
+import com.itwill.category.entity.Category;
 import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
 
-import com.itwill.Category.entity.Category;
+public interface CategoryRepository extends JpaRepository<Category, Long> {
 
-public interface CategoryRepository extends JpaRepository<Category, String> {
-
+    List<Category> findByParentIsNullAndUseYnOrderBySortOrder(String useYn);
+    List<Category> findByParentCategoryIdAndUseYnOrderBySortOrder(Long parentId, String useYn);
 }
