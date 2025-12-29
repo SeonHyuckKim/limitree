@@ -43,7 +43,7 @@ public class DataInitializer implements ApplicationRunner{
 
         ProductVariation pv1_1 = ProductVariation.builder()
                 .product(product1)
-                .color("화이트")
+                .color("white")
                 .image("/images/tshirt-white.jpg")
                 .build();
 
@@ -94,31 +94,31 @@ public class DataInitializer implements ApplicationRunner{
 
         ProductVariation pv2_1 = ProductVariation.builder()
                 .product(product2)
-                .color("블랙")
+                .color("black")
                 .image("/images/jeans-black.jpg")
                 .build();
 
         ProductVariationSize pvs2_1 = ProductVariationSize.builder()
                 .productVariation(pv2_1)
-                .name("28")
+                .name("S")
                 .stock(80)
                 .build();
 
         ProductVariationSize pvs2_2 = ProductVariationSize.builder()
                 .productVariation(pv2_1)
-                .name("30")
+                .name("M")
                 .stock(120)
                 .build();
 
         ProductVariationSize pvs2_3 = ProductVariationSize.builder()
                 .productVariation(pv2_1)
-                .name("32")
+                .name("L")
                 .stock(120)
                 .build();
 
         ProductVariationSize pvs2_4 = ProductVariationSize.builder()
                 .productVariation(pv2_1)
-                .name("34")
+                .name("XL")
                 .stock(80)
                 .build();
 
@@ -145,13 +145,13 @@ public class DataInitializer implements ApplicationRunner{
 
         ProductVariation pv3_1 = ProductVariation.builder()
                 .product(product3)
-                .color("그레이")
+                .color("gray")
                 .image("/images/sweater-grey.jpg")
                 .build();
 
         ProductVariation pv3_2 = ProductVariation.builder()
                 .product(product3)
-                .color("네이비")
+                .color("blue")
                 .image("/images/sweater-navy.jpg")
                 .build();
 
@@ -202,7 +202,7 @@ public class DataInitializer implements ApplicationRunner{
 
         ProductVariation pv4_1 = ProductVariation.builder()
                 .product(product4)
-                .color("블랙")
+                .color("black")
                 .image("/images/hoodie-black.jpg")
                 .build();
 
@@ -247,13 +247,13 @@ public class DataInitializer implements ApplicationRunner{
 
         ProductVariation pv5_1 = ProductVariation.builder()
                 .product(product5)
-                .color("레드체크")
+                .color("red")
                 .image("/images/shirt-check-red.jpg")
                 .build();
 
         ProductVariation pv5_2 = ProductVariation.builder()
                 .product(product5)
-                .color("블루체크")
+                .color("blue")
                 .image("/images/shirt-check-blue.jpg")
                 .build();
 
@@ -305,13 +305,13 @@ public class DataInitializer implements ApplicationRunner{
 
         ProductVariation pv6_1 = ProductVariation.builder()
                 .product(product6)
-                .color("네이비")
+                .color("blue")
                 .image("/images/tshirt-navy.jpg")
                 .build();
 
         ProductVariation pv6_2 = ProductVariation.builder()
                 .product(product6)
-                .color("그레이")
+                .color("black")
                 .image("/images/tshirt-grey.jpg")
                 .build();
 
@@ -369,7 +369,7 @@ public class DataInitializer implements ApplicationRunner{
 
         ProductVariation pv7_1 = ProductVariation.builder()
                 .product(product7)
-                .color("그레이")
+                .color("gray")
                 .image("/images/jogger-grey.jpg")
                 .build();
 
@@ -414,37 +414,37 @@ public class DataInitializer implements ApplicationRunner{
 
         ProductVariation pv8_1 = ProductVariation.builder()
                 .product(product8)
-                .color("베이지")
+                .color("orange")
                 .image("/images/cargo-beige.jpg")
                 .build();
 
         ProductVariation pv8_2 = ProductVariation.builder()
                 .product(product8)
-                .color("올리브")
+                .color("white")
                 .image("/images/cargo-olive.jpg")
                 .build();
 
         ProductVariationSize pvs8_1 = ProductVariationSize.builder()
                 .productVariation(pv8_1)
-                .name("30")
+                .name("M")
                 .stock(80)
                 .build();
 
         ProductVariationSize pvs8_2 = ProductVariationSize.builder()
                 .productVariation(pv8_1)
-                .name("32")
+                .name("L")
                 .stock(80)
                 .build();
 
         ProductVariationSize pvs8_3 = ProductVariationSize.builder()
                 .productVariation(pv8_2)
-                .name("30")
+                .name("M")
                 .stock(80)
                 .build();
 
         ProductVariationSize pvs8_4 = ProductVariationSize.builder()
                 .productVariation(pv8_2)
-                .name("32")
+                .name("XL")
                 .stock(80)
                 .build();
 
@@ -472,7 +472,7 @@ public class DataInitializer implements ApplicationRunner{
 
         ProductVariation pv9_1 = ProductVariation.builder()
                 .product(product9)
-                .color("블랙")
+                .color("black")
                 .image("/images/vest-black.jpg")
                 .build();
 
@@ -517,13 +517,13 @@ public class DataInitializer implements ApplicationRunner{
 
         ProductVariation pv10_1 = ProductVariation.builder()
                 .product(product10)
-                .color("베이지")
+                .color("yellow")
                 .image("/images/trench-beige.jpg")
                 .build();
 
         ProductVariation pv10_2 = ProductVariation.builder()
                 .product(product10)
-                .color("블랙")
+                .color("black")
                 .image("/images/trench-black.jpg")
                 .build();
 

@@ -8,6 +8,7 @@ import java.util.Map;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -21,10 +22,16 @@ import lombok.RequiredArgsConstructor;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/product")
+@CrossOrigin(origins = {"http://localhost:3000",
+                        "http://172.21.48.1:3000"
+},allowCredentials = "true")
 public class ProductController {
 
     private final ProductService productService;
 
+    /*
+        전체 상품 목록 조회
+    */
 
     @Operation(summary="전체 상품 목록 조회")
     @GetMapping("/list")

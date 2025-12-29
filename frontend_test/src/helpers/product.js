@@ -6,7 +6,7 @@ export const getProducts = (products, category, type, limit) => {
       )
     : products;
 
-  if (type && type === "new") {
+  if (type && type === "isNew") {
     const newProducts = finalProducts.filter(single => single.new);
     return newProducts.slice(0, limit ? limit : newProducts.length);
   }

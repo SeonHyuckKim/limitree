@@ -17,6 +17,7 @@ import { useWishlist } from './hooks/useWishlist';
 import { useCompare } from './hooks/useCompare';
 import { useOrders } from './hooks/useOrders';
 import { useReview } from "./hooks/useReview";
+import { useProducts } from './hooks/useProducts';
 
 
 /* ======================
@@ -56,32 +57,7 @@ const App = () => {
      Global StateNotFound
   ====================== */
 
-  // 이미지 경로에서 키 추출 함수
-  const getImageKey = (imagePath) => {
-    const fileMatch = imagePath?.match(/fashion\/([^/]+)\.jpg/);
-    if (fileMatch) {
-      return `fashion-${fileMatch[1]}`;
-    }
-    return 'default';
-  };
 
-  // 제품 데이터에 additionalInfoImage 자동 주입
-  const products = useMemo(() => {
-    return productsData.map(product => {
-      const firstImage = product.image?.[0];
-      if (firstImage) {
-        const key = getImageKey(firstImage);
-        return {
-          ...product,
-          additionalInfoImage: additionalInfoImageMapping[key] || additionalInfoImageMapping.default
-        };
-      }
-      return {
-        ...product,
-        additionalInfoImage: additionalInfoImageMapping.default
-      };
-    });
-  }, []);
 
   const [currency, setCurrency] = useState({
     currencyName: 'KRW',
@@ -97,6 +73,7 @@ const App = () => {
     useCompare(compareData);
   const { orders, setOrders, addOrder, deleteOrder, deleteAllOrders } = useOrders(ordersData);
   const { reviews, addReview, getReviewsByProductId } = useReview(reviewsData);
+  const { products} = useProducts([]);
 
   /* ======================
      user
