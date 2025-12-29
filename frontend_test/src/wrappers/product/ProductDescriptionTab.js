@@ -46,8 +46,10 @@ const productReviews = getReviewsByProductId(product.id);
               <Nav.Item>
                 <Nav.Link eventKey="productDescription">Description</Nav.Link>
               </Nav.Item>
-              <Nav.Item>
-                <Nav.Link eventKey="productReviews">Reviews(2)</Nav.Link>
+               <Nav.Item>
+              <Nav.Link eventKey="productReviews">
+                Reviews ({productReviews.length})
+              </Nav.Link>
               </Nav.Item>
             </Nav>
             <Tab.Content className="description-review-bottom">
@@ -130,11 +132,14 @@ const productReviews = getReviewsByProductId(product.id);
                           <div className="star-box">
                             <span>Your rating:</span>
                             <div className="ratting-star">
-                              <i className="fa fa-star" />
-                              <i className="fa fa-star" />
-                              <i className="fa fa-star" />
-                              <i className="fa fa-star" />
-                              <i className="fa fa-star" />
+                              {[1, 2, 3, 4, 5].map((star) => (
+                                <i
+                                  key={star}
+                                  className={`fa fa-star${star <= rating ? "" : "-o"}`}
+                                  onClick={() => setRating(star)}
+                                  style={{ cursor: "pointer" }}
+                                />
+                              ))}
                             </div>
                           </div>
                           <div className="row">
