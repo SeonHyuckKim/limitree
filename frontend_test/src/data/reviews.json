@@ -1,7 +1,7 @@
 [
   {
     "reviewId": 1,
-    "productId": 101,
+    "productId": "1",
     "userId": "hong123",
     "userName": "홍길동",
     "rating": 5,
@@ -10,7 +10,7 @@
   },
   {
     "reviewId": 2,
-    "productId": 101,
+    "productId": "1",
     "userId": "kim99",
     "userName": "김철수",
     "rating": 4,
@@ -19,7 +19,7 @@
   },
   {
     "reviewId": 3,
-    "productId": 102,
+    "productId": "1",
     "userId": "lee77",
     "userName": "이영희",
     "rating": 5,

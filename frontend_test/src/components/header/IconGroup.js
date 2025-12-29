@@ -4,7 +4,10 @@ import clsx from "clsx";
 import MenuCart from "./sub-components/MenuCart";
 import { ShopGlobalCommonContext } from "../../App";
 import { useContext } from "react";
+import { useUserContext } from "../../context/UserContext"; //로그아웃 기능을 위한
+
 const IconGroup = ({ iconWhiteClass }) => {
+  const { isLogin, logout } = useUserContext();//JH
   const handleClick = e => {
     e.currentTarget.nextSibling.classList.toggle("active");
   };
@@ -15,6 +18,11 @@ const IconGroup = ({ iconWhiteClass }) => {
     );
     offcanvasMobileMenu.classList.add("active");
   };
+  //JH
+  const handleLogout = () => {
+    logout();
+  };
+  //JH
   const {cartItems,wishlistItems,compareItems} = useContext(ShopGlobalCommonContext);
   return (
     <div className={clsx("header-right-wrap", iconWhiteClass)} >
@@ -38,24 +46,43 @@ const IconGroup = ({ iconWhiteClass }) => {
         >
           <i className="pe-7s-user-female" />
         </button>
-        <div className="account-dropdown">
+        {/*---------*/} 
+      <div className="account-dropdown">
           <ul>
-            <li>
-              <Link to={process.env.PUBLIC_URL + "/login-register"}>Login</Link>
-            </li>
-            <li>
-              <Link to={process.env.PUBLIC_URL + "/login-register"}>
-                Register
-              </Link>
-            </li>
-            <li>
-              <Link to={process.env.PUBLIC_URL + "/my-account"}>
-                my account
-              </Link>
-            </li>
+            {isLogin ? (
+              <>
+                <li>
+                  <Link to={process.env.PUBLIC_URL + "/my-account"}>
+                    my account
+                  </Link>
+                </li>
+                <li>
+                  <Link to={process.env.PUBLIC_URL + "/login-register"} onClick={handleLogout}>
+                     Logout
+                  </Link>
+                </li>
+              </>
+            ) : (
+              <>
+                <li>
+                  <Link to={process.env.PUBLIC_URL + "/login-register"}>Login</Link>
+                </li>
+                <li>
+                  <Link to={process.env.PUBLIC_URL + "/login-register"}>
+                    Register
+                  </Link>
+                </li>
+                <li>
+                  <Link to={process.env.PUBLIC_URL + "/my-account"}>
+                    my account
+                  </Link>
+                </li>
+              </>
+            )}
           </ul>
         </div>
       </div>
+      {/*---------*/}
       <div className="same-style header-compare">
         <Link to={process.env.PUBLIC_URL + "/compare"}>
           <i className="pe-7s-shuffle" />
