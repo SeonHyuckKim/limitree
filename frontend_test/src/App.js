@@ -4,7 +4,6 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import UserProvider from "./context/UserProvider";
 
 import productsData from './data/products.json';
-import cartData from './data/cart.json';
 import wishlistData from './data/wishlist.json';
 import compareData from './data/compare.json';
 import ordersData from './data/orders.json';
