@@ -15,7 +15,6 @@ const ProductGridSingle = ({ product, spaceBottomClass }) => {
     compareItems,
     addToCartHandler,
     addToWishlistHandler,
-    addToCompareHandler,
   } = useContext(ShopGlobalCommonContext);
 
   const [modalShow, setModalShow] = useState(false);

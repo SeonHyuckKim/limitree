@@ -1,11 +1,12 @@
-import { useSelector, useDispatch } from "react-redux";
 import { useTranslation } from "react-i18next";
-import { setCurrency } from "../../../store/slices/currency-slice"
+import { ShopGlobalCommonContext } from '../../../App';
+import { useContext } from "react";
 
 const MobileLangCurrChange = () => {
+  const { currency, setCurrency } = useContext(ShopGlobalCommonContext);
   const { i18n } = useTranslation();
-  const dispatch = useDispatch();
-  const currency = useSelector((state) => state.currency);
+  
+ 
 
   const changeLanguageTrigger = e => {
     const languageCode = e.target.value;
@@ -15,7 +16,7 @@ const MobileLangCurrChange = () => {
 
   const setCurrencyTrigger = e => {
     const currencyName = e.target.value;
-    dispatch(setCurrency(currencyName));
+    setCurrency(currencyName);
     closeMobileMenu();
   };
 
@@ -35,8 +36,7 @@ const MobileLangCurrChange = () => {
           onChange={changeLanguageTrigger}
         >
           <option value="en">English</option>
-          <option value="fn">French</option>
-          <option value="de">Germany</option>
+          <option value="ko">Korean</option>
         </select>
       </div>
       <div className="lang-curr-style">
@@ -46,8 +46,7 @@ const MobileLangCurrChange = () => {
           onChange={setCurrencyTrigger}
         >
           <option value="USD">USD</option>
-          <option value="EUR">EUR</option>
-          <option value="GBP">GBP</option>
+          <option value="KRW">KRW</option>
         </select>
       </div>
     </div>

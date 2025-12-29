@@ -10,7 +10,7 @@ const ProductGridList = ({
   products,
   spaceBottomClass
 }) => {
-   const { currency,cartItems, setCartItems, wishlistItems, setWishlistItems, compareItems, setCompareItems } = useContext(ShopGlobalCommonContext);
+   const { currency,cartItems,  wishlistItems, compareItems } = useContext(ShopGlobalCommonContext);
   
   
   return (
