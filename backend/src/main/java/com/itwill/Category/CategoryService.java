@@ -1,8 +1,8 @@
-package com.itwill.category.service;
+package com.itwill.category;
 
 import com.itwill.category.dto.CategoryTreeDto;
 import com.itwill.category.entity.Category;
-import com.limitree.category.repository.CategoryRepository;
+import com.itwill.category.repository.CategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,11 +18,9 @@ public class CategoryService {
 
     public List<CategoryTreeDto> getCategoryTree() {
 
-        // 1단 카테고리
         List<Category> parents =
                 categoryRepository.findByParentIsNullAndUseYnOrderBySortOrder("Y");
 
-        // 1단 → 2단 매핑
         return parents.stream()
                 .map(parent -> {
                     List<Category> children =
