@@ -2,7 +2,7 @@ import PropTypes from "prop-types";
 import clsx from "clsx";
 import Tab from "react-bootstrap/Tab";
 import Nav from "react-bootstrap/Nav";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { ShopGlobalCommonContext } from "../../App";
 
 const ProductDescriptionTab = ({
@@ -10,10 +10,27 @@ const ProductDescriptionTab = ({
   productFullDesc,
   product,
 }) => {
-  const { getReviewsByProductId } = useContext(ShopGlobalCommonContext);
+  const { getReviewsByProductId, addReview  } = useContext(ShopGlobalCommonContext);
   console.log("product:", product);
-if (!product?.id) return null;
+  const [rating, setRating] = useState(5);
+  const [content, setContent] = useState("");
+  if (!product?.id) return null;
+  const handleSubmitReview = (e) => {
+  e.preventDefault();
 
+  addReview({
+    reviewId: Date.now(),
+    productId: String(product.id),
+    userId: "guest",
+    userName: "익명",
+    rating,
+    content,
+    createdAt: new Date().toISOString().slice(0, 10),
+  });
+
+  setRating(5);
+  setContent("");
+};
 const productReviews = getReviewsByProductId(product.id);
   return (
     <div className={clsx("description-review-area", spaceBottomClass)}>
@@ -109,7 +126,7 @@ const productReviews = getReviewsByProductId(product.id);
                     <div className="ratting-form-wrapper pl-50">
                       <h3>Add a Review</h3>
                       <div className="ratting-form">
-                        <form action="#">
+                        <form onSubmit={handleSubmitReview}>
                           <div className="star-box">
                             <span>Your rating:</span>
                             <div className="ratting-star">
@@ -134,9 +151,9 @@ const productReviews = getReviewsByProductId(product.id);
                             <div className="col-md-12">
                               <div className="rating-form-style form-submit">
                                 <textarea
-                                  name="Your Review"
                                   placeholder="Message"
-                                  defaultValue={""}
+                                  value={content}
+                                  onChange={(e) => setContent(e.target.value)}
                                 />
                                 <input type="submit" defaultValue="Submit" />
                               </div>
