@@ -1,5 +1,7 @@
 package com.itwill.product.entity;
 
+import com.itwill.product.dto.ProductVariationSizeDto;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -10,9 +12,11 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.ToString;
 
 @Entity
 @Table(name = "product_variation_size")
@@ -20,6 +24,8 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
+@ToString
 public class ProductVariationSize {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "product_variation_size_seq")
@@ -31,5 +37,15 @@ public class ProductVariationSize {
 
     private String name; // "x" , "m" , "xl", "xxl"
     private Integer stock;
+
+
+
+    public ProductVariationSizeDto toDto(){
+        return ProductVariationSizeDto.builder()
+                                      .id(id)
+                                      .name(name)
+                                      .stock(stock)
+                                      .build();
+    }
 
 }
