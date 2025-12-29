@@ -2,9 +2,21 @@ import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import clsx from "clsx";
+import { useEffect, useState } from "react";
 
 const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
   const { t } = useTranslation();
+
+  const [categoryTree, setCategoryTree] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:8080/api/categories/tree")
+      .then((res) => res.json())
+      .then((data) => setCategoryTree(data))
+      .catch((err) => console.error("카테고리 불러오기 실패", err));
+  }, []);
+
+  const shopChildren = categoryTree.find((p) => p.name === "쇼핑")?.children || [];
   
   return (
     <div
@@ -42,11 +54,15 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
             <ul className="mega-menu mega-menu-padding">
               <li>
                 <ul>
-                  <li className="mega-menu-title">
-                    <Link to={process.env.PUBLIC_URL + "/"}>
-                      {t("home_group_three")}
-                    </Link>
-                  </li>
+                  {shopChildren.map((child) => {
+                    return (
+                    <li key = {child.categoryId}>
+                      <Link to = {process.env.PUBLIC_URL + "/"}>
+                        {child.name}
+                      </Link>
+                    </li>
+                    );
+                  })}
                   <li>
                     <Link to={process.env.PUBLIC_URL + "/home-grid-banner"}>
                       {t("home_grid_banner")}
