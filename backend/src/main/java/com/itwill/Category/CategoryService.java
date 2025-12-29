@@ -1,16 +1,35 @@
-package com.itwill.Category;
+package com.itwill.category;
+
+import com.itwill.category.dto.CategoryTreeDto;
+import com.itwill.category.entity.Category;
+import com.itwill.category.repository.CategoryRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-import com.itwill.Category.dto.CategoryDto;
+@Service
+@RequiredArgsConstructor
+@Transactional(readOnly = true)
+public class CategoryService {
 
-import jakarta.transaction.Transactional;
+    private final CategoryRepository categoryRepository;
 
-@Transactional
-public interface CategoryService {
-    Long categoryWrite(CategoryDto categoryDto) throws Exception;
+    public List<CategoryTreeDto> getCategoryTree() {
 
-    List<CategoryDto> findAll() throws Exception;
+        List<Category> parents =
+                categoryRepository.findByParentIsNullAndUseYnOrderBySortOrder("Y");
 
-    CategoryDto findById(Long cgNo) throws Exception;
+        return parents.stream()
+                .map(parent -> {
+                    List<Category> children =
+                            categoryRepository.findByParentCategoryIdAndUseYnOrderBySortOrder(
+                                    parent.getCategoryId(), "Y");
+
+                    return CategoryTreeDto.from(parent, children);
+                })
+                .toList();
+    }
+
 }

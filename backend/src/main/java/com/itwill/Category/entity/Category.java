@@ -1,21 +1,13 @@
-package com.itwill.Category.entity;
+package com.itwill.category.entity;
 
-import com.itwill.Category.dto.CategoryDto;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import jakarta.persistence.*;
+import lombok.*;
 
 @Entity
-@Table(name="category")
+@Table(name = "CATEGORY")
 @Getter
+@Setter
+
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -23,16 +15,24 @@ public class Category {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name="cgNo")
-    private Long cgNo;
-    @Column(name="cgName")
-    private String cgName;
 
-    public static Category toEntity(CategoryDto categoryDto) {
+    @Column(name = "CATEGORY_ID")
+    private Long categoryId;
 
-        return Category.builder()
-                    .cgNo(categoryDto.getCgNo())
-                    .cgName(categoryDto.getCgName())
-                    .build();
-    }
+    @Column(name = "NAME", nullable = false, length = 100)
+    private String name;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "PARENT_ID")
+    private Category parent;
+
+    @Column(name = "DEPTH", nullable = false)
+    private Integer depth;
+
+    @Column(name = "SORT_ORDER")
+    private Integer sortOrder;
+
+    @Column(name = "USE_YN", length = 1)
+    private String useYn;
+
 }
