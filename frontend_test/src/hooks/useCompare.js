@@ -15,8 +15,8 @@ export const useCompare = (initialCompare = []) => {
     });
   };
 
-  const deleteFromCompare = (productId) => {
-    setCompareItems((prev) => prev.filter((item) => item.id !== productId));
+  const deleteFromCompare = (product) => {
+    setCompareItems((prev) => prev.filter((item) => item.id !== product.id));
     cogoToast.error('Removed from compare', { position: 'bottom-left' });
   };
 

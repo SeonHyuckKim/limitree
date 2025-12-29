@@ -130,17 +130,7 @@ const Checkout = () => {
                       </div>
                     </div>
 
-                    <div className="checkout-account mb-50">
-                      <input type="checkbox" />
-                      <span>{t('checkout.create_account')}</span>
-                    </div>
-
-                    <div className="checkout-account-toggle open-toggle mb-30">
-                      <input placeholder={t('checkout.email')} type="email" />
-                      <input placeholder={t('checkout.password')} type="password" />
-                      <button className="btn-hover checkout-btn">{t('checkout.register')}</button>
-                    </div>
-
+               
                     <div className="additional-info-wrap">
                       <h4>{t('checkout.additional_info')}</h4>
                       <div className="additional-info">
