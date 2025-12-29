@@ -9,14 +9,18 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import io.swagger.v3.oas.annotations.Operation;
-
+import io.swagger.v3.oas.annotations.Parameter;
 
 import com.itwill.cart.CartService;
+import com.itwill.cart.dto.CartDtoMulti;
 import com.itwill.cart.dto.CartDtoSingle;
+import com.itwill.user.entity.User;
 
 
 
@@ -65,6 +69,30 @@ public class CartRestController {
 				.header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
 				.body(resultMap);
 	}
+
+	@Operation(summary = "카트리스트", description = "카트전체를 조회합니다")
+	@GetMapping(value = "/carts/{userId}")
+	public ResponseEntity<Map<String, Object>> cart_list(@PathVariable(value = "userId") String userId) throws Exception {
+        User user = User.builder()
+                    .userId(userId)
+                    .build();		
+		Map<String, Object> resultMap = new HashMap<>();
+		int status = 1;
+		String msg = "성공";
+		//CartDtoMulti data = cartService.cartList(user); 
+		List <CartDtoSingle> data = cartService.cartList(user);
+		for (CartDtoSingle cartDtoSingle : data) {
+			System.out.println(cartDtoSingle.getUserId() + " 셧다운############################# cartDtoSingle    -- " + cartDtoSingle.getCartItemId() + "  -- " + cartDtoSingle.getId() + "  ----- " + cartDtoSingle.getQuantity());
+		}
+		resultMap.put("status", status);
+		resultMap.put("msg", msg);
+		resultMap.put("data", data);
+
+		return ResponseEntity
+				.status(HttpStatus.OK)
+				.header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
+				.body(resultMap);
+	}	
 
     /*8
 	@Operation(summary = "카츠 목록", description = "카트 전체를 조회합니다")

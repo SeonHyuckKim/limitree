@@ -1,13 +1,38 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import cogoToast from 'cogo-toast';
 import * as cartApi from '../api/cartApi';
 
 
 export const useCart = (initialCart = []) =>{
   const [cartItems, setCartItems] = useState(initialCart);
+
+  
+  
+    useEffect(() => {
+  const fetchCart = async () => {
+    const responseJsonObject = await cartApi.cartList("guard1");
+
+    if (responseJsonObject.status === 1) {
+      const data = responseJsonObject.data;
+      console.log("asdasdasdasdsad",responseJsonObject.data);
+       const normalized = data.map(item => ({
+  cartItemId: item.cartItemId,
+  quantity: item.quantity,
+  id: item.id,
+  userId: item.userId,
+  image:"/assets/img/product/fashion/1.jpg",
+}));
+    
+  setCartItems(normalized);
+    }
+  };
+
+  fetchCart();
+}, []);
+  
   const addToCart = async (product) => {
   const addQty = product.quantity ?? 1;
-
+    
     setCartItems((prev) => {
 
       const exist = prev.find(
@@ -19,7 +44,7 @@ export const useCart = (initialCart = []) =>{
       if (exist) {
         cogoToast.info('Product already in cart', { position: 'bottom-left' });
         return prev.map((item) =>
-          item.cartItemId === exist.cartItemId
+         item.cartItemId === exist.cartItemId
             ? { ...item, quantity: item.quantity + addQty }
             : item
         );
@@ -41,10 +66,10 @@ export const useCart = (initialCart = []) =>{
     
       alert("5여기얌????????");
       const sendData = {
-          ...cartItems, // 기존 상태
-          //id: product.id,
+          ...product, // 기존 상태
+          id: product.id,
           userId : "guard1",
-          //quantity: 1
+          quantity: 1
       };
 
     
@@ -57,57 +82,6 @@ export const useCart = (initialCart = []) =>{
     console.log("손보연cartWriteAction responseJsonObject :: ", responseJsonObject);    
     console.log("체리쉬러브 :: ", product);
   };
-
-/*
-export const useCart = (initialCart = []) =>{
-  const [cartItems, setCartItems] = useState(initialCart);
-  const addToCart = async (product) => {
-  const addQty = product.quantity ?? 1;
-
-    const sendData = {
-      ...product,
-      cartItemId: product.cartItemId ?? null,
-      id: product.id,
-      userId: "guard1",
-      quantity: addQty,
-    };
-    let cartItemId;
-
-    try {
-      const response = await cartApi.cartWriteAction(sendData);
-      cartItemId = response.data;
-      product.cartItemId = cartItemId;
-    } catch (error) {
-      console.error(error);
-      cogoToast.error("장바구니 저장 실패", { position: "bottom-left" });
-      return;
-    }
-
-    setCartItems((prev) => {
-      const makeKey = (p) =>
-        `${p.id}_${p.selectedProductColor ?? ""}_${p.selectedProductSize ?? ""}`;
-
-      const exist = prev.find((item) => makeKey(item) === makeKey(product));
-
-      if (exist) {
-        cogoToast.info("이미 장바구니에 있습니다.", { position: "bottom-left" });
-        return prev.map((item) =>
-          makeKey(item) === makeKey(product)
-            ? { ...item, quantity: item.quantity + addQty, cartItemId }
-            : item
-        );
-      }
-
-      cogoToast.success("장바구니에 추가되었습니다.", { position: "bottom-left" });
-      return [...prev, { ...product, quantity: addQty, cartItemId }];
-    });
-    return {
-      cartItems,
-      addToCart,
-      // decreaseCart, deleteFromCart, deleteAllFromCart 등 다른 함수들도 여기에 넣어야 함
-    }; 
-  };
-*/
 
 
 

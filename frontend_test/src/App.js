@@ -62,7 +62,7 @@ const App = () => {
     decimal: 0,
   });
   const { cartItems, addToCart, decreaseCart, deleteFromCart, deleteAllFromCart } =
-    useCart(cartData);
+    useCart([]);
   const { wishlistItems, addToWishlist, deleteFromWishlist, deleteAllFromWishlist } =
     useWishlist(wishlistData);
   const { compareItems, addToCompare, deleteFromCompare, deleteAllFromCompare } =
@@ -70,6 +70,7 @@ const App = () => {
   const { orders, setOrders, addOrder, deleteOrder, deleteAllOrders } = useOrders(ordersData);
   const { reviews, addReview, getReviewsByProductId } = useReview(reviewsData);
 
+  
   /* ======================
      user
     ====================== */
