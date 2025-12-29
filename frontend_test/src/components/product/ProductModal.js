@@ -1,19 +1,21 @@
-import { Fragment, useState } from "react";
+import { Fragment, useContext, useState } from "react";
 import PropTypes from "prop-types";
 import { EffectFade, Thumbs } from 'swiper';
 import { Modal } from "react-bootstrap";
-import { useDispatch, useSelector } from "react-redux";
 import Rating from "./sub-components/ProductRating";
 import Swiper, { SwiperSlide } from "../../components/swiper";
 import { getProductCartQuantity } from "../../helpers/product";
 import { addToCart } from "../../store/slices/cart-slice";
 import { addToWishlist } from "../../store/slices/wishlist-slice";
 import { addToCompare } from "../../store/slices/compare-slice";
+import { ShopGlobalCommonContext } from '../../App';
 
-function ProductModal({ product, currency, discountedPrice, finalProductPrice, finalDiscountedPrice, show, onHide, wishlistItem, compareItem }) {
+function ProductModal({ product,  discountedPrice, finalProductPrice, finalDiscountedPrice, show, onHide, wishlistItem, compareItem }) {
   const [thumbsSwiper, setThumbsSwiper] = useState(null);
-  const dispatch = useDispatch();
-  const { cartItems } = useSelector((state) => state.cart);
+   const {
+      currency,
+      cartItems,
+    } = useContext(ShopGlobalCommonContext);
 
   const [selectedProductColor, setSelectedProductColor] = useState(
     product.variation ? product.variation[0].color : ""
@@ -258,12 +260,12 @@ function ProductModal({ product, currency, discountedPrice, finalProductPrice, f
                   {productStock && productStock > 0 ? (
                     <button
                       onClick={() =>
-                        dispatch(addToCart({
+                        addToCart({
                           ...product,
                           quantity: quantityCount,
                           selectedProductColor: selectedProductColor ? selectedProductColor : product.selectedProductColor ? product.selectedProductColor : null,
                           selectedProductSize: selectedProductSize ? selectedProductSize : product.selectedProductSize ? product.selectedProductSize : null
-                        }))
+                        })
                       }
                       disabled={productCartQty >= productStock}
                     >
@@ -283,7 +285,7 @@ function ProductModal({ product, currency, discountedPrice, finalProductPrice, f
                         ? "Added to wishlist"
                         : "Add to wishlist"
                     }
-                    onClick={() => dispatch(addToWishlist(product))}
+                    onClick={() => addToWishlist(product)}
                   >
                     <i className="pe-7s-like" />
                   </button>
@@ -297,7 +299,7 @@ function ProductModal({ product, currency, discountedPrice, finalProductPrice, f
                         ? "Added to compare"
                         : "Add to compare"
                     }
-                    onClick={() => dispatch(addToCompare(product))}
+                    onClick={() => addToCompare(product)}
                   >
                     <i className="pe-7s-shuffle" />
                   </button>
