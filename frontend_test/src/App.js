@@ -16,6 +16,7 @@ import { useWishlist } from './hooks/useWishlist';
 import { useCompare } from './hooks/useCompare';
 import { useOrders } from './hooks/useOrders';
 import { useReview } from "./hooks/useReview";
+import { useProductsWithAdditionalInfo } from './hooks/useProductsWithAdditionalInfo';
 
 
 /* ======================
@@ -54,7 +55,10 @@ const App = () => {
   /* ======================
      Global StateNotFound
   ====================== */
-  const products = productsData;
+
+  // 커스텀 훅으로 제품 데이터에 additionalInfoImage 자동 주입
+  const products = useProductsWithAdditionalInfo(productsData);
+
   const [currency, setCurrency] = useState({
     currencyName: 'KRW',
     currencySymbol: '₩',
