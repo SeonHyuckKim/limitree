@@ -2,7 +2,10 @@ package com.itwill.product.entity;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+
+import com.itwill.product.dto.ProductDto;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -13,15 +16,19 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.ToString;
 
 @Entity
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
+@ToString
 public class Product {
 
     @Id
@@ -56,6 +63,28 @@ public class Product {
 
     @OneToMany(mappedBy = "product",cascade = CascadeType.ALL)
     private List<ProductVariation> productVariations = new ArrayList<>();
+
+
+    public ProductDto toDto(){
+        return ProductDto.builder()
+                         .id(id)
+                         .sku(sku)
+                         .name(name)
+                         .price(price)
+                         .discount(discount)
+                         .offerEnd(offerEnd)
+                         .isNew(isNew)
+                         .rating(rating)
+                         .saleCount(saleCount)
+                         .categories(category !=null && !category.isEmpty() ? Arrays.asList(category.split(",")) :new ArrayList<>())
+                         .tags(tag !=null && !tag.isEmpty() ? Arrays.asList(tag.split(",")) : new ArrayList<>())
+                         .stock(stock)
+                         .image(image !=null && !image.isEmpty() ? Arrays.asList(image.split(",")) : new ArrayList<>())
+                         .shortDescription(shortDescription)
+                         .fullDescription(fullDescription)
+                         .build();
+                         
+    }
 
 
 
