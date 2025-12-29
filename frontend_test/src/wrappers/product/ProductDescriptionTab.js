@@ -55,21 +55,14 @@ const productReviews = getReviewsByProductId(product.id);
             <Tab.Content className="description-review-bottom">
               <Tab.Pane eventKey="additionalInfo">
                 <div className="product-anotherinfo-wrapper">
-                  <ul>
-                    <li>
-                      <span>Weight</span> 400 g
-                    </li>
-                    <li>
-                      <span>Dimensions</span>10 x 10 x 15 cm{" "}
-                    </li>
-                    <li>
-                      <span>Materials</span> 60% cotton, 40% polyester
-                    </li>
-                    <li>
-                      <span>Other Info</span> American heirloom jean shorts pug
-                      seitan letterpress
-                    </li>
-                  </ul>
+                  {/* 각 제품마다 매핑된 이미지 표시 */}
+                  <div style={{textAlign: "center", padding: "20px"}}>
+                    <img
+                      src={process.env.PUBLIC_URL + (product.additionalInfoImage || "/assets/img/product/fashion/1.jpg")}
+                      alt="Additional Information"
+                      style={{maxWidth: "100%", height: "auto", borderRadius: "8px"}}
+                    />
+                  </div>
                 </div>
               </Tab.Pane>
               <Tab.Pane eventKey="productDescription">
