@@ -1,4 +1,4 @@
-import { Suspense, createContext, lazy, useState, useMemo } from 'react';
+import { Suspense, createContext, lazy, useState } from 'react';
 import ScrollToTop from './helpers/scroll-top';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import UserProvider from "./context/UserProvider";
@@ -9,7 +9,6 @@ import wishlistData from './data/wishlist.json';
 import compareData from './data/compare.json';
 import ordersData from './data/orders.json';
 import reviewsData from './data/reviews.json';
-import additionalInfoImageMapping from './data/additionalInfoImageMapping.json';
 
 import './i18n';
 import { useCart } from './hooks/useCart';
@@ -17,6 +16,7 @@ import { useWishlist } from './hooks/useWishlist';
 import { useCompare } from './hooks/useCompare';
 import { useOrders } from './hooks/useOrders';
 import { useReview } from "./hooks/useReview";
+import { useProductsWithAdditionalInfo } from './hooks/useProductsWithAdditionalInfo';
 
 
 /* ======================
@@ -56,32 +56,8 @@ const App = () => {
      Global StateNotFound
   ====================== */
 
-  // 이미지 경로에서 키 추출 함수
-  const getImageKey = (imagePath) => {
-    const fileMatch = imagePath?.match(/fashion\/([^/]+)\.jpg/);
-    if (fileMatch) {
-      return `fashion-${fileMatch[1]}`;
-    }
-    return 'default';
-  };
-
-  // 제품 데이터에 additionalInfoImage 자동 주입
-  const products = useMemo(() => {
-    return productsData.map(product => {
-      const firstImage = product.image?.[0];
-      if (firstImage) {
-        const key = getImageKey(firstImage);
-        return {
-          ...product,
-          additionalInfoImage: additionalInfoImageMapping[key] || additionalInfoImageMapping.default
-        };
-      }
-      return {
-        ...product,
-        additionalInfoImage: additionalInfoImageMapping.default
-      };
-    });
-  }, []);
+  // 커스텀 훅으로 제품 데이터에 additionalInfoImage 자동 주입
+  const products = useProductsWithAdditionalInfo(productsData);
 
   const [currency, setCurrency] = useState({
     currencyName: 'KRW',
