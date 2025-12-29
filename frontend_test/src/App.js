@@ -1,6 +1,7 @@
 import { Suspense, createContext, lazy, useState } from 'react';
 import ScrollToTop from './helpers/scroll-top';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import UserProvider from "./context/UserProvider";
 
 import productsData from './data/products.json';
 import cartData from './data/cart.json';
@@ -13,6 +14,7 @@ import { useCart } from './hooks/useCart';
 import { useWishlist } from './hooks/useWishlist';
 import { useCompare } from './hooks/useCompare';
 import { useOrders } from './hooks/useOrders';
+
 
 /* ======================
    Lazy Pages
@@ -66,14 +68,21 @@ const App = () => {
   const { orders, setOrders, addOrder, deleteOrder, deleteAllOrders } = useOrders(ordersData);
 
   /* ======================
+     user
+    ====================== */
+
+
+
+  /* ======================
      Provider
   ====================== */
   return (
+     <UserProvider>
     <ShopGlobalCommonContext.Provider
       value={{
         products,
         currency,
-        setCurrency,
+        
 
         cartItems,
         wishlistItems,
@@ -94,6 +103,7 @@ const App = () => {
         deleteAllFromCompareHandler: deleteAllFromCompare,
 
         setOrders,
+        setCurrency,
         addOrder,
         deleteOrder,
         deleteAllOrders,
@@ -139,6 +149,7 @@ const App = () => {
         </ScrollToTop>
       </Router>
     </ShopGlobalCommonContext.Provider>
+    </UserProvider>
   );
 };
 

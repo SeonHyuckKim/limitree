@@ -37,6 +37,10 @@ PUT 	/user/{userId} 			- 회원수정
 GET 	/user/{userId} 			- 회원정보보기
 DELETE 	/user/{userId} 			- Delete the user with {userId} 
 */
+@CrossOrigin(
+    origins = "http://localhost:3000",
+    allowCredentials = "true"
+)
 
 @RestController
 @RequestMapping("/user")
