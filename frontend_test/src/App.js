@@ -8,12 +8,14 @@ import cartData from './data/cart.json';
 import wishlistData from './data/wishlist.json';
 import compareData from './data/compare.json';
 import ordersData from './data/orders.json';
+import reviewsData from './data/reviews.json';
 
 import './i18n';
 import { useCart } from './hooks/useCart';
 import { useWishlist } from './hooks/useWishlist';
 import { useCompare } from './hooks/useCompare';
 import { useOrders } from './hooks/useOrders';
+import { useReview } from "./hooks/useReview";
 
 
 /* ======================
@@ -66,6 +68,7 @@ const App = () => {
   const { compareItems, addToCompare, deleteFromCompare, deleteAllFromCompare } =
     useCompare(compareData);
   const { orders, setOrders, addOrder, deleteOrder, deleteAllOrders } = useOrders(ordersData);
+  const { reviews, addReview, getReviewsByProductId } = useReview(reviewsData);
 
   /* ======================
      user
@@ -83,7 +86,6 @@ const App = () => {
         products,
         currency,
         
-
         cartItems,
         wishlistItems,
         compareItems,
@@ -107,6 +109,11 @@ const App = () => {
         addOrder,
         deleteOrder,
         deleteAllOrders,
+
+        reviews,
+        addReview,
+        getReviewsByProductId,
+
       }}
     >
       <Router>

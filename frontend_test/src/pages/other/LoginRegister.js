@@ -12,7 +12,7 @@ const LoginRegister = () => {
   let { pathname } = useLocation();
   const navigate = useNavigate(); // ★ 변경
 
-  const { login, loading, isLogin } = useUserContext(); // ★ 변경
+  const { login, loading } = useUserContext(); // ★ 변경
 
   const [userId, setUserId] = useState("");     // ★ 변경
   const [password, setPassword] = useState(""); // ★ 변경
