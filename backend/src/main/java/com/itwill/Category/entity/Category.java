@@ -7,6 +7,7 @@ import lombok.*;
 @Table(name = "CATEGORY")
 @Getter
 @Setter
+
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -14,6 +15,7 @@ public class Category {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+
     @Column(name = "CATEGORY_ID")
     private Long categoryId;
 
@@ -32,4 +34,5 @@ public class Category {
 
     @Column(name = "USE_YN", length = 1)
     private String useYn;
+
 }
