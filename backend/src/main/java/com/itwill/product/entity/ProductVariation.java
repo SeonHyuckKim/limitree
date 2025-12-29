@@ -3,6 +3,8 @@ package com.itwill.product.entity;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.itwill.product.dto.ProductVariationDto;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -15,9 +17,11 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.ToString;
 
 @Entity
 @Table(name = "product_variation")
@@ -25,6 +29,8 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
+@ToString
 public class ProductVariation {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "product_variation_seq")
@@ -41,4 +47,14 @@ public class ProductVariation {
     @OneToMany(mappedBy = "productVariation",cascade = CascadeType.ALL)
     private List<ProductVariationSize> productVariationSizes = new ArrayList<>();
 
+
+
+
+    public ProductVariationDto toDto(){
+        return ProductVariationDto.builder()
+                        .id(id)
+                        .color(color)
+                        .image(image)
+                        .build();
+    }
 }
