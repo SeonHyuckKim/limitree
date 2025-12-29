@@ -47,10 +47,10 @@ const ProductFixedImage = () => {
         />
 
         {/* product description tab */}
-        <ProductDescriptionTab spaceBottomClass="pb-90" productFullDesc={product.fullDescription} />
+        <ProductDescriptionTab spaceBottomClass="pb-90" productFullDesc={product.fullDescription}product={product} />
 
         {/* related product slider */}
-        <RelatedProductSlider spaceBottomClass="pb-95" category={product.category[0]} />
+        <RelatedProductSlider spaceBottomClass="pb-95" category={product.category[0]}   />
       </LayoutOne>
     </Fragment>
   );

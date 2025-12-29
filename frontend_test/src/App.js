@@ -1,18 +1,22 @@
 import { Suspense, createContext, lazy, useState } from 'react';
 import ScrollToTop from './helpers/scroll-top';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import UserProvider from "./context/UserProvider";
 
 import productsData from './data/products.json';
 import cartData from './data/cart.json';
 import wishlistData from './data/wishlist.json';
 import compareData from './data/compare.json';
 import ordersData from './data/orders.json';
+import reviewsData from './data/reviews.json';
 
 import './i18n';
 import { useCart } from './hooks/useCart';
 import { useWishlist } from './hooks/useWishlist';
 import { useCompare } from './hooks/useCompare';
 import { useOrders } from './hooks/useOrders';
+import { useReview } from "./hooks/useReview";
+
 
 /* ======================
    Lazy Pages
@@ -64,17 +68,24 @@ const App = () => {
   const { compareItems, addToCompare, deleteFromCompare, deleteAllFromCompare } =
     useCompare(compareData);
   const { orders, setOrders, addOrder, deleteOrder, deleteAllOrders } = useOrders(ordersData);
+  const { reviews, addReview, getReviewsByProductId } = useReview(reviewsData);
+
+  /* ======================
+     user
+    ====================== */
+
+
 
   /* ======================
      Provider
   ====================== */
   return (
+     <UserProvider>
     <ShopGlobalCommonContext.Provider
       value={{
         products,
         currency,
-        setCurrency,
-
+        
         cartItems,
         wishlistItems,
         compareItems,
@@ -94,9 +105,15 @@ const App = () => {
         deleteAllFromCompareHandler: deleteAllFromCompare,
 
         setOrders,
+        setCurrency,
         addOrder,
         deleteOrder,
         deleteAllOrders,
+
+        reviews,
+        addReview,
+        getReviewsByProductId,
+
       }}
     >
       <Router>
@@ -139,6 +156,7 @@ const App = () => {
         </ScrollToTop>
       </Router>
     </ShopGlobalCommonContext.Provider>
+    </UserProvider>
   );
 };
 
