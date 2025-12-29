@@ -1,13 +1,29 @@
-import React, { Fragment } from "react";
-import { Link, useLocation } from "react-router-dom"; 
+import React, { Fragment, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom"; 
 import Tab from "react-bootstrap/Tab";
 import Nav from "react-bootstrap/Nav";
 import SEO from "../../components/seo";
 import LayoutOne from "../../layouts/LayoutOne";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
+import { useUserContext } from "../../context/UserContext";
+
 
 const LoginRegister = () => {
   let { pathname } = useLocation();
+  const navigate = useNavigate(); // ★ 변경
+
+  const { login, loading, isLogin } = useUserContext(); // ★ 변경
+
+  const [userId, setUserId] = useState("");     // ★ 변경
+  const [password, setPassword] = useState(""); // ★ 변경
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    const success = await login({ userId, password });
+    if (success) {
+      navigate("/"); // 로그인 성공 시 이동
+    }
+  };
 
   return (
     <Fragment>
@@ -45,16 +61,18 @@ const LoginRegister = () => {
                       <Tab.Pane eventKey="login">
                         <div className="login-form-container">
                           <div className="login-register-form">
-                            <form>
-                              <input
-                                type="text"
-                                name="user-name"
-                                placeholder="Username"
-                              />
+                            <form onSubmit={handleLogin}>
+                             <input
+                                  type="text"
+                                  placeholder="Username"
+                                  value={userId}                         // ★ 변경
+                                  onChange={(e) => setUserId(e.target.value)} // ★ 변경
+                                />
                               <input
                                 type="password"
-                                name="user-password"
                                 placeholder="Password"
+                                value={password}                          // ★ 변경
+                                onChange={(e) => setPassword(e.target.value)} // ★ 변경
                               />
                               <div className="button-box">
                                 <div className="login-toggle-btn">
@@ -64,8 +82,8 @@ const LoginRegister = () => {
                                     Forgot Password?
                                   </Link>
                                 </div>
-                                <button type="submit">
-                                  <span>Login</span>
+                                <button type="submit" disabled={loading}>
+                                  <span>{loading ? "Logging in..." : "Login"}</span>
                                 </button>
                               </div>
                             </form>
