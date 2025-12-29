@@ -1,21 +1,22 @@
 import { Fragment, useContext, useState } from "react";
-import PropTypes from "prop-types";
 import { EffectFade, Thumbs } from 'swiper';
 import { Modal } from "react-bootstrap";
 import Rating from "./sub-components/ProductRating";
 import Swiper, { SwiperSlide } from "../../components/swiper";
 import { getProductCartQuantity } from "../../helpers/product";
-import { addToCart } from "../../store/slices/cart-slice";
-import { addToWishlist } from "../../store/slices/wishlist-slice";
-import { addToCompare } from "../../store/slices/compare-slice";
 import { ShopGlobalCommonContext } from '../../App';
 
-function ProductModal({ product,  discountedPrice, finalProductPrice, finalDiscountedPrice, show, onHide, wishlistItem, compareItem }) {
+function ProductModal({ product,  discountedPrice, finalProductPrice, finalDiscountedPrice, show, onHide }) {
   const [thumbsSwiper, setThumbsSwiper] = useState(null);
-   const {
-      currency,
-      cartItems,
-    } = useContext(ShopGlobalCommonContext);
+  const {
+  currency,
+  cartItems,
+  addToCart,
+  wishlistItem,
+  compareItem,
+  addToWishlist,
+  addToCompare
+} = useContext(ShopGlobalCommonContext);
 
   const [selectedProductColor, setSelectedProductColor] = useState(
     product.variation ? product.variation[0].color : ""
@@ -314,16 +315,5 @@ function ProductModal({ product,  discountedPrice, finalProductPrice, finalDisco
   );
 }
 
-ProductModal.propTypes = {
-  currency: PropTypes.shape({}),
-  discountedprice: PropTypes.number,
-  finaldiscountedprice: PropTypes.number,
-  finalproductprice: PropTypes.number,
-  onHide: PropTypes.func,
-  product: PropTypes.shape({}),
-  show: PropTypes.bool,
-  wishlistItem: PropTypes.shape({}),
-  compareItem: PropTypes.shape({})
-};
 
 export default ProductModal;
