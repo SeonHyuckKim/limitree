@@ -261,6 +261,7 @@
     "home": "홈",
     "bedroom": "침실",
     "bed": "침대",
+    "bedding": "침구",
     "chair": "의자",
     "drawer": "서랍장",
     "lighting": "조명",
@@ -274,7 +275,8 @@
     "kitchen": "주방",
     "cooktable": "식탁",
     "pantry": "팬트리",
-    "kitchen appliances": "주방가전",
+    "kitchenappliances": "주방가전",
+    "kitchencounter": "주방조리대",
 
     "cart": "장바구니",
     "checkout": "결제하기",
