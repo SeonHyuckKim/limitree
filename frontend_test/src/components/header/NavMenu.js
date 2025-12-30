@@ -2,19 +2,15 @@ import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import clsx from "clsx";
-import { useEffect, useState } from "react";
+import useCategoryTree from "../../hooks/useCategoryTree";
 
 const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
   const { t } = useTranslation();
 
-  const [categoryTree, setCategoryTree] = useState([]);
+  const { categoryTree, loading, error } = useCategoryTree();
 
-  useEffect(() => {
-    fetch("http://localhost:8080/api/categories/tree")
-      .then((res) => res.json())
-      .then((data) => setCategoryTree(data))
-      .catch((err) => console.error("카테고리 불러오기 실패", err));
-  }, []);
+  if (loading) return null;
+  if (error) return <div>카테고리를 불러올 수 없습니다.</div>;
 
   return (
     <div
