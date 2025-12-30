@@ -51,13 +51,12 @@ public class CartServiceImpl implements CartService{
 
     @Override
     @Transactional
-    //public CartDtoMulti cartList(User user) throws Exception {
     public List <CartDtoSingle> cartList(User user) throws Exception {
       List <Cart> carts= cartRepository.findByUser(user);
       List <CartDtoSingle> cartDtoSingles = new  ArrayList<CartDtoSingle>();
       for (Cart cart : carts) {
         cartDtoSingles.add(CartDtoSingle.toDto(cart));
-        System.out.println("베베 ############################# cartDtoSingle    -- " + cart.getCartItemId() + "  -- " + cart.getProduct().getId() + "  ----- " + cart.getProduct().getName() + "  ----- " + cart.getQuantity());
+        System.out.println("베베 ############################# cartDtoSingle    -- " + cart.getCartItemId() + "  -- " + cart.getProduct().getId() + "  ----- " + cart.getProduct().getName() + "  ----- " + cart.getProduct().getImage());
       }
 
       CartDtoMulti cartDtoMulti = CartDtoMulti.toDtoMulti(carts);
