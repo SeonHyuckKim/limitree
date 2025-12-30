@@ -20,6 +20,7 @@ export const useUser = () => {
       if (res.status === responseStatusCode.LOGIN_CHECK_SUCCESS_USER) {
         setIsLogin(true);
         setLoginUser(res.data);
+        console.log("asdasdasdasd",res.data.userId);
       } else {
         setIsLogin(false);
         setLoginUser(null);
