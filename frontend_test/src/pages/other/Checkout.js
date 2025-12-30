@@ -1,7 +1,8 @@
 import { useNavigate } from 'react-router-dom';
-import { Fragment, useContext } from 'react';
+import { Fragment, useContext, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import cogoToast from 'cogo-toast';
 
 import SEO from '../../components/seo';
 import LayoutOne from '../../layouts/LayoutOne';
@@ -15,13 +16,120 @@ const Checkout = () => {
   let cartTotalPrice = 0;
   let { pathname } = useLocation();
 
-  const { cartItems, currency, deleteAllFromCartHandler } = useContext(ShopGlobalCommonContext);
+  // ========================================
+  // Context에서 주문 관련 데이터 및 함수 가져오기
+  // ========================================
+  const { cartItems, currency, deleteAllFromCartHandler, addOrder } =
+    useContext(ShopGlobalCommonContext);
 
-  const placeOrderHandler = () => {
+  // ========================================
+  // 폼 입력 상태 관리
+  // ========================================
+  const [billingInfo, setBillingInfo] = useState({
+    firstName: '',
+    lastName: '',
+    companyName: '',
+    country: '',
+    streetAddress: '',
+    addressLine2: '',
+    city: '',
+    state: '',
+    zip: '',
+    phone: '',
+    email: '',
+    orderNotes: '',
+  });
+
+  // 입력 값 변경 핸들러
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setBillingInfo((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  // ========================================
+  // 폼 유효성 검사
+  // ========================================
+  const validateForm = () => {
+    const requiredFields = [
+      { field: 'firstName', label: '이름' },
+      { field: 'lastName', label: '성' },
+      { field: 'streetAddress', label: '주소' },
+      { field: 'city', label: '도시' },
+      { field: 'zip', label: '우편번호' },
+      { field: 'phone', label: '전화번호' },
+      { field: 'email', label: '이메일' },
+    ];
+
+    for (let { field, label } of requiredFields) {
+      if (!billingInfo[field] || billingInfo[field].trim() === '') {
+        cogoToast.error(`${label}을(를) 입력해주세요`, { position: 'bottom-left' });
+        return false;
+      }
+    }
+
+    // 이메일 형식 검증
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(billingInfo.email)) {
+      cogoToast.error('올바른 이메일 형식을 입력해주세요', { position: 'bottom-left' });
+      return false;
+    }
+
+    return true;
+  };
+
+  // ========================================
+  // 주문하기 버튼 핸들러
+  // ========================================
+  // 1. 폼 유효성 검사
+  // 2. 주문 데이터 생성
+  // 3. 백엔드에 주문 생성 요청 (addOrder 호출)
+  // 4. 성공 시 장바구니 비우기
+  // 5. 주문 완료 페이지로 이동
+  const placeOrderHandler = async () => {
+    // 장바구니가 비어있으면 실행하지 않음
     if (!cartItems || cartItems.length === 0) return;
 
-    deleteAllFromCartHandler();
-    navigate(process.env.PUBLIC_URL + '/order-complete');
+    // ========================================
+    // 폼 유효성 검사
+    // ========================================
+    if (!validateForm()) {
+      return;
+    }
+
+    // ========================================
+    // 주문 데이터 생성
+    // ========================================
+    const orderData = {
+      cartItems: cartItems, // 장바구니 항목들
+      currency: currency, // 통화 정보
+      billingInfo: billingInfo, // 배송지 정보
+    };
+
+    console.log('주문 데이터:', orderData);
+
+    // ========================================
+    // 백엔드에 주문 생성 요청
+    // ========================================
+    // useOrders의 addOrder 함수 호출
+    // 이 함수는 백엔드 API를 호출하고 성공 시 주문 객체를 반환
+    const createdOrder = await addOrder(orderData);
+
+    // ========================================
+    // 주문 성공 시 처리
+    // ========================================
+    if (createdOrder) {
+      // 주문이 성공적으로 생성되면 장바구니 비우기
+      await deleteAllFromCartHandler();
+
+      // 주문 완료 페이지로 이동
+      navigate(process.env.PUBLIC_URL + '/order-complete');
+    } else {
+      // 주문 실패 시 (에러는 useOrders에서 처리됨)
+      console.error('주문 생성 실패');
+    }
   };
 
   return (
@@ -51,81 +159,142 @@ const Checkout = () => {
                     <div className="row">
                       <div className="col-lg-6 col-md-6">
                         <div className="billing-info mb-20">
-                          <label>{t('checkout.first_name')}</label>
-                          <input type="text" />
+                          <label>{t('checkout.first_name')} *</label>
+                          <input
+                            type="text"
+                            name="firstName"
+                            value={billingInfo.firstName}
+                            onChange={handleInputChange}
+                            required
+                          />
                         </div>
                       </div>
 
                       <div className="col-lg-6 col-md-6">
                         <div className="billing-info mb-20">
-                          <label>{t('checkout.last_name')}</label>
-                          <input type="text" />
+                          <label>{t('checkout.last_name')} *</label>
+                          <input
+                            type="text"
+                            name="lastName"
+                            value={billingInfo.lastName}
+                            onChange={handleInputChange}
+                            required
+                          />
                         </div>
                       </div>
 
                       <div className="col-lg-12">
                         <div className="billing-info mb-20">
                           <label>{t('checkout.company_name')}</label>
-                          <input type="text" />
+                          <input
+                            type="text"
+                            name="companyName"
+                            value={billingInfo.companyName}
+                            onChange={handleInputChange}
+                          />
                         </div>
                       </div>
 
                       <div className="col-lg-12">
                         <div className="billing-select mb-20">
                           <label>{t('checkout.country')}</label>
-                          <select>
-                            <option>{t('checkout.select_country')}</option>
-                            <option>Bangladesh</option>
-                            <option>Albania</option>
-                            <option>Belgium</option>
+                          <select
+                            name="country"
+                            value={billingInfo.country}
+                            onChange={handleInputChange}
+                          >
+                            <option value="">{t('checkout.select_country')}</option>
+                            <option value="Bangladesh">Bangladesh</option>
+                            <option value="Albania">Albania</option>
+                            <option value="Belgium">Belgium</option>
+                            <option value="Korea">Korea</option>
                           </select>
                         </div>
                       </div>
 
                       <div className="col-lg-12">
                         <div className="billing-info mb-20">
-                          <label>{t('checkout.street_address')}</label>
+                          <label>{t('checkout.street_address')} *</label>
                           <input
                             className="billing-address"
                             placeholder={t('checkout.address_line_1')}
                             type="text"
+                            name="streetAddress"
+                            value={billingInfo.streetAddress}
+                            onChange={handleInputChange}
+                            required
                           />
-                          <input placeholder={t('checkout.address_line_2')} type="text" />
+                          <input
+                            placeholder={t('checkout.address_line_2')}
+                            type="text"
+                            name="addressLine2"
+                            value={billingInfo.addressLine2}
+                            onChange={handleInputChange}
+                          />
                         </div>
                       </div>
 
                       <div className="col-lg-12">
                         <div className="billing-info mb-20">
-                          <label>{t('checkout.city')}</label>
-                          <input type="text" />
+                          <label>{t('checkout.city')} *</label>
+                          <input
+                            type="text"
+                            name="city"
+                            value={billingInfo.city}
+                            onChange={handleInputChange}
+                            required
+                          />
                         </div>
                       </div>
 
                       <div className="col-lg-6 col-md-6">
                         <div className="billing-info mb-20">
                           <label>{t('checkout.state')}</label>
-                          <input type="text" />
+                          <input
+                            type="text"
+                            name="state"
+                            value={billingInfo.state}
+                            onChange={handleInputChange}
+                          />
                         </div>
                       </div>
 
                       <div className="col-lg-6 col-md-6">
                         <div className="billing-info mb-20">
-                          <label>{t('checkout.zip')}</label>
-                          <input type="text" />
+                          <label>{t('checkout.zip')} *</label>
+                          <input
+                            type="text"
+                            name="zip"
+                            value={billingInfo.zip}
+                            onChange={handleInputChange}
+                            required
+                          />
                         </div>
                       </div>
 
                       <div className="col-lg-6 col-md-6">
                         <div className="billing-info mb-20">
-                          <label>{t('checkout.phone')}</label>
-                          <input type="text" />
+                          <label>{t('checkout.phone')} *</label>
+                          <input
+                            type="text"
+                            name="phone"
+                            value={billingInfo.phone}
+                            onChange={handleInputChange}
+                            required
+                          />
                         </div>
                       </div>
 
                       <div className="col-lg-6 col-md-6">
                         <div className="billing-info mb-20">
-                          <label>{t('checkout.email')}</label>
-                          <input type="text" />
+                          <label>{t('checkout.email')} *</label>
+                          <input
+                            type="email"
+                            name="email"
+                            value={billingInfo.email}
+                            onChange={handleInputChange}
+                            required
+                          />
                         </div>
                       </div>
                     </div>
@@ -135,7 +304,12 @@ const Checkout = () => {
                       <h4>{t('checkout.additional_info')}</h4>
                       <div className="additional-info">
                         <label>{t('checkout.order_notes')}</label>
-                        <textarea placeholder={t('checkout.order_notes_placeholder')} />
+                        <textarea
+                          placeholder={t('checkout.order_notes_placeholder')}
+                          name="orderNotes"
+                          value={billingInfo.orderNotes}
+                          onChange={handleInputChange}
+                        />
                       </div>
                     </div>
                   </div>
