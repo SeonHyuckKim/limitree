@@ -32,12 +32,13 @@ export const useCart = (initialCart = []) =>{
   
   //카트 항목 추가
   const addToCart = async (product) => {
-    const cartItemId = null;
+    //const cartItemId = null;
     if(cartItems.length > 0){
       alert("1cartItems.length :: "+cartItems.length);
       return;
     }
     alert("2cartItems.length :: "+cartItems.length);
+    /*
     setCartItems((prev) =>
       prev
         .map((item) =>
