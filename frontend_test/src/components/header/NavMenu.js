@@ -48,7 +48,7 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
                     <ul>
                       {menu.children.map((child) => (
                         <li key={child.categoryId}>
-                          <Link to = {process.env.PUBLIC_URL + "/"}>
+                          <Link to = {process.env.PUBLIC_URL + (child.path || "/")}>
                             {t(child.nameKey)}
                           </Link>
                         </li>
