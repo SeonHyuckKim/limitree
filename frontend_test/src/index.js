@@ -7,7 +7,7 @@ import "yet-another-react-lightbox/styles.css";
 import "yet-another-react-lightbox/plugins/thumbnails.css";
 import "./assets/scss/style.scss";
 import "./i18n";
-
+import UserProvider from "./context/UserProvider";
 
 
 
@@ -15,8 +15,10 @@ const container = document.getElementById("root");
 const root = createRoot(container);
 
 root.render(
+  <UserProvider>
   <React.StrictMode>
     <App />
   </React.StrictMode>
+  </UserProvider>
 );
 

@@ -31,5 +31,4 @@ public class Category {
 
     @Column(name = "USE_YN", length = 1)
     private String useYn;
-
 }

@@ -40,26 +40,7 @@ public class CartRestController {
 		int status = 1;
 		String data = cartItemId;
 		String msg = "성공";
-		/******************************************
-		try {
-			for (CartDto cartDto2 : data) {
-				System.out.println("%%%%%%%%%%%%%%%%%%%%%%cartDto2 " + cartDto2.getUserId());
-				System.out.println("%%%%%%%%%%%%%%%%%%%%%%cartDto2 " + cartDto2.getCNo());
-				System.out.println("%%%%%%%%%%%%%%%%%%%%%%cartDto2 " + cartDto2.getCQty());
-				System.out.println("%%%%%%%%%%%%%%%%%%%%%%cartDto2 " + cartDto2.getPNo());
-			}
-			Long insertCartNo = cartService.cartWrite(cartDto);
-			System.out.println(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"+insertCartNo);
-			data.add(cartDto);
-			status=1;
-			msg="성공";
-			//data.add(cartDto);
-		} catch (Exception e) {
-			e.printStackTrace();
-			status=2;
-			msg="카트쓰기실패";
-		}
-		******************************************/
+
 		resultMap.put("status", status);
 		resultMap.put("msg", msg);
 		resultMap.put("data", cartItemId);
@@ -81,7 +62,6 @@ public class CartRestController {
 		//CartDtoMulti data = cartService.cartList(user); 
 		List <CartDtoSingle> data = cartService.cartList(user);
 		for (CartDtoSingle cartDtoSingle : data) {
-			System.out.println(cartDtoSingle.getUserId() + " 셧다운############################# cartDtoSingle    -- " + cartDtoSingle.getCartItemId() + "  -- " + cartDtoSingle.getId() + "  ----- " + cartDtoSingle.getQuantity());
 		}
 		resultMap.put("status", status);
 		resultMap.put("msg", msg);

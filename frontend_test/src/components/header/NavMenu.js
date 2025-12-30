@@ -2,19 +2,19 @@ import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import clsx from "clsx";
-import { useEffect, useState } from "react";
+import useCategoryTree from "../../hooks/useCategoryTree";
 
 const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
   const { t } = useTranslation();
 
-  const [categoryTree, setCategoryTree] = useState([]);
+  const { categoryTree, loading, error } = useCategoryTree();
 
-  useEffect(() => {
-    fetch("http://localhost:8080/api/categories/tree")
-      .then((res) => res.json())
-      .then((data) => setCategoryTree(data))
-      .catch((err) => console.error("카테고리 불러오기 실패", err));
-  }, []);
+  if (loading) return null;
+  if (error) return <div>카테고리를 불러올 수 없습니다.</div>;
+
+  const toShopByCat = (catName) =>
+    process.env.PUBLIC_URL +
+    `/shop-grid-filter?cat=${encodeURIComponent(catName)}`;
 
   return (
     <div
@@ -26,20 +26,18 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
     >
       <nav>
         <ul>
-          {categoryTree.map((menu) => (
-            <li key = {menu.categoryId}>
-              <Link to = {process.env.PUBLIC_URL + "/"}>
+          {categoryTree?.map((menu) => (
+            <li key={menu.categoryId}>
+              <Link to={toShopByCat(t(menu.nameKey))}>
                 {t(menu.nameKey)}
-
-                {menu.children?.length > 0 && (
-                  sidebarMenu ? (
+                {menu.children?.length > 0 &&
+                  (sidebarMenu ? (
                     <span>
-                      <i className="fa fa-angle-right"/>
+                      <i className="fa fa-angle-right" />
                     </span>
-                  ):(
-                    <i className="fa fa-angle-down"/>
-                  )
-                )}
+                  ) : (
+                    <i className="fa fa-angle-down" />
+                  ))}
               </Link>
 
               {menu.children?.length > 0 && (
@@ -48,7 +46,7 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
                     <ul>
                       {menu.children.map((child) => (
                         <li key={child.categoryId}>
-                          <Link to = {process.env.PUBLIC_URL + "/"}>
+                          <Link to={toShopByCat(t(child.nameKey))}>
                             {t(child.nameKey)}
                           </Link>
                         </li>
@@ -59,9 +57,6 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
               )}
             </li>
           ))}
-          
-
-          
         </ul>
       </nav>
     </div>
