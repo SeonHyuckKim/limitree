@@ -98,6 +98,9 @@
     "title": "장바구니",
     "description": "장바구니 페이지",
     "your_items": "장바구니 상품",
+    "country": "국가",
+    "state": "주 / 도",
+    "zip": "우편번호",
 
     "table": {
       "image": "이미지",
