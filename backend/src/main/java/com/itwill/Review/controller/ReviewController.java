@@ -9,7 +9,10 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/products/{productId}/reviews")
+@RequestMapping("/product/{productId}/reviews")
+@CrossOrigin(origins = {"http://localhost:3000",
+                        "http://172.21.48.1:3000"
+},allowCredentials = "true")
 public class ReviewController {
 
     private final ReviewService reviewService;

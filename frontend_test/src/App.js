@@ -3,18 +3,15 @@ import ScrollToTop from './helpers/scroll-top';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import UserProvider from "./context/UserProvider";
 
-import productsData from './data/products.json';
 import wishlistData from './data/wishlist.json';
 import compareData from './data/compare.json';
 import ordersData from './data/orders.json';
-import reviewsData from './data/reviews.json';
 
 import './i18n';
 import { useCart } from './hooks/useCart';
 import { useWishlist } from './hooks/useWishlist';
 import { useCompare } from './hooks/useCompare';
 import { useOrders } from './hooks/useOrders';
-import { useReview } from "./hooks/useReview";
 
 import { useProducts } from './hooks/useProducts';
 import { useProductsWithAdditionalInfo } from './hooks/useProductsWithAdditionalInfo';
@@ -76,7 +73,6 @@ const App = () => {
   const { compareItems, addToCompare, deleteFromCompare, deleteAllFromCompare } =
     useCompare(compareData);
   const { orders, setOrders, addOrder, deleteOrder, deleteAllOrders } = useOrders(ordersData);
-  const { reviews, addReview, getReviewsByProductId } = useReview(reviewsData);
   const { products} = useProducts([]);
 
   
@@ -115,10 +111,6 @@ const App = () => {
         addOrder,
         deleteOrder,
         deleteAllOrders,
-
-        reviews,
-        addReview,
-        getReviewsByProductId,
 
       }}
     >
