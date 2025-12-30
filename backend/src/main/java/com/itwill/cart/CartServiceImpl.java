@@ -57,12 +57,10 @@ public class CartServiceImpl implements CartService{
       List <CartDtoSingle> cartDtoSingles = new  ArrayList<CartDtoSingle>();
       for (Cart cart : carts) {
         cartDtoSingles.add(CartDtoSingle.toDto(cart));
-        System.out.println("베베 ############################# cartDtoSingle    -- " + cart.getCartItemId() + "  -- " + cart.getId() + "  ----- " + cart.getQuantity());
+        System.out.println("베베 ############################# cartDtoSingle    -- " + cart.getCartItemId() + "  -- " + cart.getProduct().getId() + "  ----- " + cart.getProduct().getName() + "  ----- " + cart.getQuantity());
       }
 
       CartDtoMulti cartDtoMulti = CartDtoMulti.toDtoMulti(carts);
-      //System.out.println(cartDtoMulti.getUserId() + "############################# cartDtoMulti    -- " + cartDtoMulti.getCartItemId().size() + "  -- " + cartDtoMulti.getId().size() + "  ----- " + cartDtoMulti.getQuantity().size());
-
       return cartDtoSingles;
     }
 
@@ -70,7 +68,6 @@ public class CartServiceImpl implements CartService{
     @Transactional
     public int cartDeleteCartItemId(String cartItemId) throws Exception {
         try {
-          System.out.println("########### cartDeleteCartItemId cartItemId : " + cartItemId);
             cartRepository.deleteByCartItemId(cartItemId);
             return 1; // 성공
         } catch (Exception e) {
