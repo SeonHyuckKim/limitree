@@ -106,6 +106,8 @@ const App = () => {
         deleteFromCompareHandler: deleteFromCompare,
         deleteAllFromCompareHandler: deleteAllFromCompare,
 
+
+        
         setOrders,
         setCurrency,
         addOrder,
