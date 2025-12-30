@@ -54,14 +54,15 @@ public class CartDtoSingle {
     //END product 컬럼들
 
     @Schema(hidden = true)
-    public static CartDtoSingle toDto(Cart cartEntity) {
-        return CartDtoSingle.builder()
-                .cartItemId(cartEntity.getCartItemId())
-                .id(cartEntity.getProduct().getId())
-                .userId(cartEntity.getUser().getUserId()) // Entity에서 ID만 추출
-                .quantity(cartEntity.getQuantity()) 
-                .build();
-    }
+   public static CartDtoSingle toDto(Cart cartEntity) {
+    return CartDtoSingle.builder()
+            .cartItemId(cartEntity.getCartItemId())
+            .id(cartEntity.getProduct().getId())
+            .product(cartEntity.getProduct().toDto())
+            .userId(cartEntity.getUser().getUserId())
+            .quantity(cartEntity.getQuantity())
+            .build();
+}
 
     @Schema(hidden = true)
     public static CartDtoSingle toDtoList(Cart cartEntity) {

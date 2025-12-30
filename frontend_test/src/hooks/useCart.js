@@ -17,16 +17,18 @@ export const useCart = () =>{
     }
     const fetchCart = async () => {
     const responseJsonObject = await cartApi.cartList(userId);
-
+      console.log("123123123",responseJsonObject);
       if (responseJsonObject.status === 1) {
         const data = responseJsonObject.data;
         console.log("asdasdasdasdsad",responseJsonObject.data);
         const normalized = data.map(item => ({
         cartItemId: item.cartItemId,
         quantity: item.quantity,
-        id: item.id,
+        id: item.product.id,
         userId: item.userId,
-        image:"/assets/img/product/fashion/1.jpg",
+        image:item.product.image,
+        price:item.product.price,
+        name:item.product.name
       }));
       
       setCartItems(normalized);
