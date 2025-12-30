@@ -44,7 +44,7 @@ public class Product {
     private Integer discount;
     @Column(name = "offer_end")
     private String offerEnd;
-    @Column(name = "new")
+    @Column(name = "new") 
     private Boolean isNew;
     private Integer rating;
     @Column(name = "sale_count")
@@ -76,8 +76,8 @@ public class Product {
                          .isNew(isNew)
                          .rating(rating)
                          .saleCount(saleCount)
-                         .categories(category !=null && !category.isEmpty() ? Arrays.asList(category.split(",")) :new ArrayList<>())
-                         .tags(tag !=null && !tag.isEmpty() ? Arrays.asList(tag.split(",")) : new ArrayList<>())
+                         .category(category !=null && !category.isEmpty() ? Arrays.asList(category.split(",")) :new ArrayList<>())
+                         .tag(tag !=null && !tag.isEmpty() ? Arrays.asList(tag.split(",")) : new ArrayList<>())
                          .stock(stock)
                          .image(image !=null && !image.isEmpty() ? Arrays.asList(image.split(",")) : new ArrayList<>())
                          .shortDescription(shortDescription)
