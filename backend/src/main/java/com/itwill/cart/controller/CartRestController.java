@@ -1,6 +1,5 @@
 package com.itwill.cart.controller;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,10 +16,8 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.Parameter;
 
 import com.itwill.cart.CartService;
-import com.itwill.cart.dto.CartDtoMulti;
 import com.itwill.cart.dto.CartDtoSingle;
 import com.itwill.user.entity.User;
 
@@ -144,16 +141,13 @@ public class CartRestController {
 
 	@Operation(summary = "카트 수정", description = "카트 수량 수정")
 	@PutMapping(value = "/cart")
-	public ResponseEntity<Map<String, Object>> cart_modify_action(@RequestBody CartDtoSingle cartDtoSingle) 
-	{
+	public ResponseEntity<Map<String, Object>> cart_modify_action(@RequestBody CartDtoSingle cartDtoSingle) {
 		Map<String, Object> resultMap = new HashMap<>();
 		int status = 1;
 		String msg = "성공";
 
-			System.out.println("11111############################# cartDtoSingle.getCartItemId()    -- " + cartDtoSingle.getQuantity());
-		/******************************************/
 		try {
-			System.out.println("22222############################# cartDtoSingle.getCartItemId()    -- " + cartDtoSingle.getCartItemId());
+
 			String cartItemId = cartService.cartWriteSingle(cartDtoSingle);
 			status=1;
 			msg="수정성공";
@@ -162,7 +156,6 @@ public class CartRestController {
 			status=2;
 			msg="수정실패";
 		}
-		/******************************************/
 		resultMap.put("status", status);
 		resultMap.put("msg", msg);
 		resultMap.put("data", cartDtoSingle);
