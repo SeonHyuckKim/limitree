@@ -175,28 +175,6 @@
     "empty_cart": "No items found in cart",
     "shop_now": "Shop Now"
   },
-   "nav": {
-    "home": "Home",
-    "shop": "Shop",
-    "collection": "Collection",
-    "pages": "Pages",
-    "blog": "Blog",
-    "contact": "Contact",
-
-    "cart": "Cart",
-    "checkout": "Checkout",
-    "wishlist": "Wishlist",
-    "compare": "Compare",
-    "myAccount": "My Account",
-    "loginRegister": "Login / Register",
-    "aboutUs": "About Us",
-    "notFound": "404 Page",
-
-    "blogStandard": "Blog Standard",
-    "blogNoSidebar": "Blog No Sidebar",
-    "blogRightSidebar": "Blog Right Sidebar",
-    "blogDetailsStandard": "Blog Details"
-  },
 
   "home": {
     "groupOne": "Home Group One",
@@ -278,11 +256,23 @@
   },
   "nav": {
     "home": "Home",
-    "shop": "Shop",
-    "collection": "Collection",
-    "pages": "Pages",
+    "bedroom": "Bedroom",
+    "bed": "Bed",
+    "chair": "Chair",
+    "drawer": "Drawer",
+    "lighting": "Lighting",
+    "wardrobe": "Wardrobe",
     "blog": "Blog",
     "contact": "Contact",
+    "livingroom": "Living room",
+    "table": "Table",
+    "sofa": "Sofa",
+    "closet": "Closet",
+    "kitchen": "Kitchen",
+    "cooktable": "Cooktable",
+    "pantry": "Pantry",
+    "Kitchenappliances": "Kitchen Appliances",
+    "kitchencounter": "Kitchen Counter",
 
     "cart": "Cart",
     "checkout": "Checkout",

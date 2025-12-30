@@ -2,36 +2,43 @@ import PropTypes from "prop-types";
 import clsx from "clsx";
 import Tab from "react-bootstrap/Tab";
 import Nav from "react-bootstrap/Nav";
-import { useContext, useState } from "react";
-import { ShopGlobalCommonContext } from "../../App";
+import { useState } from "react";
+import { useReview } from "../../hooks/useReview";
 
 const ProductDescriptionTab = ({
   spaceBottomClass,
   productFullDesc,
   product,
 }) => {
-  const { getReviewsByProductId, addReview  } = useContext(ShopGlobalCommonContext);
-  console.log("product:", product);
+    const productId = product?.id;
+
+  // ⭐ 선택한 상품 id로 리뷰 조회
+  const { reviews: productReviews, addReview } = useReview(product.id);
+
   const [rating, setRating] = useState(5);
   const [content, setContent] = useState("");
-  if (!product?.id) return null;
+
+  // ⭐ product 없으면 렌더링 X
+  if (!productId) return null;
+
+  // ⭐ 리뷰 등록
   const handleSubmitReview = (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  addReview({
-    reviewId: Date.now(),
-    productId: String(product.id),
-    userId: "guest",
-    userName: "익명",
-    rating,
-    content,
-    createdAt: new Date().toISOString().slice(0, 10),
-  });
+    addReview({
+      reviewId: Date.now(),
+      productId,
+      userId: "guest",
+      userName: "익명",
+      rating,
+      content,
+      createdAt: new Date().toISOString().slice(0, 10),
+    });
 
-  setRating(5);
-  setContent("");
-};
-const productReviews = getReviewsByProductId(product.id);
+    setRating(5);
+    setContent("");
+  };
+
   return (
     <div className={clsx("description-review-area", spaceBottomClass)}>
       <div className="container">
@@ -44,30 +51,42 @@ const productReviews = getReviewsByProductId(product.id);
                 </Nav.Link>
               </Nav.Item>
               <Nav.Item>
-                <Nav.Link eventKey="productDescription">Description</Nav.Link>
+                <Nav.Link eventKey="productDescription">
+                  Description
+                </Nav.Link>
               </Nav.Item>
-               <Nav.Item>
-              <Nav.Link eventKey="productReviews">
-                Reviews ({productReviews.length})
-              </Nav.Link>
+              <Nav.Item>
+                <Nav.Link eventKey="productReviews">
+                  Reviews ({productReviews.length})
+                </Nav.Link>
               </Nav.Item>
             </Nav>
+
             <Tab.Content className="description-review-bottom">
               <Tab.Pane eventKey="additionalInfo">
                 <div className="product-anotherinfo-wrapper">
-                  {/* 각 제품마다 매핑된 이미지 표시 */}
-                  <div style={{textAlign: "center", padding: "20px"}}>
+                  <div style={{ textAlign: "center", padding: "20px" }}>
                     <img
-                      src={process.env.PUBLIC_URL + (product.additionalInfoImage || "/assets/img/product/fashion/1.jpg")}
+                      src={
+                        process.env.PUBLIC_URL +
+                        (product.additionalInfoImage ||
+                          "/assets/img/product/fashion/1.jpg")
+                      }
                       alt="Additional Information"
-                      style={{maxWidth: "100%", height: "auto", borderRadius: "8px"}}
+                      style={{
+                        maxWidth: "100%",
+                        height: "auto",
+                        borderRadius: "8px",
+                      }}
                     />
                   </div>
                 </div>
               </Tab.Pane>
+
               <Tab.Pane eventKey="productDescription">
                 {productFullDesc}
               </Tab.Pane>
+
               <Tab.Pane eventKey="productReviews">
                 <div className="row">
                   <div className="col-lg-7">
@@ -77,7 +96,10 @@ const productReviews = getReviewsByProductId(product.id);
                       )}
 
                       {productReviews.map((review) => (
-                        <div className="single-review" key={review.reviewId}>
+                        <div
+                          className="single-review"
+                          key={review.reviewId}
+                        >
                           <div className="review-img">
                             <img
                               src={
@@ -91,10 +113,7 @@ const productReviews = getReviewsByProductId(product.id);
                           <div className="review-content">
                             <div className="review-top-wrap">
                               <div className="review-left">
-                                <div className="review-name">
-                                  <h4>{review.userName}</h4>
-                                </div>
-
+                                <h4>{review.userName}</h4>
                                 <div className="review-rating">
                                   {[...Array(5)].map((_, i) => (
                                     <i
@@ -117,48 +136,34 @@ const productReviews = getReviewsByProductId(product.id);
                       ))}
                     </div>
                   </div>
+
                   <div className="col-lg-5">
                     <div className="ratting-form-wrapper pl-50">
                       <h3>Add a Review</h3>
-                      <div className="ratting-form">
-                        <form onSubmit={handleSubmitReview}>
-                          <div className="star-box">
-                            <span>Your rating:</span>
-                            <div className="ratting-star">
-                              {[1, 2, 3, 4, 5].map((star) => (
-                                <i
-                                  key={star}
-                                  className={`fa fa-star${star <= rating ? "" : "-o"}`}
-                                  onClick={() => setRating(star)}
-                                  style={{ cursor: "pointer" }}
-                                />
-                              ))}
-                            </div>
+                      <form onSubmit={handleSubmitReview}>
+                        <div className="star-box">
+                          <span>Your rating:</span>
+                          <div className="ratting-star">
+                            {[1, 2, 3, 4, 5].map((star) => (
+                              <i
+                                key={star}
+                                className={`fa fa-star${
+                                  star <= rating ? "" : "-o"
+                                }`}
+                                onClick={() => setRating(star)}
+                                style={{ cursor: "pointer" }}
+                              />
+                            ))}
                           </div>
-                          <div className="row">
-                            <div className="col-md-6">
-                              <div className="rating-form-style mb-10">
-                                <input placeholder="Name" type="text" />
-                              </div>
-                            </div>
-                            <div className="col-md-6">
-                              <div className="rating-form-style mb-10">
-                                <input placeholder="Email" type="email" />
-                              </div>
-                            </div>
-                            <div className="col-md-12">
-                              <div className="rating-form-style form-submit">
-                                <textarea
-                                  placeholder="Message"
-                                  value={content}
-                                  onChange={(e) => setContent(e.target.value)}
-                                />
-                                <input type="submit" defaultValue="Submit" />
-                              </div>
-                            </div>
-                          </div>
-                        </form>
-                      </div>
+                        </div>
+
+                        <textarea
+                          placeholder="Message"
+                          value={content}
+                          onChange={(e) => setContent(e.target.value)}
+                        />
+                        <input type="submit" value="Submit" />
+                      </form>
                     </div>
                   </div>
                 </div>

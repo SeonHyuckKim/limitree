@@ -98,6 +98,9 @@
     "title": "장바구니",
     "description": "장바구니 페이지",
     "your_items": "장바구니 상품",
+    "country": "국가",
+    "state": "주 / 도",
+    "zip": "우편번호",
 
     "table": {
       "image": "이미지",
@@ -174,28 +177,6 @@
 
     "empty_cart": "장바구니에 상품이 없습니다",
     "shop_now": "쇼핑하러 가기"
-  },
-    "nav": {
-    "home": "홈",
-    "shop": "쇼핑",
-    "collection": "컬렉션",
-    "pages": "페이지",
-    "blog": "블로그",
-    "contact": "문의하기",
-
-    "cart": "장바구니",
-    "checkout": "결제",
-    "wishlist": "위시리스트",
-    "compare": "비교",
-    "myAccount": "마이페이지",
-    "loginRegister": "로그인 / 회원가입",
-    "aboutUs": "회사소개",
-    "notFound": "404 페이지",
-
-    "blogStandard": "블로그 기본",
-    "blogNoSidebar": "블로그 사이드바 없음",
-    "blogRightSidebar": "블로그 우측 사이드바",
-    "blogDetailsStandard": "블로그 상세"
   },
 
   "home": {
@@ -278,11 +259,24 @@
   },
    "nav": {
     "home": "홈",
-    "shop": "쇼핑",
-    "collection": "컬렉션",
-    "pages": "페이지",
+    "bedroom": "침실",
+    "bed": "침대",
+    "bedding": "침구",
+    "chair": "의자",
+    "drawer": "서랍장",
+    "lighting": "조명",
+    "wardrobe": "옷장",
     "blog": "블로그",
     "contact": "문의하기",
+    "livingroom": "거실",
+    "table": "탁자",
+    "sofa": "소파",
+    "closet": "수납장",
+    "kitchen": "주방",
+    "cooktable": "식탁",
+    "pantry": "팬트리",
+    "kitchenappliances": "주방가전",
+    "kitchencounter": "주방조리대",
 
     "cart": "장바구니",
     "checkout": "결제하기",
