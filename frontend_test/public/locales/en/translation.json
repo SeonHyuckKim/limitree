@@ -115,6 +115,7 @@
     "home": "Home",
     "bedroom": "Bedroom",
     "bed": "Bed",
+    "bedding": "Bedding",
     "chair": "Chair",
     "drawer": "Drawer",
     "lighting": "Lighting",
@@ -129,6 +130,7 @@
     "cooktable": "Cooktable",
     "pantry": "Pantry",
     "Kitchenappliances": "Kitchen Appliances",
+    "kitchen counter": "Kitchen Counter",
 
     "cart": "Cart",
     "checkout": "Checkout"
