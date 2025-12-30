@@ -12,7 +12,6 @@ import { useCart } from './hooks/useCart';
 import { useWishlist } from './hooks/useWishlist';
 import { useCompare } from './hooks/useCompare';
 import { useOrders } from './hooks/useOrders';
-import { useReview } from "./hooks/useReview";
 
 import { useProducts } from './hooks/useProducts';
 
