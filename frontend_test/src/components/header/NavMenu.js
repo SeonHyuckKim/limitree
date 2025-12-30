@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 
 const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
   const { t } = useTranslation();
-
   const [categoryTree, setCategoryTree] = useState([]);
 
   useEffect(() => {
@@ -15,6 +14,9 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
       .then((data) => setCategoryTree(data))
       .catch((err) => console.error("카테고리 불러오기 실패", err));
   }, []);
+
+  const toShopByCat = (catName) =>
+    process.env.PUBLIC_URL + `/shop-grid-filter?cat=${encodeURIComponent(catName)}`;
 
   return (
     <div
@@ -27,19 +29,17 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
       <nav>
         <ul>
           {categoryTree.map((menu) => (
-            <li key = {menu.categoryId}>
-              <Link to = {process.env.PUBLIC_URL + "/"}>
+            <li key={menu.categoryId}>
+              <Link to={toShopByCat(t(menu.nameKey))}>
                 {t(menu.nameKey)}
-
-                {menu.children?.length > 0 && (
-                  sidebarMenu ? (
+                {menu.children?.length > 0 &&
+                  (sidebarMenu ? (
                     <span>
-                      <i className="fa fa-angle-right"/>
+                      <i className="fa fa-angle-right" />
                     </span>
-                  ):(
-                    <i className="fa fa-angle-down"/>
-                  )
-                )}
+                  ) : (
+                    <i className="fa fa-angle-down" />
+                  ))}
               </Link>
 
               {menu.children?.length > 0 && (
@@ -48,7 +48,7 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
                     <ul>
                       {menu.children.map((child) => (
                         <li key={child.categoryId}>
-                          <Link to = {process.env.PUBLIC_URL + "/"}>
+                          <Link to={toShopByCat(t(child.nameKey))}>
                             {t(child.nameKey)}
                           </Link>
                         </li>
@@ -59,9 +59,6 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
               )}
             </li>
           ))}
-          
-
-          
         </ul>
       </nav>
     </div>
