@@ -113,7 +113,6 @@
 
   "breadcrumb": {
     "home": "Home",
-<<<<<<< HEAD
     "bedroom": "Bedroom",
     "bed": "Bed",
     "chair": "Chair",
@@ -131,8 +130,6 @@
     "pantry": "Pantry",
     "Kitchenappliances": "Kitchen Appliances",
 
-=======
->>>>>>> 1026bc9ae083760208f40bca1683a33e08bb3ca2
     "cart": "Cart",
     "checkout": "Checkout"
   },

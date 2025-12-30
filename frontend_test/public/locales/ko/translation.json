@@ -113,7 +113,6 @@
 
   "breadcrumb": {
     "home": "홈",
-<<<<<<< HEAD
     "bedroom": "침실",
     "bed": "침대",
     "chair": "의자",
@@ -131,8 +130,6 @@
     "pantry": "팬트리",
     "kitchen appliances": "주방가전",
 
-=======
->>>>>>> 1026bc9ae083760208f40bca1683a33e08bb3ca2
     "cart": "장바구니",
     "checkout": "결제"
   },
