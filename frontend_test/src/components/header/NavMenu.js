@@ -16,7 +16,7 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
       .catch((err) => console.error("카테고리 불러오기 실패", err));
   }, []);
 
-  const shopChildren = categoryTree.find((p) => p.name === "쇼핑")?.children || [];
+  const shopChildren = categoryTree.find((p) => p.name === "침실")?.children || [];
   
   return (
     <div
@@ -42,7 +42,7 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
           <li>
             <Link to={process.env.PUBLIC_URL + "/shop-grid-filter"}>
               {" "}
-              {t("shop")}
+              {t("침실")}
               {sidebarMenu ? (
                 <span>
                   <i className="fa fa-angle-right"></i>
@@ -65,7 +65,7 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
                   })}
                   <li>
                     <Link to={process.env.PUBLIC_URL + "/home-grid-banner"}>
-                      {t("home_grid_banner")}
+                      {t("침대")}
                     </Link>
                   </li>
                 </ul>
@@ -79,7 +79,7 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
           </li>
           <li>
             <Link to={process.env.PUBLIC_URL + "/"}>
-              {t("pages")}
+              {t("욕실")}
               {sidebarMenu ? (
                 <span>
                   <i className="fa fa-angle-right"></i>
@@ -90,50 +90,16 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
             </Link>
             <ul className="submenu">
               <li>
-                <Link to={process.env.PUBLIC_URL + "/cart"}>
-                  {t("cart")}
+                <Link to={process.env.PUBLIC_URL + "/"}>
+                  {t("샤워기")}
                 </Link>
               </li>
               <li>
-                <Link to={process.env.PUBLIC_URL + "/checkout"}>
-                  {t("checkout")}
+                <Link to={process.env.PUBLIC_URL + "/"}>
+                  {t("욕조")}
                 </Link>
               </li>
-              <li>
-                <Link to={process.env.PUBLIC_URL + "/wishlist"}>
-                  {t("wishlist")}
-                </Link>
-              </li>
-              <li>
-                <Link to={process.env.PUBLIC_URL + "/compare"}>
-                  {t("compare")}
-                </Link>
-              </li>
-              <li>
-                <Link to={process.env.PUBLIC_URL + "/my-account"}>
-                  {t("my_account")}
-                </Link>
-              </li>
-              <li>
-                <Link to={process.env.PUBLIC_URL + "/login-register"}>
-                  {t("login_register")}
-                </Link>
-              </li>
-              <li>
-                <Link to={process.env.PUBLIC_URL + "/about"}>
-                  {t("about_us")}
-                </Link>
-              </li>
-              <li>
-                <Link to={process.env.PUBLIC_URL + "/contact"}>
-                  {t("contact_us")}
-                </Link>
-              </li>
-              <li>
-                <Link to={process.env.PUBLIC_URL + "/not-found"}>
-                  {t("404_page")}
-                </Link>
-              </li>
+              
             </ul>
           </li>
           <li>
