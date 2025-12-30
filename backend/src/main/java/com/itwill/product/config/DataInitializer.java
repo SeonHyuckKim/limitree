@@ -43,7 +43,7 @@ public class DataInitializer implements ApplicationRunner{
 
         ProductVariation pv1_1 = ProductVariation.builder()
                 .product(product1)
-                .color("white")
+                .color("white") 
                 .image("/assets/img/product/fashion/1.jpg")
                 .build();
 
