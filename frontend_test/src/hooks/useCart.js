@@ -32,71 +32,89 @@ export const useCart = (initialCart = []) =>{
   
   //카트 항목 추가
   const addToCart = async (product) => {
-    //const cartItemId = null;
-    if(cartItems.length > 0){
-      alert("1cartItems.length :: "+cartItems.length);
-      return;
-    }
-    alert("2cartItems.length :: "+cartItems.length);
-    /*
-    setCartItems((prev) =>
-      prev
-        .map((item) =>
-          item.cartItemId === cartItemId ? { ...item, quantity: item.quantity - 1 } : item
-        )
-        .filter((item) => item.quantity > 0)
+    let cartItemId = null;
+
+    alert("5product.quantity :: "+product.quantity);
+    const exist = cartItems.find(
+      (item) =>
+        item.id === product.id  
     );
+    if (exist) {
+      alert("수량변경");
+      //START 기존 항목 수량 변경
+      for (let i = 0; i < cartItems.length; i++) {
+        if (cartItems[i].id === product.id) {
+          const sendData = {
+            ...cartItems[i], // 기존 상태
 
-      console.log("cartItems :: ", cartItems);
-
-        /*기존소스 주석처리
-    const addQty = product.quantity ?? 1;  
-    setCartItems((prev) => {
-      const exist = prev.find(
-
-        (item) =>
-          item.id === product.id &&
-          (item.selectedProductColor ?? null) === (product.selectedProductColor ?? null) &&
-          (item.selectedProductSize ?? null) === (product.selectedProductSize ?? null)
-          
-         (item) =>
-          item.id === product.id
-      );
-
-      if (exist) {
-        cogoToast.info('Product already in cart', { position: 'bottom-left' });
-        return prev.map((item) =>
-         item.cartItemId === exist.cartItemId
-            ? { ...item, quantity: item.quantity + addQty }
-            : item
-        );
+            quantity: cartItems[i].quantity + (product.quantity ?? 1),
+            cartItemId: cartItems[i].cartItemId,
+            userId : "guard1",
+            id : product.id
+          }
+          cartItemId = cartItems[i].cartItemId;
+          console.log("sendData 수량수정 :: ", sendData); 
+          const responseJsonObject = await cartApi.cartModifyCartItem(sendData);
+          console.log("수량수정cartModifyCartItem responseJsonObject :: ", responseJsonObject);  
+          break          
+        }
       }
+      //END 기존 항목 수량 변경
+        
+    }
+    else{
+      alert("신규등록");
+      //START 신규 등록
 
-      console.log("exist" , exist );
-      console.log("기존상품" , product );
-
-      cogoToast.success('Added to cart', { position: 'bottom-left' });
-      
-      //return [...prev, { ...product, quantity: addQty, cartItemId: Date.now() }];
-      return [...prev, { ...product, quantity: addQty, cartItemId: cartItemId }]; //cartItemId를 백엔드에서 받아오도록 수정
-    
-      
-    
-    });
-  
-      alert("5여기얌????????");
       const sendData = {
           ...product, // 기존 상태
           id: product.id,
           userId : "guard1",
           quantity: product.quantity ?? 1
       };
+      console.log("sendData 신규입력 :: ", sendData); 
+      const responseJsonObject = await cartApi.cartWriteAction(sendData);
+      cartItemId = responseJsonObject.data;
+      alert("cartItemId :: "+cartItemId);
+      product.cartItemId = cartItemId;
 
-  
-      console.log("product :: ", product);
-      console.log("손보연sendData :: ", sendData);
+      //END 신규 등록      
+    }
 
-    */
+
+    const addQty = product.quantity ?? 1; 
+    setCartItems((prev) => {
+     
+      const exist = prev.find(
+        (item) =>
+          item.id === product.id 
+        /*
+        (item) =>
+          item.id === product.id &&
+          (item.selectedProductColor ?? null) === (product.selectedProductColor ?? null) &&
+          (item.selectedProductSize ?? null) === (product.selectedProductSize ?? null)
+          */
+      );
+
+      if (exist) {
+        cogoToast.info('Product already in cart', { position: 'bottom-left' });
+        return prev.map((item) =>
+          item.cartItemId === exist.cartItemId ? { ...item, quantity: item.quantity + 1 } : item
+        );
+      }
+
+      cogoToast.success('Added to cart', { position: 'bottom-left' });
+      return [
+        ...prev,
+        {
+          ...product,
+          quantity: 1,
+          //cartItemId: Date.now(),
+          cartItemId:cartItemId,
+        },
+      ];
+
+    });
   };
 
 
