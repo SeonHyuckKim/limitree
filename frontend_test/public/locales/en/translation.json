@@ -174,5 +174,130 @@
 
     "empty_cart": "No items found in cart",
     "shop_now": "Shop Now"
+  },
+   "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "collection": "Collection",
+    "pages": "Pages",
+    "blog": "Blog",
+    "contact": "Contact",
+
+    "cart": "Cart",
+    "checkout": "Checkout",
+    "wishlist": "Wishlist",
+    "compare": "Compare",
+    "myAccount": "My Account",
+    "loginRegister": "Login / Register",
+    "aboutUs": "About Us",
+    "notFound": "404 Page",
+
+    "blogStandard": "Blog Standard",
+    "blogNoSidebar": "Blog No Sidebar",
+    "blogRightSidebar": "Blog Right Sidebar",
+    "blogDetailsStandard": "Blog Details"
+  },
+
+  "home": {
+    "groupOne": "Home Group One",
+    "groupTwo": "Home Group Two",
+    "groupThree": "Home Group Three",
+
+    "fashion": "Fashion",
+    "fashionTwo": "Fashion Two",
+    "fashionThree": "Fashion Three",
+    "fashionFour": "Fashion Four",
+    "fashionFive": "Fashion Five",
+    "fashionSix": "Fashion Six",
+    "fashionSeven": "Fashion Seven",
+    "fashionEight": "Fashion Eight",
+
+    "kidsFashion": "Kids Fashion",
+    "cosmetics": "Cosmetics",
+
+    "furniture": "Furniture",
+    "furnitureTwo": "Furniture Two",
+    "furnitureThree": "Furniture Three",
+    "furnitureFour": "Furniture Four",
+    "furnitureFive": "Furniture Five",
+    "furnitureSix": "Furniture Six",
+    "furnitureSeven": "Furniture Seven",
+
+    "electronics": "Electronics",
+    "electronicsTwo": "Electronics Two",
+    "electronicsThree": "Electronics Three",
+
+    "bookStore": "Book Store",
+    "bookStoreTwo": "Book Store Two",
+
+    "plants": "Plants",
+    "flowerShop": "Flower Shop",
+    "flowerShopTwo": "Flower Shop Two",
+
+    "organicFood": "Organic Food",
+    "organicFoodTwo": "Organic Food Two",
+
+    "onepageScroll": "One Page Scroll",
+
+    "gridBanner": "Grid Banner",
+    "autoParts": "Auto Parts",
+    "cakeShop": "Cake Shop",
+    "handmade": "Handmade",
+    "petFood": "Pet Food",
+    "medicalEquipment": "Medical Equipment",
+    "christmas": "Christmas",
+    "blackFriday": "Black Friday",
+    "blackFridayTwo": "Black Friday Two",
+    "valentinesDay": "Valentine's Day"
+  },
+
+  "shop": {
+    "layout": "Shop Layout",
+    "gridStandard": "Grid Standard",
+    "gridFilter": "Grid Filter",
+    "gridTwoColumn": "Grid Two Column",
+    "gridNoSidebar": "No Sidebar",
+    "gridFullWidth": "Full Width",
+    "gridRightSidebar": "Right Sidebar",
+    "listStandard": "List Standard",
+    "listFullWidth": "List Full Width",
+    "listTwoColumn": "List Two Column"
+  },
+
+  "product": {
+    "details": "Product Details",
+    "tabBottom": "Tab Bottom",
+    "tabLeft": "Tab Left",
+    "tabRight": "Tab Right",
+    "sticky": "Sticky Product",
+    "slider": "Product Slider",
+    "fixedImage": "Fixed Image",
+    "simple": "Simple Product",
+    "variation": "Variation Product",
+    "affiliate": "Affiliate Product"
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "collection": "Collection",
+    "pages": "Pages",
+    "blog": "Blog",
+    "contact": "Contact",
+
+    "cart": "Cart",
+    "checkout": "Checkout",
+    "wishlist": "Wishlist",
+    "compare": "Compare",
+    "myAccount": "My Account",
+    "loginRegister": "Login / Register",
+    "aboutUs": "About Us",
+    "notFound": "404 Page",
+
+    "blogStandard": "Standard Blog",
+    "blogNoSidebar": "No Sidebar",
+    "blogRightSidebar": "Right Sidebar",
+    "blogDetailsStandard": "Blog Details",
+
+    "homeGridBanner": "Grid Banner Home"
   }
 }

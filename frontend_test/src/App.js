@@ -17,7 +17,6 @@ import { useOrders } from './hooks/useOrders';
 import { useReview } from "./hooks/useReview";
 
 import { useProducts } from './hooks/useProducts';
-
 import { useProductsWithAdditionalInfo } from './hooks/useProductsWithAdditionalInfo';
 
 
@@ -81,10 +80,6 @@ const App = () => {
   const { products} = useProducts([]);
 
   
-  /* ======================
-     user
-    ====================== */
-
 
 
   /* ======================
