@@ -10,4 +10,6 @@ import com.itwill.user.entity.User;
 
 public interface CartRepository extends  JpaRepository<Cart,String> {
     List<Cart> findByUser(User user);
+    void deleteByCartItemId(String cartItemId);
+    void deleteByUser(User user);
 }

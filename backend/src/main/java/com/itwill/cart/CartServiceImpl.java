@@ -42,7 +42,7 @@ public class CartServiceImpl implements CartService{
       if (cartEntity.getCartItemId() == null || cartEntity.getCartItemId().isBlank()) {
           cartEntity.setCartItemId(UUID.randomUUID().toString());
       }
-
+      System.out.println("########################CartEntity.getQuantity    :::: " + cartEntity.getQuantity());
       Cart saved = cartRepository.save(cartEntity);
       return saved.getCartItemId();
    
@@ -50,6 +50,7 @@ public class CartServiceImpl implements CartService{
 
 
     @Override
+    @Transactional
     //public CartDtoMulti cartList(User user) throws Exception {
     public List <CartDtoSingle> cartList(User user) throws Exception {
       List <Cart> carts= cartRepository.findByUser(user);
@@ -64,16 +65,28 @@ public class CartServiceImpl implements CartService{
 
       return cartDtoSingles;
     }
-    /*
 
     @Override
-    public List<CartDto> findCartByUserId(User user) throws Exception {
-        List<Cart> cartEntities = cartRepository.findByUserId(user);
-            
-            // 2. 여러 개의 데이터를 처리하기 위해 List 형태로 변환하여 반환
-            return cartEntities.stream()
-                    .map(CartDto::toDto)
-                    .collect(Collectors.toList());
-}
-                     */
+    @Transactional
+    public int cartDeleteCartItemId(String cartItemId) throws Exception {
+        try {
+          System.out.println("########### cartDeleteCartItemId cartItemId : " + cartItemId);
+            cartRepository.deleteByCartItemId(cartItemId);
+            return 1; // 성공
+        } catch (Exception e) {
+            e.printStackTrace();
+            return 0; // 실패
+        }
+    }
+    @Override
+    @Transactional
+    public int cartDeleteUser(User user) throws Exception {
+        try {
+            cartRepository.deleteByUser(user);
+            return 1; // 성공
+        } catch (Exception e) {
+            e.printStackTrace();
+            return 0; // 실패
+        }
+    }
 }

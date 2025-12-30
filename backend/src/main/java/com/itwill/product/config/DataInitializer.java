@@ -36,15 +36,15 @@ public class DataInitializer implements ApplicationRunner{
                 .category("의류,상의,티셔츠")
                 .tag("베스트셀러,신상품,기본템")
                 .stock(500)
-                .image("/images/tshirt-white-1.jpg,/images/tshirt-white-2.jpg")
+                .image("/assets/img/product/fashion/1.jpg")
                 .shortDescription("편안한 착용감의 베이직 화이트 티셔츠")
                 .fullDescription("100% 면 소재로 제작된 프리미엄 화이트 티셔츠입니다. 일상복으로 활용하기 좋으며 모든 스타일에 잘 어울립니다.")
                 .build();
 
         ProductVariation pv1_1 = ProductVariation.builder()
                 .product(product1)
-                .color("화이트")
-                .image("/images/tshirt-white.jpg")
+                .color("white")
+                .image("/assets/img/product/fashion/1.jpg")
                 .build();
 
         ProductVariationSize pvs1_1 = ProductVariationSize.builder()
@@ -87,38 +87,38 @@ public class DataInitializer implements ApplicationRunner{
                 .category("의류,하의,청바지")
                 .tag("베스트셀러,데일리")
                 .stock(400)
-                .image("/images/jeans-black-1.jpg,/images/jeans-black-2.jpg")
+                .image("/assets/img/product/fashion/1.jpg")
                 .shortDescription("슬림한 핏의 블랙 데님 청바지")
                 .fullDescription("스판 혼방 소재로 편안한 착용감과 슬림한 실루엣을 동시에 구현한 블랙 청바지입니다.")
                 .build();
 
         ProductVariation pv2_1 = ProductVariation.builder()
                 .product(product2)
-                .color("블랙")
-                .image("/images/jeans-black.jpg")
+                .color("black")
+                .image("/assets/img/product/fashion/1.jpg")
                 .build();
 
         ProductVariationSize pvs2_1 = ProductVariationSize.builder()
                 .productVariation(pv2_1)
-                .name("28")
+                .name("S")
                 .stock(80)
                 .build();
 
         ProductVariationSize pvs2_2 = ProductVariationSize.builder()
                 .productVariation(pv2_1)
-                .name("30")
+                .name("M")
                 .stock(120)
                 .build();
 
         ProductVariationSize pvs2_3 = ProductVariationSize.builder()
                 .productVariation(pv2_1)
-                .name("32")
+                .name("L")
                 .stock(120)
                 .build();
 
         ProductVariationSize pvs2_4 = ProductVariationSize.builder()
                 .productVariation(pv2_1)
-                .name("34")
+                .name("XL")
                 .stock(80)
                 .build();
 
@@ -138,21 +138,21 @@ public class DataInitializer implements ApplicationRunner{
                 .category("의류,상의,니트")
                 .tag("신상품,겨울,프리미엄")
                 .stock(200)
-                .image("/images/sweater-grey-1.jpg,/images/sweater-grey-2.jpg")
+                .image("/assets/img/product/fashion/1.jpg")
                 .shortDescription("따뜻한 울 혼방 니트 스웨터")
                 .fullDescription("울 60% 혼방으로 제작된 고급스러운 니트 스웨터입니다. 보온성이 뛰어나며 세련된 디자인이 특징입니다.")
                 .build();
 
         ProductVariation pv3_1 = ProductVariation.builder()
                 .product(product3)
-                .color("그레이")
-                .image("/images/sweater-grey.jpg")
+                .color("gray")
+                .image("/assets/img/product/fashion/1.jpg")
                 .build();
 
         ProductVariation pv3_2 = ProductVariation.builder()
                 .product(product3)
-                .color("네이비")
-                .image("/images/sweater-navy.jpg")
+                .color("blue")
+                .image("/assets/img/product/fashion/1.jpg")
                 .build();
 
         ProductVariationSize pvs3_1 = ProductVariationSize.builder()
@@ -195,15 +195,15 @@ public class DataInitializer implements ApplicationRunner{
                 .category("의류,상의,후드")
                 .tag("베스트셀러,캐주얼")
                 .stock(300)
-                .image("/images/hoodie-black-1.jpg,/images/hoodie-black-2.jpg")
+                .image("/assets/img/product/fashion/1.jpg")
                 .shortDescription("편안한 오버핏 후드 집업")
                 .fullDescription("트렌디한 오버핏 디자인의 후드 집업입니다. 부드러운 안감으로 착용감이 뛰어납니다.")
                 .build();
 
         ProductVariation pv4_1 = ProductVariation.builder()
                 .product(product4)
-                .color("블랙")
-                .image("/images/hoodie-black.jpg")
+                .color("black")
+                .image("/assets/img/product/fashion/1.jpg")
                 .build();
 
         ProductVariationSize pvs4_1 = ProductVariationSize.builder()
@@ -240,21 +240,21 @@ public class DataInitializer implements ApplicationRunner{
                 .category("의류,상의,셔츠")
                 .tag("신상품,캐주얼,가을")
                 .stock(250)
-                .image("/images/shirt-check-1.jpg,/images/shirt-check-2.jpg")
+                .image("/assets/img/product/fashion/1.jpg")
                 .shortDescription("따뜻한 플란넬 체크 셔츠")
                 .fullDescription("부드러운 플란넬 소재의 체크 셔츠입니다. 가을, 겨울 시즌에 레이어드하기 좋습니다.")
                 .build();
 
         ProductVariation pv5_1 = ProductVariation.builder()
                 .product(product5)
-                .color("레드체크")
-                .image("/images/shirt-check-red.jpg")
+                .color("red")
+                .image("/assets/img/product/fashion/1.jpg")
                 .build();
 
         ProductVariation pv5_2 = ProductVariation.builder()
                 .product(product5)
-                .color("블루체크")
-                .image("/images/shirt-check-blue.jpg")
+                .color("blue")
+                .image("/assets/img/product/fashion/1.jpg")
                 .build();
 
         ProductVariationSize pvs5_1 = ProductVariationSize.builder()
@@ -298,21 +298,21 @@ public class DataInitializer implements ApplicationRunner{
                 .category("의류,상의,티셔츠")
                 .tag("베스트셀러,기본템,여름")
                 .stock(600)
-                .image("/images/tshirt-navy-1.jpg,/images/tshirt-navy-2.jpg")
+                .image("/assets/img/product/fashion/1.jpg")
                 .shortDescription("부드러운 프리미엄 코튼 티셔츠")
                 .fullDescription("고급 코튼 원단을 사용한 베이직 반팔 티셔츠입니다. 흡습성과 통기성이 우수합니다.")
                 .build();
 
         ProductVariation pv6_1 = ProductVariation.builder()
                 .product(product6)
-                .color("네이비")
-                .image("/images/tshirt-navy.jpg")
+                .color("blue")
+                .image("/assets/img/product/fashion/1.jpg")
                 .build();
 
         ProductVariation pv6_2 = ProductVariation.builder()
                 .product(product6)
-                .color("그레이")
-                .image("/images/tshirt-grey.jpg")
+                .color("black")
+                .image("/assets/img/product/fashion/1.jpg")
                 .build();
 
         ProductVariationSize pvs6_1 = ProductVariationSize.builder()
@@ -362,15 +362,15 @@ public class DataInitializer implements ApplicationRunner{
                 .category("의류,하의,조거팬츠")
                 .tag("신상품,편안함,캐주얼")
                 .stock(280)
-                .image("/images/jogger-grey-1.jpg,/images/jogger-grey-2.jpg")
+                .image("/assets/img/product/fashion/1.jpg")
                 .shortDescription("편안한 테리 조거 팬츠")
                 .fullDescription("부드러운 테리 원단의 조거 팬츠입니다. 홈웨어 및 운동복으로 활용하기 좋습니다.")
                 .build();
 
         ProductVariation pv7_1 = ProductVariation.builder()
                 .product(product7)
-                .color("그레이")
-                .image("/images/jogger-grey.jpg")
+                .color("gray")
+                .image("/assets/img/product/fashion/1.jpg")
                 .build();
 
         ProductVariationSize pvs7_1 = ProductVariationSize.builder()
@@ -407,44 +407,44 @@ public class DataInitializer implements ApplicationRunner{
                 .category("의류,하의,카고팬츠")
                 .tag("베스트셀러,스트릿,유틸리티")
                 .stock(320)
-                .image("/images/cargo-beige-1.jpg,/images/cargo-beige-2.jpg")
+                .image("/assets/img/product/fashion/1.jpg")
                 .shortDescription("실용적인 밀리터리 카고 팬츠")
                 .fullDescription("튼튼한 원단과 다양한 포켓이 특징인 카고 팬츠입니다. 스트릿 스타일에 잘 어울립니다.")
                 .build();
 
         ProductVariation pv8_1 = ProductVariation.builder()
                 .product(product8)
-                .color("베이지")
-                .image("/images/cargo-beige.jpg")
+                .color("orange")
+                .image("/assets/img/product/fashion/1.jpg")
                 .build();
 
         ProductVariation pv8_2 = ProductVariation.builder()
                 .product(product8)
-                .color("올리브")
-                .image("/images/cargo-olive.jpg")
+                .color("white")
+                .image("/assets/img/product/fashion/1.jpg")
                 .build();
 
         ProductVariationSize pvs8_1 = ProductVariationSize.builder()
                 .productVariation(pv8_1)
-                .name("30")
+                .name("M")
                 .stock(80)
                 .build();
 
         ProductVariationSize pvs8_2 = ProductVariationSize.builder()
                 .productVariation(pv8_1)
-                .name("32")
+                .name("L")
                 .stock(80)
                 .build();
 
         ProductVariationSize pvs8_3 = ProductVariationSize.builder()
                 .productVariation(pv8_2)
-                .name("30")
+                .name("M")
                 .stock(80)
                 .build();
 
         ProductVariationSize pvs8_4 = ProductVariationSize.builder()
                 .productVariation(pv8_2)
-                .name("32")
+                .name("XL")
                 .stock(80)
                 .build();
 
@@ -465,15 +465,15 @@ public class DataInitializer implements ApplicationRunner{
                 .category("의류,아우터,패딩")
                 .tag("신상품,겨울,레이어드")
                 .stock(150)
-                .image("/images/vest-black-1.jpg,/images/vest-black-2.jpg")
+                .image("/assets/img/product/fashion/1.jpg")
                 .shortDescription("가볍고 따뜻한 다운 패딩 베스트")
                 .fullDescription("고품질 다운 충전재를 사용한 패딩 베스트입니다. 가볍지만 보온성이 뛰어나 레이어드하기 좋습니다.")
                 .build();
 
         ProductVariation pv9_1 = ProductVariation.builder()
                 .product(product9)
-                .color("블랙")
-                .image("/images/vest-black.jpg")
+                .color("black")
+                .image("/assets/img/product/fashion/1.jpg")
                 .build();
 
         ProductVariationSize pvs9_1 = ProductVariationSize.builder()
@@ -510,21 +510,21 @@ public class DataInitializer implements ApplicationRunner{
                 .category("의류,아우터,코트")
                 .tag("신상품,봄,가을,프리미엄")
                 .stock(100)
-                .image("/images/trench-beige-1.jpg,/images/trench-beige-2.jpg")
+                .image("/assets/img/product/fashion/1.jpg")
                 .shortDescription("클래식한 디자인의 트렌치 코트")
                 .fullDescription("타임리스한 디자인의 트렌치 코트입니다. 방수 기능이 있어 봄, 가을 시즌에 활용하기 좋습니다.")
                 .build();
 
         ProductVariation pv10_1 = ProductVariation.builder()
                 .product(product10)
-                .color("베이지")
-                .image("/images/trench-beige.jpg")
+                .color("yellow")
+                .image("/assets/img/product/fashion/1.jpg")
                 .build();
 
         ProductVariation pv10_2 = ProductVariation.builder()
                 .product(product10)
-                .color("블랙")
-                .image("/images/trench-black.jpg")
+                .color("black")
+                .image("/assets/img/product/fashion/1.jpg")
                 .build();
 
         ProductVariationSize pvs10_1 = ProductVariationSize.builder()

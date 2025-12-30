@@ -20,8 +20,8 @@ export const cartList=async(userId)=>{
 	return responseJsonObject;
 }
 
-export const userDeleteAction=async(userId)=>{
-	const response= await fetch(`${BACKEND_SERVER}/user/${userId}`,
+export const cartDeleteCartItemId=async(cartItemId)=>{
+	const response= await fetch(`${BACKEND_SERVER}/cart/${cartItemId}`,
     {
         method:"DELETE"
     });
@@ -29,13 +29,23 @@ export const userDeleteAction=async(userId)=>{
 	return responseJsonObject;
 }
 
-export const userModifyAction = async (sendJsonObject)=>{
-    const response= await fetch(`${BACKEND_SERVER}/user/${sendJsonObject.userId}`,{
+
+export const cartDeleteUserId=async(userId)=>{
+	const response= await fetch(`${BACKEND_SERVER}/carts/${userId}`,
+    {
+        method:"DELETE"
+    });
+    const responseJsonObject= await response.json();
+	return responseJsonObject;
+}
+
+export const cartModifyCartItem = async (CartItem)=>{
+    const response= await fetch(`${BACKEND_SERVER}/cart`,{
         method:'PUT',
         headers:{
             'Content-type':'application/json'
         },
-        body:JSON.stringify(sendJsonObject)
+        body:JSON.stringify(CartItem)
     });
     const resultJsonObject=await response.json();
     return resultJsonObject;

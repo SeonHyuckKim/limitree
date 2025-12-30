@@ -4,7 +4,6 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import UserProvider from "./context/UserProvider";
 
 import productsData from './data/products.json';
-import cartData from './data/cart.json';
 import wishlistData from './data/wishlist.json';
 import compareData from './data/compare.json';
 import ordersData from './data/orders.json';
@@ -16,7 +15,11 @@ import { useWishlist } from './hooks/useWishlist';
 import { useCompare } from './hooks/useCompare';
 import { useOrders } from './hooks/useOrders';
 import { useReview } from "./hooks/useReview";
+
+import { useProducts } from './hooks/useProducts';
+
 import { useProductsWithAdditionalInfo } from './hooks/useProductsWithAdditionalInfo';
+
 
 
 /* ======================
@@ -56,8 +59,10 @@ const App = () => {
      Global StateNotFound
   ====================== */
 
+
   // 커스텀 훅으로 제품 데이터에 additionalInfoImage 자동 주입
-  const products = useProductsWithAdditionalInfo(productsData);
+  /* const products = useProductsWithAdditionalInfo(productsData); */
+
 
   const [currency, setCurrency] = useState({
     currencyName: 'KRW',
@@ -73,6 +78,7 @@ const App = () => {
     useCompare(compareData);
   const { orders, setOrders, addOrder, deleteOrder, deleteAllOrders } = useOrders(ordersData);
   const { reviews, addReview, getReviewsByProductId } = useReview(reviewsData);
+  const { products} = useProducts([]);
 
   
   /* ======================

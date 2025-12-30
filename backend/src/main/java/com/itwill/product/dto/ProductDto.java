@@ -31,8 +31,8 @@ public class ProductDto {
     private Boolean isNew;
     private Integer rating;
     private Integer saleCount;
-    private List<String> categories;
-    private List<String> tags;
+    private List<String> category;
+    private List<String> tag;
     private Integer stock;
     private List<String> image;
     private String shortDescription;
@@ -58,11 +58,11 @@ public class ProductDto {
     product.setFullDescription(this.fullDescription);
     
     // List<String> → String 변환 (toDto의 반대)
-    product.setCategory(this.categories != null && !this.categories.isEmpty() 
-        ? String.join(",", this.categories) 
+    product.setCategory(this.category != null && !this.category.isEmpty() 
+        ? String.join(",", this.category) 
         : null);
-    product.setTag(this.tags != null && !this.tags.isEmpty() 
-        ? String.join(",", this.tags) 
+    product.setTag(this.tag != null && !this.tag.isEmpty() 
+        ? String.join(",", this.tag) 
         : null);
     product.setImage(this.image != null && !this.image.isEmpty() 
         ? String.join(",", this.image) 
