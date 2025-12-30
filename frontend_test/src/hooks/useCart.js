@@ -8,22 +8,22 @@ export const useCart = (initialCart = []) =>{
 
   
   
-    useEffect(() => {
-  const fetchCart = async () => {
+  useEffect(() => {
+    const fetchCart = async () => {
     const responseJsonObject = await cartApi.cartList("guard1");
 
-    if (responseJsonObject.status === 1) {
-      const data = responseJsonObject.data;
-      console.log("asdasdasdasdsad",responseJsonObject.data);
-       const normalized = data.map(item => ({
-  cartItemId: item.cartItemId,
-  quantity: item.quantity,
-  id: item.id,
-  userId: item.userId,
-  image:"/assets/img/product/fashion/1.jpg",
-}));
-    
-  setCartItems(normalized);
+      if (responseJsonObject.status === 1) {
+        const data = responseJsonObject.data;
+        console.log("asdasdasdasdsad",responseJsonObject.data);
+        const normalized = data.map(item => ({
+        cartItemId: item.cartItemId,
+        quantity: item.quantity,
+        id: item.id,
+        userId: item.userId,
+        image:"/assets/img/product/fashion/1.jpg",
+      }));
+      
+      setCartItems(normalized);
     }
   };
 
@@ -85,7 +85,12 @@ export const useCart = (initialCart = []) =>{
 
 
 
-  const decreaseCart = (cartItemId) => {
+  const decreaseCart = async (cartItemId) => {
+    //START 백엔드 수정 호출
+    //const responseJsonObject = await cartApi.cartModifyCartItemId(cartItemId);
+    //console.log("cartModifyCartItemId responseJsonObject :: ", responseJsonObject);
+    //END 백엔드 수정 호출
+
     setCartItems((prev) =>
       prev
         .map((item) =>
@@ -95,12 +100,20 @@ export const useCart = (initialCart = []) =>{
     );
   };
 
-  const deleteFromCart = (cartItemId) => {
+  const deleteFromCart = async (cartItemId) => {
+    //START 백엔드 삭제 호출
+    const responseJsonObject = await cartApi.cartDeleteCartItemId(cartItemId);
+    console.log("cartDeleteAction responseJsonObject :: ", responseJsonObject);
+    //END 백엔드 삭제 호출
     setCartItems((prev) => prev.filter((item) => item.cartItemId !== cartItemId));
     cogoToast.error('Removed from cart', { position: 'bottom-left' });
   };
 
-  const deleteAllFromCart = () => {
+  const deleteAllFromCart = async() => {
+    //START 백엔드 삭제 호출
+    const responseJsonObject = await cartApi.cartDeleteUserId("guard1");
+    console.log("deleteAllFromCart responseJsonObject :: ", responseJsonObject);
+    //END 백엔드 삭제 호출    
     setCartItems([]);
     cogoToast.error('Cart cleared', { position: 'bottom-left' });
   };
