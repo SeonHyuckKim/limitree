@@ -16,7 +16,7 @@ import lombok.ToString;
 @AllArgsConstructor
 @Builder
 @ToString
-public class ProductVariationSizeDto {
+public class Size {
 
     private Long id;
 

@@ -18,14 +18,14 @@ import lombok.ToString;
 @AllArgsConstructor
 @Builder
 @ToString
-public class ProductVariationDto {
+public class Variation {
 
      private Long id;
 
     private String color;
     private String image;
 
-    private List<ProductVariationSizeDto> productVariationSizes = new ArrayList<>();
+    private List<Size> size = new ArrayList<>();
 
 
 

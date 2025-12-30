@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import com.itwill.product.dto.ProductDto;
 
@@ -82,6 +83,9 @@ public class Product {
                          .image(image !=null && !image.isEmpty() ? Arrays.asList(image.split(",")) : new ArrayList<>())
                          .shortDescription(shortDescription)
                          .fullDescription(fullDescription)
+                         .variation(productVariations.stream()
+                                                      .map(pv->pv.toDto()) // ProductVariation -> Variation(DTO)으로변환 
+                                                      .collect(Collectors.toList()))       
                          .build();
                          
     }

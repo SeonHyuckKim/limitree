@@ -1,6 +1,6 @@
 package com.itwill.product.entity;
 
-import com.itwill.product.dto.ProductVariationSizeDto;
+import com.itwill.product.dto.Size;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -40,8 +40,8 @@ public class ProductVariationSize {
 
 
 
-    public ProductVariationSizeDto toDto(){
-        return ProductVariationSizeDto.builder()
+    public Size toDto(){
+        return Size.builder()
                                       .id(id)
                                       .name(name)
                                       .stock(stock)
