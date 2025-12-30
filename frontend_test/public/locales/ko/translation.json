@@ -98,6 +98,9 @@
     "title": "장바구니",
     "description": "장바구니 페이지",
     "your_items": "장바구니 상품",
+    "country": "국가",
+    "state": "주 / 도",
+    "zip": "우편번호",
 
     "table": {
       "image": "이미지",
@@ -278,11 +281,12 @@
   },
    "nav": {
     "home": "홈",
-    "shop": "쇼핑",
-    "collection": "컬렉션",
-    "pages": "페이지",
+    "bedroom": "침실",
+    "bed": "침대",
+    "chair": "의자",
     "blog": "블로그",
     "contact": "문의하기",
+    "holl": "거실",
 
     "cart": "장바구니",
     "checkout": "결제하기",

@@ -8,5 +8,5 @@ import lombok.Getter;
 public class ChildCategoryDto {
 
     private Long categoryId;
-    private String name;
+    private String nameKey;
 }
