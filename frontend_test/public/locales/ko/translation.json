@@ -259,9 +259,9 @@
   },
    "nav": {
     "home": "홈",
-    "bedroom": "침실",
-    "bed": "침대",
-    "bedding": "침구",
+    "clothes": "의류",
+    "consultation": "상의",
+    "bottoms": "하의",
     "chair": "의자",
     "drawer": "서랍장",
     "lighting": "조명",
