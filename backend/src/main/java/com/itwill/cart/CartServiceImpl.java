@@ -42,7 +42,7 @@ public class CartServiceImpl implements CartService{
       if (cartEntity.getCartItemId() == null || cartEntity.getCartItemId().isBlank()) {
           cartEntity.setCartItemId(UUID.randomUUID().toString());
       }
-
+      System.out.println("########################CartEntity.getQuantity    :::: " + cartEntity.getQuantity());
       Cart saved = cartRepository.save(cartEntity);
       return saved.getCartItemId();
    

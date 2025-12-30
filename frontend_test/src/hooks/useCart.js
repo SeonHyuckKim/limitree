@@ -69,7 +69,7 @@ export const useCart = (initialCart = []) =>{
           ...product, // 기존 상태
           id: product.id,
           userId : "guard1",
-          quantity: 1
+          quantity: product.quantity ?? 1
       };
 
     
@@ -87,8 +87,24 @@ export const useCart = (initialCart = []) =>{
 
   const decreaseCart = async (cartItemId) => {
     //START 백엔드 수정 호출
-    //const responseJsonObject = await cartApi.cartModifyCartItemId(cartItemId);
-    //console.log("cartModifyCartItemId responseJsonObject :: ", responseJsonObject);
+
+    for (let i = 0; i < cartItems.length; i++) {
+      if (cartItems[i].cartItemId === cartItemId) {
+        const sendData = {
+          ...cartItems[i], // 기존 상태
+          quantity: cartItems[i].quantity - 1 // 수량 감소
+        };
+        if(sendData.quantity <= 0){
+          const responseJsonObject = await cartApi.cartDeleteCartItemId(cartItemId);
+        console.log("cartModifyCartItemId responseJsonObject :: ", responseJsonObject);
+          return;
+        }
+        else{
+          const responseJsonObject = await cartApi.cartModifyCartItem(sendData);
+        }
+        break;
+      }
+    }
     //END 백엔드 수정 호출
 
     setCartItems((prev) =>

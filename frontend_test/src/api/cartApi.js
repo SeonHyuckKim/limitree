@@ -39,13 +39,13 @@ export const cartDeleteUserId=async(userId)=>{
 	return responseJsonObject;
 }
 
-export const cartModifyCartItemId = async (CartItemId)=>{
-    const response= await fetch(`${BACKEND_SERVER}/cart/${CartItemId}`,{
+export const cartModifyCartItem = async (CartItem)=>{
+    const response= await fetch(`${BACKEND_SERVER}/cart`,{
         method:'PUT',
         headers:{
             'Content-type':'application/json'
         },
-        body:JSON.stringify(CartItemId)
+        body:JSON.stringify(CartItem)
     });
     const resultJsonObject=await response.json();
     return resultJsonObject;
