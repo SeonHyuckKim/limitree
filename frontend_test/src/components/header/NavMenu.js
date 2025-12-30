@@ -16,19 +16,22 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
       .catch((err) => console.error("카테고리 불러오기 실패", err));
   }, []);
 
-  const shopChildren = categoryTree.find((p) => p.name === "침실")?.children || [];
-  
+  const shopChildren =
+    categoryTree.find((p) => p.name === "쇼핑")?.children || [];
+
   return (
     <div
-      className={clsx(sidebarMenu
+      className={clsx(
+        sidebarMenu
           ? "sidebar-menu"
-          : `main-menu ${menuWhiteClass ? menuWhiteClass : ""}`)}
+          : `main-menu ${menuWhiteClass ? menuWhiteClass : ""}`
+      )}
     >
       <nav>
         <ul>
           <li>
             <Link to={process.env.PUBLIC_URL + "/"}>
-              {t("home")}
+              {t("nav.home")}
               {sidebarMenu ? (
                 <span>
                   <i className="fa fa-angle-right"></i>
@@ -37,12 +40,11 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
                 <i className="fa fa-angle-down" />
               )}
             </Link>
-            
           </li>
+
           <li>
             <Link to={process.env.PUBLIC_URL + "/shop-grid-filter"}>
-              {" "}
-              {t("침실")}
+              {t("nav.shop")}
               {sidebarMenu ? (
                 <span>
                   <i className="fa fa-angle-right"></i>
@@ -51,35 +53,36 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
                 <i className="fa fa-angle-down" />
               )}
             </Link>
+
             <ul className="mega-menu mega-menu-padding">
               <li>
                 <ul>
-                  {shopChildren.map((child) => {
-                    return (
-                    <li key = {child.categoryId}>
-                      <Link to = {process.env.PUBLIC_URL + "/"}>
+                  {shopChildren.map((child) => (
+                    <li key={child.categoryId}>
+                      <Link to={process.env.PUBLIC_URL + "/"}>
                         {child.name}
                       </Link>
                     </li>
-                    );
-                  })}
+                  ))}
                   <li>
                     <Link to={process.env.PUBLIC_URL + "/home-grid-banner"}>
-                      {t("침대")}
+                      {t("nav.homeGridBanner")}
                     </Link>
                   </li>
                 </ul>
               </li>
             </ul>
           </li>
+
           <li>
             <Link to={process.env.PUBLIC_URL + "/shop-grid-standard"}>
-              {t("collection")}
+              {t("nav.collection")}
             </Link>
           </li>
+
           <li>
             <Link to={process.env.PUBLIC_URL + "/"}>
-              {t("욕실")}
+              {t("nav.pages")}
               {sidebarMenu ? (
                 <span>
                   <i className="fa fa-angle-right"></i>
@@ -88,23 +91,59 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
                 <i className="fa fa-angle-down" />
               )}
             </Link>
+
             <ul className="submenu">
               <li>
-                <Link to={process.env.PUBLIC_URL + "/"}>
-                  {t("샤워기")}
+                <Link to={process.env.PUBLIC_URL + "/cart"}>
+                  {t("nav.cart")}
                 </Link>
               </li>
               <li>
-                <Link to={process.env.PUBLIC_URL + "/"}>
-                  {t("욕조")}
+                <Link to={process.env.PUBLIC_URL + "/checkout"}>
+                  {t("nav.checkout")}
                 </Link>
               </li>
-              
+              <li>
+                <Link to={process.env.PUBLIC_URL + "/wishlist"}>
+                  {t("nav.wishlist")}
+                </Link>
+              </li>
+              <li>
+                <Link to={process.env.PUBLIC_URL + "/compare"}>
+                  {t("nav.compare")}
+                </Link>
+              </li>
+              <li>
+                <Link to={process.env.PUBLIC_URL + "/my-account"}>
+                  {t("nav.myAccount")}
+                </Link>
+              </li>
+              <li>
+                <Link to={process.env.PUBLIC_URL + "/login-register"}>
+                  {t("nav.loginRegister")}
+                </Link>
+              </li>
+              <li>
+                <Link to={process.env.PUBLIC_URL + "/about"}>
+                  {t("nav.aboutUs")}
+                </Link>
+              </li>
+              <li>
+                <Link to={process.env.PUBLIC_URL + "/contact"}>
+                  {t("nav.contact")}
+                </Link>
+              </li>
+              <li>
+                <Link to={process.env.PUBLIC_URL + "/not-found"}>
+                  {t("nav.notFound")}
+                </Link>
+              </li>
             </ul>
           </li>
+
           <li>
             <Link to={process.env.PUBLIC_URL + "/blog-standard"}>
-              {t("blog")}
+              {t("nav.blog")}
               {sidebarMenu ? (
                 <span>
                   <i className="fa fa-angle-right"></i>
@@ -113,32 +152,34 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
                 <i className="fa fa-angle-down" />
               )}
             </Link>
+
             <ul className="submenu">
               <li>
                 <Link to={process.env.PUBLIC_URL + "/blog-standard"}>
-                  {t("blog_standard")}
+                  {t("nav.blogStandard")}
                 </Link>
               </li>
               <li>
                 <Link to={process.env.PUBLIC_URL + "/blog-no-sidebar"}>
-                  {t("blog_no_sidebar")}
+                  {t("nav.blogNoSidebar")}
                 </Link>
               </li>
               <li>
                 <Link to={process.env.PUBLIC_URL + "/blog-right-sidebar"}>
-                  {t("blog_right_sidebar")}
+                  {t("nav.blogRightSidebar")}
                 </Link>
               </li>
               <li>
                 <Link to={process.env.PUBLIC_URL + "/blog-details-standard"}>
-                  {t("blog_details_standard")}
+                  {t("nav.blogDetailsStandard")}
                 </Link>
               </li>
             </ul>
           </li>
+
           <li>
             <Link to={process.env.PUBLIC_URL + "/contact"}>
-              {t("contact_us")}
+              {t("nav.contact")}
             </Link>
           </li>
         </ul>
