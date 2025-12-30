@@ -1,16 +1,22 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import cogoToast from 'cogo-toast';
 import * as cartApi from '../api/cartApi';
+import { useUserContext } from '../context/UserContext';
 
 
-export const useCart = (initialCart = []) =>{
-  const [cartItems, setCartItems] = useState(initialCart);
-  
-  
+export const useCart = () =>{
+   const { loginUser } = useUserContext();
+  const [cartItems, setCartItems] = useState([]);
+    const userId = loginUser?.userId;
+  console.log("나나나나ㅏ",loginUser?.userId);
   //카트 목록 불러오기
   useEffect(() => {
+     if (!userId) {
+      setCartItems([]);
+      return;
+    }
     const fetchCart = async () => {
-    const responseJsonObject = await cartApi.cartList("guard1");
+    const responseJsonObject = await cartApi.cartList(userId);
 
       if (responseJsonObject.status === 1) {
         const data = responseJsonObject.data;
@@ -28,10 +34,11 @@ export const useCart = (initialCart = []) =>{
   };
 
   fetchCart();
-}, []);
+}, [userId]);
   
   //카트 항목 추가
   const addToCart = async (product) => {
+   
     let cartItemId = null;
     const exist = cartItems.find(
       (item) =>
@@ -46,7 +53,7 @@ export const useCart = (initialCart = []) =>{
 
             quantity: cartItems[i].quantity + (product.quantity ?? 1),
             cartItemId: cartItems[i].cartItemId,
-            userId : "guard1",
+            userId,
             id : product.id
           }
           cartItemId = cartItems[i].cartItemId;
@@ -61,7 +68,7 @@ export const useCart = (initialCart = []) =>{
       const sendData = {
           ...product, // 기존 상태
           id: product.id,
-          userId : "guard1",
+          userId,
           quantity: product.quantity ?? 1
       }; 
       console.log("헤이 sendData :: ", sendData);
@@ -149,7 +156,7 @@ export const useCart = (initialCart = []) =>{
 
   const deleteAllFromCart = async() => {
     //START 백엔드 삭제 호출
-    const responseJsonObject = await cartApi.cartDeleteUserId("guard1");
+    const responseJsonObject = await cartApi.cartDeleteUserId(userId);
     console.log("deleteAllFromCart responseJsonObject :: ", responseJsonObject);
     //END 백엔드 삭제 호출    
     setCartItems([]);
