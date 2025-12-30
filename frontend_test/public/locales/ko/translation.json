@@ -19,7 +19,23 @@
     "blogStandard": "블로그 기본",
     "blogNoSidebar": "사이드바 없음",
     "blogRightSidebar": "오른쪽 사이드바",
-    "blogDetailsStandard": "블로그 상세"
+    "blogDetailsStandard": "블로그 상세",
+     "consultation": "상담",
+    "bottoms": "하의",
+    "livingroom": "거실",
+    "clothes": "의류",
+
+    "chair": "의자",
+    "sofa": "소파",
+    "closet": "옷장",
+    "table": "테이블",
+    "lighting": "조명",
+
+    "kitchen": "주방",
+    "cooktable": "조리대",
+    "pantry": "팬트리",
+    "kitchenappliances": "주방 가전",
+    "kitchencounter": "주방 카운터"
   },
 
   "home": {
@@ -128,10 +144,26 @@
     "summary": "주문 요약"
   },
 
-  "cart": {
+ "cart": {
     "title": "장바구니",
     "description": "장바구니 페이지",
+
     "yourItems": "장바구니 상품",
+    "continueShopping": "쇼핑 계속하기",
+    "clearCart": "장바구니 비우기",
+    "total": "장바구니 합계",
+    "totalProducts": "상품 합계",
+    "grandTotal": "총 결제금액",
+    "checkout": "결제하기",
+    "empty": "장바구니에 상품이 없습니다",
+    "shopNow": "쇼핑하러 가기",
+
+    "your_items": "장바구니 상품",
+    "continue_shopping": "쇼핑 계속하기",
+    "clear_cart": "장바구니 비우기",
+    "total_products": "상품 합계",
+    "grand_total": "총 결제금액",
+    "shop_now": "쇼핑하러 가기",
 
     "table": {
       "image": "이미지",
@@ -139,42 +171,65 @@
       "unitPrice": "가격",
       "qty": "수량",
       "subtotal": "소계",
-      "action": "삭제"
+      "action": "삭제",
+
+      "product_name": "상품명",
+      "unit_price": "단가"
     },
 
     "color": "색상",
     "size": "사이즈",
 
-    "continueShopping": "쇼핑 계속하기",
-    "clearCart": "장바구니 비우기",
-
-    "total": "장바구니 합계",
-    "totalProducts": "상품 합계",
-    "grandTotal": "총 결제금액",
-    "checkout": "결제하기",
-
-    "empty": "장바구니에 상품이 없습니다",
-    "shopNow": "쇼핑하러 가기"
-  },
-
-  "checkout": {
-    "title": "결제",
-    "description": "결제 페이지",
-
-    "billingDetails": "결제 정보",
-    "firstName": "이름",
-    "lastName": "성",
-    "companyName": "회사명",
+    "shipping_tax": "배송비 및 세금",
+    "shipping_desc": "배송지 정보를 입력하여 예상 배송비를 확인하세요.",
     "country": "국가",
-    "streetAddress": "주소",
-    "city": "도시",
     "state": "주 / 도",
     "zip": "우편번호",
-    "phone": "전화번호",
-    "email": "이메일 주소",
+    "get_quote": "배송비 계산",
 
-    "placeOrder": "주문하기",
-    "emptyCart": "장바구니에 상품이 없습니다",
-    "shopNow": "쇼핑하러 가기"
+    "coupon_title": "할인 쿠폰",
+    "coupon_desc": "쿠폰 코드를 입력하세요.",
+    "apply_coupon": "쿠폰 적용"
+  },
+  "category": {
+    "error": "카테고리를 불러올 수 없습니다.",
+
+    "all": "전체 상품",
+
+    "furniture": "가구",
+    "chair": "의자",
+    "table": "테이블",
+    "sofa": "소파",
+    "bed": "침대",
+    "storage": "수납 가구",
+    "cabinet": "캐비닛",
+    "shelf": "선반",
+
+    "lighting": "조명",
+    "lamp": "램프",
+
+    "decor": "인테리어 소품",
+    "rug": "러그",
+    "curtain": "커튼",
+
+    "office": "오피스 가구",
+    "desk": "책상",
+    "officeChair": "사무용 의자",
+
+    "kitchen": "주방",
+    "kitchenware": "주방용품",
+    "dining": "다이닝",
+
+    "electronics": "전자제품",
+    "appliance": "가전제품",
+
+    "kids": "키즈",
+    "kidsFurniture": "키즈 가구",
+
+    "pet": "반려동물",
+    "petFurniture": "반려동물 가구",
+
+    "outdoor": "아웃도어",
+    "garden": "정원 / 가든"
   }
 }

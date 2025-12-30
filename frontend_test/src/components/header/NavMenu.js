@@ -13,8 +13,7 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
   if (error) return <div>카테고리를 불러올 수 없습니다.</div>;
 
   const toShopByCat = (catName) =>
-    process.env.PUBLIC_URL +
-    `/shop-grid-filter?cat=${encodeURIComponent(catName)}`;
+    process.env.PUBLIC_URL +"/shop-grid-standard";
 
   return (
     <div
