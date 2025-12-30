@@ -178,28 +178,6 @@
     "empty_cart": "장바구니에 상품이 없습니다",
     "shop_now": "쇼핑하러 가기"
   },
-    "nav": {
-    "home": "홈",
-    "shop": "쇼핑",
-    "collection": "컬렉션",
-    "pages": "페이지",
-    "blog": "블로그",
-    "contact": "문의하기",
-
-    "cart": "장바구니",
-    "checkout": "결제",
-    "wishlist": "위시리스트",
-    "compare": "비교",
-    "myAccount": "마이페이지",
-    "loginRegister": "로그인 / 회원가입",
-    "aboutUs": "회사소개",
-    "notFound": "404 페이지",
-
-    "blogStandard": "블로그 기본",
-    "blogNoSidebar": "블로그 사이드바 없음",
-    "blogRightSidebar": "블로그 우측 사이드바",
-    "blogDetailsStandard": "블로그 상세"
-  },
 
   "home": {
     "groupOne": "홈 스타일 1",
