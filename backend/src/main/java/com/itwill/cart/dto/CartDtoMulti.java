@@ -33,7 +33,7 @@ public class CartDtoMulti {
 @Schema(hidden = true)
 public static CartDtoMulti toDtoMulti(List<Cart> cartEntities) {
     List<Long> ids = cartEntities.stream()
-        .map(Cart::getId)
+        .map(cart -> cart.getProduct().getId())
         .collect(Collectors.toList());
 
     List<Integer> quantities = cartEntities.stream()
