@@ -8,7 +8,6 @@ create table category (
     PARENT_ID number (10, 0),
     SORT_ORDER number (10, 0),
     USE_YN CHAR (1),
-    PATH VARCHAR2(200 CHAR),
     
     CONSTRAINT pk_category primary KEY (CATEGORY_ID),
     CONSTRAINT fk_category_parent
