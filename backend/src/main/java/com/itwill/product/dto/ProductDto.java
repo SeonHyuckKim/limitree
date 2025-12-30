@@ -38,7 +38,7 @@ public class ProductDto {
     private String shortDescription;
     private String fullDescription;
 
-    private List<ProductVariationDto> productVariations = new ArrayList<>();
+    private List<Variation> variation;
 
 
     

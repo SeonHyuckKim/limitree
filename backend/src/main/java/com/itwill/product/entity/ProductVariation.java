@@ -2,8 +2,9 @@ package com.itwill.product.entity;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
-import com.itwill.product.dto.ProductVariationDto;
+import com.itwill.product.dto.Variation;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -50,11 +51,14 @@ public class ProductVariation {
 
 
 
-    public ProductVariationDto toDto(){
-        return ProductVariationDto.builder()
+    public Variation toDto(){
+        return Variation.builder()
                         .id(id)
                         .color(color)
                         .image(image)
+                        .size(productVariationSizes.stream()
+                              .map(pvs->pvs.toDto())
+                              .collect(Collectors.toList()))           
                         .build();
     }
 }
