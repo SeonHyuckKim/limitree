@@ -63,7 +63,7 @@ public class CartDtoSingle {
             .quantity(cartEntity.getQuantity())
             .build();
 }
-
+/*
     @Schema(hidden = true)
     public static CartDtoSingle toDtoList(Cart cartEntity) {
         return CartDtoSingle.builder()
@@ -74,4 +74,5 @@ public class CartDtoSingle {
                 .quantity(cartEntity.getQuantity()) 
                 .build();
     }
+*/
 }

@@ -9,8 +9,14 @@ import jakarta.transaction.Transactional;
 
 @Transactional
 public interface CartService {
+    /*
+	 * cartDtoSingle 저장/수정
+	 */	
     String cartWriteSingle(CartDtoSingle cartDto) throws Exception;
 
+	/*
+		User로 cartList  가져옴
+	*/
     public List <CartDtoSingle> cartList(User user) throws Exception;
 
     /*

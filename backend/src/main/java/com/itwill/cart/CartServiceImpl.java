@@ -10,7 +10,6 @@ import org.springframework.stereotype.Service;
 
 import lombok.Builder;
 
-import com.itwill.cart.dto.CartDtoMulti;
 import com.itwill.cart.dto.CartDtoSingle;
 import com.itwill.cart.entity.Cart;
 import com.itwill.cart.repository.CartRepository;
@@ -27,16 +26,6 @@ public class CartServiceImpl implements CartService{
     @Override
     @Transactional
     public String cartWriteSingle(CartDtoSingle cartDtoSingle) throws Exception {
-      /* 
-        System.out.println("########################CartDtoSingle.getCartItemId    :::: " + cartDtoSingle.getCartItemId());
-        Cart cartEntity = Cart.toEntitySingle(cartDtoSingle);
-
-        //String cartItemId = cartRepository.save(cartEntity);
-        cartRepository.save(cartEntity);
-        String cartItemId = cartEntity.getCartItemId();
-      return cartItemId;
-      */
-
       Cart cartEntity = Cart.toEntitySingle(cartDtoSingle);
 
       if (cartEntity.getCartItemId() == null || cartEntity.getCartItemId().isBlank()) {
@@ -58,8 +47,7 @@ public class CartServiceImpl implements CartService{
         cartDtoSingles.add(CartDtoSingle.toDto(cart));
         System.out.println("베베 ############################# cartDtoSingle    -- " + cart.getCartItemId() + "  -- " + cart.getProduct().getId() + "  ----- " + cart.getProduct().getName() + "  ----- " + cart.getProduct().getImage());
       }
-
-      CartDtoMulti cartDtoMulti = CartDtoMulti.toDtoMulti(carts);
+      //CartDtoMulti cartDtoMulti = CartDtoMulti.toDtoMulti(carts);
       return cartDtoSingles;
     }
 

@@ -63,40 +63,6 @@ public class Cart {
     private Integer quantity;
 
 
-/*
-    "cartItemId": "14c113e7-3742-42b5-8168-2b5411c7aa2d",
-    "id": "1",
-    "quantity": 3,
-*/
-
-/*
-    public static Cart toEntitySingleList(CartDtoSingleList cartDtoSingleList) {
-        return Cart.builder()
-                .cartItemId(cartDtoSingleList.getCartItemId())
-                .product(Product.builder()
-                     .id(cartDtoSingleList.getProductDto().getId())
-                     .sku(cartDtoSingleList.getProductDto().getSku())
-                     .name(cartDtoSingleList.getProductDto().getName())
-                     .price(cartDtoSingleList.getProductDto().getPrice())
-                     .discount(cartDtoSingleList.getProductDto().getDiscount())
-                     .offerEnd(cartDtoSingleList.getProductDto().getOfferEnd())
-                     .isNew(cartDtoSingleList.getProductDto().getIsNew())
-                     .rating(cartDtoSingleList.getProductDto().getRating())
-                     .saleCount(cartDtoSingleList.getProductDto().getSaleCount())
-                     .category(cartDtoSingleList.getProductDto().getCategory() != null ? String.join(",", cartDtoSingleList.getProductDto().getCategory()) : null)
-                     .tag(cartDtoSingleList.getProductDto().getTag() != null ? String.join(",", cartDtoSingleList.getProductDto().getTag()) : null)
-                     .stock(cartDtoSingleList.getProductDto().getStock())
-                     .image(cartDtoSingleList.getProductDto().getImage() != null ? String.join(",", cartDtoSingleList.getProductDto().getImage()) : null)
-                     .shortDescription(cartDtoSingleList.getProductDto().getShortDescription())
-                     .fullDescription(cartDtoSingleList.getProductDto().getFullDescription())
-                     .build()
-            )
-                .user(User.builder().userId(cartDtoSingleList.getUserId()).build())
-                .quantity(cartDtoSingleList.getQuantity())
-                .build();
-    } 
-    
- */
     public static Cart toEntitySingle(CartDtoSingle cartDtoSingle) {
         return Cart.builder()
                 .cartItemId(cartDtoSingle.getCartItemId())

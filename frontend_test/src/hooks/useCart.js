@@ -5,10 +5,10 @@ import { useUserContext } from '../context/UserContext';
 
 
 export const useCart = () =>{
-   const { loginUser } = useUserContext();
+  const { loginUser } = useUserContext();
   const [cartItems, setCartItems] = useState([]);
-    const userId = loginUser?.userId;
-  console.log("나나나나ㅏ",loginUser?.userId);
+  const userId = loginUser?.userId;
+
   //카트 목록 불러오기
   useEffect(() => {
      if (!userId) {
@@ -40,7 +40,12 @@ export const useCart = () =>{
   
   //카트 항목 추가
   const addToCart = async (product) => {
-   
+     if (!userId) {
+      setCartItems([]);
+      cogoToast.info('로그인해주세요.', { position: 'bottom-left' });
+
+      return;
+    }
     let cartItemId = null;
     const exist = cartItems.find(
       (item) =>
