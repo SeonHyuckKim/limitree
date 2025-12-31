@@ -33,9 +33,9 @@ public class CartRestController {
 	@PostMapping(value="/cart")
 	public ResponseEntity<Map<String, Object>> cart_write_action(@RequestBody CartDtoSingle cartDtoSingle) throws Exception{
 		
-		System.out.println("############################# cartDtoSingle.getCartItemId()    -- " + cartDtoSingle.getCartItemId());
+		//System.out.println("############################# cartDtoSingle.getCartItemId()    -- " + cartDtoSingle.getCartItemId());
 		String cartItemId = cartService.cartWriteSingle(cartDtoSingle);
-		System.out.println("############################# test    -- " + cartItemId);
+		//System.out.println("############################# test    -- " + cartItemId);
 
 		Map<String, Object> resultMap = new HashMap<>();
 		int status = 1;
@@ -62,8 +62,6 @@ public class CartRestController {
 		String msg = "성공";
 		//CartDtoMulti data = cartService.cartList(user); 
 		List <CartDtoSingle> data = cartService.cartList(user);
-		for (CartDtoSingle cartDtoSingle : data) {
-		}
 		resultMap.put("status", status);
 		resultMap.put("msg", msg);
 		resultMap.put("data", data);
@@ -81,7 +79,7 @@ public class CartRestController {
 		int status = 1;
 		String msg = "성공";
 		/******************************************/
-		System.out.println("########### cart_delete_cartItemId cartItemId : " + cartItemId);
+		//System.out.println("########### cart_delete_cartItemId cartItemId : " + cartItemId);
 		//cartService.cartDeleteCartItemId(cartItemId);
  
 		Cart cart = Cart.builder()
@@ -111,7 +109,7 @@ public class CartRestController {
 		int status = 1;
 		String msg = "성공";
 		/******************************************/
-		System.out.println("########### cart_delete_user cartItemId : " + userId);
+		//System.out.println("########### cart_delete_user cartItemId : " + userId);
 		cartService.cartDeleteUser(user);
 		status=1;
 		msg="";
