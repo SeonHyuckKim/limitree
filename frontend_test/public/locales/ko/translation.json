@@ -274,5 +274,22 @@
 
     "empty_cart": "장바구니가 비어 있습니다.",
     "shop_now": "쇼핑하러 가기"
+  },
+  "common": {
+    "home": "홈"
+  },
+  "auth": {
+    "login": "로그인",
+    "register": "회원가입",
+    "loginRegister": "로그인 / 회원가입",
+    "loginDescription": "로그인 페이지",
+    "id": "아이디",
+    "password": "비밀번호",
+    "passwordConfirm": "비밀번호 확인",
+    "name": "이름",
+    "email": "이메일",
+    "rememberMe": "로그인 상태 유지",
+    "forgotPassword": "비밀번호를 잊으셨나요?",
+    "loggingIn": "로그인 중..."
   }
 }
