@@ -1,201 +1,167 @@
-import { useContext, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import cogoToast from 'cogo-toast';
 import * as cartApi from '../api/cartApi';
 import { useUserContext } from '../context/UserContext';
 
-
-export const useCart = () =>{
+export const useCart = () => {
   const { loginUser } = useUserContext();
   const [cartItems, setCartItems] = useState([]);
   const userId = loginUser?.userId;
 
-  //카트 목록 불러오기
+  // 카트 목록 불러오기
   useEffect(() => {
-     if (!userId) {
+    if (!userId) {
       setCartItems([]);
       return;
     }
     const fetchCart = async () => {
-    const responseJsonObject = await cartApi.cartList(userId);
-      console.log("123123123",responseJsonObject);
+      const responseJsonObject = await cartApi.cartList(userId);
       if (responseJsonObject.status === 1) {
         const data = responseJsonObject.data;
-        console.log("asdasdasdasdsad",responseJsonObject.data);
         const normalized = data.map(item => ({
-        cartItemId: item.cartItemId,
-        //quantity: item.quantity,
-        quantity: item.quantity ?? item.product.quantity,
-        id: item.product.id,
-        userId: item.userId,
-        image:item.product.image,
-        price:item.product.price,
-        name:item.product.name
-      }));
-      console.log("#########normalized",normalized);
-      setCartItems(normalized);
-    }
-  };
+          cartItemId: item.cartItemId,
+          quantity: item.quantity,
+          id: item.product.id,
+          userId: item.userId,
+          image: item.product.image,
+          price: item.product.price,
+          name: item.product.name
+        }));
+        setCartItems(normalized);
+      }
+    };
+    fetchCart();
+  }, [userId]);
 
-  fetchCart();
-}, [userId]);
-  
-  //카트 항목 추가
+  // 카트 항목 추가
   const addToCart = async (product) => {
-     if (!userId) {
+    if (!userId) {
       setCartItems([]);
       cogoToast.info('로그인해주세요.', { position: 'bottom-left' });
-
       return;
     }
+
     let cartItemId = null;
+    const exist = cartItems.find(item => item.id === product.id);
+
+    if (exist) {
+      // START 기존 항목 수량 변경
+      for (let i = 0; i < cartItems.length; i++) {
+        if (cartItems[i].id === product.id) {
+          const sendData = {
+            ...cartItems[i],
+            // ✅ 수정됨: 기존 수량 + 선택한 수량(product.quantity)로 변경
+            quantity: (cartItems[i].quantity ?? 0) + (product.quantity ?? 1),
+            cartItemId: cartItems[i].cartItemId,
+            userId,
+            id: product.id
+          };
+          cartItemId = cartItems[i].cartItemId;
+
+          // ✅ 수정됨: product 객체에도 선택 수량 반영
+          product.quantity = product.quantity ?? 1;
+
+          console.log("헤이 sendData :: ", sendData);
+          await cartApi.cartModifyCartItem(sendData);
+          break;
+        }
+      }
+      // END 기존 항목 수량 변경
+    } else {
+      // START 신규 등록
+      const sendData = {
+        ...product,
+        id: product.id,
+        userId,
+        // ✅ 수정됨: 신규 등록 시에도 선택 수량 사용
+        quantity: product.quantity ?? 1
+      };
+      console.log("헤이 sendData :: ", sendData);
+      const responseJsonObject = await cartApi.cartWriteAction(sendData);
+      cartItemId = responseJsonObject.data;
+      product.cartItemId = cartItemId;
+      // END 신규 등록
+    }
+
+    // 기존 상태 업데이트 코드 주석 처리
     /*
-
-    const exist = cartItems.find(
-      (item) =>
-        item.id === product.id  
-    );
-    */
-
-
-
-    const addQty = product.quantity ?? 1; 
     setCartItems((prev) => {
-     
-      const exist = prev.find(
-        /*
-        (item) =>
-          item.id === product.id 
-        */
- 
-        (item) =>
-          item.id === product.id &&
-          (item.selectedProductColor ?? null) === (product.selectedProductColor ?? null) &&
-          (item.selectedProductSize ?? null) === (product.selectedProductSize ?? null)
-
-      );
+      const exist = prev.find(item => item.id === product.id);
       if (exist) {
         cogoToast.info('Product already in cart', { position: 'bottom-left' });
-        return prev.map((item) =>
-          //item.cartItemId === exist.cartItemId ? { ...item, quantity: item.quantity + 1 } : item
-        item.cartItemId === exist.cartItemId ? { ...item, quantity: item.quantity} : item
+        return prev.map(item =>
+          item.cartItemId === exist.cartItemId ? { ...item, quantity: item.quantity + 1 } : item
         );
       }
-
       cogoToast.success('Added to cart', { position: 'bottom-left' });
       return [
         ...prev,
         {
           ...product,
           quantity: 1,
-          //cartItemId: Date.now(),
-          cartItemId:cartItemId,
+          cartItemId: cartItemId,
+        },
+      ];
+    });
+    */
+
+    // ✅ 수정됨: 상태 업데이트 시에도 선택 수량(product.quantity)만큼 증가
+    setCartItems((prev) => {
+      const exist = prev.find(item => item.id === product.id);
+      if (exist) {
+        return prev.map(item =>
+          item.cartItemId === exist.cartItemId
+            ? { ...item, quantity: item.quantity + (product.quantity ?? 1) }
+            : item
+        );
+      }
+      return [
+        ...prev,
+        {
+          ...product,
+          quantity: product.quantity ?? 1,
+          cartItemId: cartItemId,
         },
       ];
     });
 
-
-    const exist = cartItems.find(
-      (item) =>
-        item.id === product.id &&
-        (item.selectedProductColor ?? null) === (product.selectedProductColor ?? null) &&
-        (item.selectedProductSize ?? null) === (product.selectedProductSize ?? null)
-    );
-    if (exist) {
-      //START 기존 항목 수량 변경
-      for (let i = 0; i < cartItems.length; i++) {
-        if (cartItems[i].id === product.id && cartItems[i].selectedProductColor === product.selectedProductColor && cartItems[i].selectedProductSize === product.selectedProductSize) {
-
-          if(cartItems[i].quantity > 1){
-
-          }
-          const sendData = {
-            ...cartItems[i], // 기존 상태
-
-            quantity: (cartItems[i].quantity ?? 0) + 1,
-            cartItemId: cartItems[i].cartItemId,
-            userId,
-            id : product.id,  
-            selectedProductColor:cartItems[i].selectedProductColor,
-            selectedProductSize:cartItems[i].selectedProductSize                   
-          }
-          cartItemId = cartItems[i].cartItemId;
-
-          product.quantity = sendData.quantity;
-
-          console.log("기존 항목 수량 변경 sendData :: ", sendData);
-          const responseJsonObject = await cartApi.cartModifyCartItem(sendData);
-          break          
-        }
-      }
-      //END 기존 항목 수량 변경  
-    }
-    else{
-      //START 신규 등록
-      const sendData = {
-          ...product, // 기존 상태
-          id: product.id,
-          userId,
-          quantity: product.quantity ?? 1
-      }; 
-      console.log("신규 등록 sendData :: ", sendData);
-      const responseJsonObject = await cartApi.cartWriteAction(sendData);
-      cartItemId = responseJsonObject.data;
-      product.cartItemId = cartItemId;
-      //END 신규 등록      
-    }
-
-
+    cogoToast.success('Added to cart', { position: 'bottom-left' });
   };
 
-
-
   const decreaseCart = async (cartItemId) => {
-    //START 백엔드 수정 호출
-
     for (let i = 0; i < cartItems.length; i++) {
       if (cartItems[i].cartItemId === cartItemId) {
         const sendData = {
-          ...cartItems[i], // 기존 상태
-          quantity: cartItems[i].quantity - 1 // 수량 감소
+          ...cartItems[i],
+          quantity: cartItems[i].quantity - 1
         };
-        if(sendData.quantity <= 0){
-          const responseJsonObject = await cartApi.cartDeleteCartItemId(cartItemId);
-          //const responseJsonObject = await cartApi.cartModifyCartItem(sendData);
-          console.log("cartModifyCartItemId responseJsonObject :: ", responseJsonObject);
+        if (sendData.quantity <= 0) {
+          await cartApi.cartDeleteCartItemId(cartItemId);
           return;
-        }
-        else{
-          const responseJsonObject = await cartApi.cartModifyCartItem(sendData);
+        } else {
+          await cartApi.cartModifyCartItem(sendData);
         }
         break;
       }
     }
-    //END 백엔드 수정 호출
 
-    setCartItems((prev) =>
+    setCartItems(prev =>
       prev
-        .map((item) =>
+        .map(item =>
           item.cartItemId === cartItemId ? { ...item, quantity: item.quantity - 1 } : item
         )
-        .filter((item) => item.quantity > 0)
+        .filter(item => item.quantity > 0)
     );
   };
 
   const deleteFromCart = async (cartItemId) => {
-    //START 백엔드 삭제 호출
-    const responseJsonObject = await cartApi.cartDeleteCartItemId(cartItemId);
-
-    console.log("cartDeleteAction responseJsonObject :: ", responseJsonObject);
-    //END 백엔드 삭제 호출
-    setCartItems((prev) => prev.filter((item) => item.cartItemId !== cartItemId));
+    await cartApi.cartDeleteCartItemId(cartItemId);
+    setCartItems(prev => prev.filter(item => item.cartItemId !== cartItemId));
     cogoToast.error('Removed from cart', { position: 'bottom-left' });
   };
 
-  const deleteAllFromCart = async() => {
-    //START 백엔드 삭제 호출
-    const responseJsonObject = await cartApi.cartDeleteUserId(userId);
-    console.log("deleteAllFromCart responseJsonObject :: ", responseJsonObject);
-    //END 백엔드 삭제 호출    
+  const deleteAllFromCart = async () => {
+    await cartApi.cartDeleteUserId(userId);
     setCartItems([]);
     cogoToast.error('Cart cleared', { position: 'bottom-left' });
   };
