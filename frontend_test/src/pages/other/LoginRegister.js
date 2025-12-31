@@ -11,11 +11,13 @@ import { useUserContext } from "../../context/UserContext";
 const LoginRegister = () => {
   let { pathname } = useLocation();
   const navigate = useNavigate(); // ★ 변경
+  const { login, loading, userWriteAtion } = useUserContext(); // ★ 변경
+  const [ userId, setUserId] = useState("");     // ★ 변경
+  const [ password, setPassword] = useState(""); // ★ 변경
+  const [ password2, setPassword2] = useState(""); // ★ 변경
+  const [ name, setName] = useState(""); // ★ 변경
+  const [ email, setEmail] = useState(""); // ★ 변경
 
-  const { login, loading } = useUserContext(); // ★ 변경
-
-  const [userId, setUserId] = useState("");     // ★ 변경
-  const [password, setPassword] = useState(""); // ★ 변경
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -24,6 +26,17 @@ const LoginRegister = () => {
       navigate("/"); // 로그인 성공 시 이동
     }
   };
+  const handleWriteAction = async (e) => {
+    e.preventDefault();
+    const success = await userWriteAtion({ userId, password ,password2,name,email});
+    if (success) {
+      navigate("/"); // 로그인 성공 시 이동
+    }
+  };
+
+
+  
+
 
   return (
     <Fragment>
@@ -64,7 +77,7 @@ const LoginRegister = () => {
                             <form onSubmit={handleLogin}>
                              <input
                                   type="text"
-                                  placeholder="Username"
+                                  placeholder="Id"
                                   value={userId}                         // ★ 변경
                                   onChange={(e) => setUserId(e.target.value)} // ★ 변경
                                 />
@@ -93,24 +106,39 @@ const LoginRegister = () => {
                       <Tab.Pane eventKey="register">
                         <div className="login-form-container">
                           <div className="login-register-form">
-                            <form>
+                            <form onSubmit={handleWriteAction}>
                               <input
                                 type="text"
-                                name="user-name"
-                                placeholder="Username"
+                                name="id"
+                                placeholder="Id"
+                                 onChange={(e) => setUserId(e.target.value)}
                               />
                               <input
                                 type="password"
-                                name="user-password"
+                                name="password1"
                                 placeholder="Password"
+                                 onChange={(e) => setPassword(e.target.value)}
                               />
                               <input
-                                name="user-email"
+                                type="password"
+                                name="password2"
+                                placeholder="Password"
+                                 onChange={(e) => setPassword2(e.target.value)}
+                              />
+                              <input
+                                type="text"
+                                name="name"
+                                placeholder="Name"
+                                 onChange={(e) => setName(e.target.value)}
+                              />
+                              <input
+                                name="email"
                                 placeholder="Email"
                                 type="email"
+                                 onChange={(e) => setEmail(e.target.value)}
                               />
                               <div className="button-box">
-                                <button type="submit">
+                                <button type="submit" disabled={loading}>
                                   <span>Register</span>
                                 </button>
                               </div>

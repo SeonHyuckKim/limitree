@@ -59,6 +59,59 @@ export const useUser = () => {
       setLoading(false);
     }
   };
+  const userWriteAtion= async({userId, password ,password2,name,email})=>{
+      if(userId ===""){
+        cogoToast.error("아이디를 입력하십시요.");
+        return;
+      }
+      if(password ===""){
+        cogoToast.error("비번을 입력하십시요.");
+        return;
+      }
+      if(password2 ===""){
+        cogoToast.error("비번확인을 입력하십시요.");
+        return;
+      }
+      if(name ===""){
+        cogoToast.error("이름을 입력하십시요.");
+        return;
+      }
+      if(email ===""){
+        cogoToast.error("메일을 입력하십시요.");
+        return;
+      }
+      if(password !==password2){
+        cogoToast.error("비밀번호와 비밀번호 확인은 일치하여야합니다.");
+        return;
+      }
+       const requestBody = {
+      userId,
+      password,
+      name,
+      email,
+      };
+      try{
+      setLoading(true);
+      const responseJsonObject = await userApi.userWriteAction(requestBody);
+      console.log(responseJsonObject)
+      if (responseJsonObject.status === responseStatusCode.CREATED_USER) {
+        setIsLogin(true);
+        setLoginUser(responseJsonObject.data);
+        cogoToast.success("회원가입 성공");
+        return true;
+      } else {
+        cogoToast.warn(responseJsonObject.message || "회원가입 실패");
+        return false;
+      }
+      }
+      catch(err){
+        setError(err);
+        cogoToast.error("회원가입 중 오류 발생");
+        return false;
+      }finally {
+      setLoading(false);
+      }
+      };
 
   /**
    * 로그아웃
@@ -95,6 +148,7 @@ export const useUser = () => {
     error,
     login,
     logout,
-    loginCheck
+    loginCheck,
+    userWriteAtion,
   };
 };
