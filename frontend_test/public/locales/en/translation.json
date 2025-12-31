@@ -202,5 +202,22 @@
 
     "empty_cart": "No items found in cart",
     "shop_now": "Shop Now"
+  },
+   "common": {
+    "home": "Home"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "loginRegister": "Login / Register",
+    "loginDescription": "Login page",
+    "id": "Id",
+    "password": "Password",
+    "passwordConfirm": "Confirm Password",
+    "name": "Name",
+    "email": "Email",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot Password?",
+    "loggingIn": "Logging in..."
   }
 }
