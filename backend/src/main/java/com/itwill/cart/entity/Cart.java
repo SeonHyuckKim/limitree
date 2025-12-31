@@ -1,8 +1,8 @@
 package com.itwill.cart.entity;
 
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.itwill.cart.dto.CartDtoSingle;
-
 import com.itwill.product.entity.Product;
 import com.itwill.user.entity.User;
 
@@ -46,8 +46,6 @@ public class Cart {
     private User user; 
     // quantity
     private Integer quantity;
-
-    
      
     private String selectedProductColor;
     private String selectedProductSize;
