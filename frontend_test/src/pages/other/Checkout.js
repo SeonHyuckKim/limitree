@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { Fragment, useContext, useState } from 'react';
+import { Fragment, useContext, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import cogoToast from 'cogo-toast';
@@ -11,11 +11,50 @@ import { getDiscountPrice } from '../../helpers/product';
 import { ShopGlobalCommonContext } from '../../App';
 
 const Checkout = () => {
+
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.src =
+      '//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
+    script.async = true;
+    document.body.appendChild(script);
+  }, []);
+
+const handlePostcode = () => {
+  if (!window.daum || !window.daum.Postcode) {
+    cogoToast.error('주소 검색 로딩 중입니다. 잠시 후 다시 시도해주세요.');
+    return;
+  }
+
+  new window.daum.Postcode({
+    oncomplete: function (data) {
+      let fullAddress = data.address;
+      let extraAddress = '';
+
+      if (data.addressType === 'R') {
+        if (data.bname) extraAddress += data.bname;
+        if (data.buildingName)
+          extraAddress += extraAddress
+            ? `, ${data.buildingName}`
+            : data.buildingName;
+        if (extraAddress) fullAddress += ` (${extraAddress})`;
+      }
+
+      setBillingInfo((prev) => ({
+        ...prev,
+        zip: data.zonecode,
+        streetAddress: fullAddress,
+      }));
+    },
+  }).open();
+};
+  
   const { t } = useTranslation();
   const navigate = useNavigate();
   let cartTotalPrice = 0;
   let { pathname } = useLocation();
 
+  
   // ========================================
   // Context에서 주문 관련 데이터 및 함수 가져오기
   // ========================================
@@ -146,7 +185,7 @@ const Checkout = () => {
             },
           ]}
         />
-
+     
         <div className="checkout-area pt-95 pb-100">
           <div className="container">
             {cartItems && cartItems.length > 0 ? (
@@ -267,6 +306,7 @@ const Checkout = () => {
                             name="zip"
                             value={billingInfo.zip}
                             onChange={handleInputChange}
+                            onClick={handlePostcode}
                             required
                           />
                         </div>
