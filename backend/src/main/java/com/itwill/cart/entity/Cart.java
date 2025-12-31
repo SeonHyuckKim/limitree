@@ -46,7 +46,7 @@ public class Cart {
     private User user; 
     // quantity
     private Integer quantity;
-
+     
     private String selectedProductColor;
     private String selectedProductSize;
 
