@@ -247,7 +247,7 @@ const handlePostcode = () => {
 
 
 
-                      <div className="col-lg-6 col-md-6">
+                      <div className="col-lg-12 col-md-6">
                         <div className="billing-info mb-20">
                           <label>{t('checkout.phone')} *</label>
                           <input
@@ -260,18 +260,7 @@ const handlePostcode = () => {
                         </div>
                       </div>
 
-                      <div className="col-lg-6 col-md-6">
-                        <div className="billing-info mb-20">
-                          <label>{t('checkout.email')} *</label>
-                          <input
-                            type="email"
-                            name="email"
-                            value={billingInfo.email}
-                            onChange={handleInputChange}
-                            required
-                          />
-                        </div>
-                      </div>
+
                     </div>
 
                
