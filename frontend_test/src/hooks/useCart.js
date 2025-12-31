@@ -1,26 +1,34 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import cogoToast from 'cogo-toast';
 import * as cartApi from '../api/cartApi';
+import { useUserContext } from '../context/UserContext';
 
 
-export const useCart = (initialCart = []) =>{
-  const [cartItems, setCartItems] = useState(initialCart);
-
-  
+export const useCart = () =>{
+   const { loginUser } = useUserContext();
+  const [cartItems, setCartItems] = useState([]);
+    const userId = loginUser?.userId;
+  console.log("나나나나ㅏ",loginUser?.userId);
   //카트 목록 불러오기
   useEffect(() => {
+     if (!userId) {
+      setCartItems([]);
+      return;
+    }
     const fetchCart = async () => {
-    const responseJsonObject = await cartApi.cartList("guard1");
-
+    const responseJsonObject = await cartApi.cartList(userId);
+      console.log("123123123",responseJsonObject);
       if (responseJsonObject.status === 1) {
         const data = responseJsonObject.data;
         console.log("asdasdasdasdsad",responseJsonObject.data);
         const normalized = data.map(item => ({
         cartItemId: item.cartItemId,
         quantity: item.quantity,
-        id: item.id,
+        id: item.product.id,
         userId: item.userId,
-        image:"/assets/img/product/fashion/1.jpg",
+        image:item.product.image,
+        price:item.product.price,
+        name:item.product.name
       }));
       
       setCartItems(normalized);
@@ -28,75 +36,82 @@ export const useCart = (initialCart = []) =>{
   };
 
   fetchCart();
-}, []);
+}, [userId]);
   
   //카트 항목 추가
   const addToCart = async (product) => {
-    //const cartItemId = null;
-    if(cartItems.length > 0){
-      alert("1cartItems.length :: "+cartItems.length);
-      return;
-    }
-    alert("2cartItems.length :: "+cartItems.length);
-    /*
-    setCartItems((prev) =>
-      prev
-        .map((item) =>
-          item.cartItemId === cartItemId ? { ...item, quantity: item.quantity - 1 } : item
-        )
-        .filter((item) => item.quantity > 0)
+   
+    let cartItemId = null;
+    const exist = cartItems.find(
+      (item) =>
+        item.id === product.id  
     );
+    if (exist) {
+      //START 기존 항목 수량 변경
+      for (let i = 0; i < cartItems.length; i++) {
+        if (cartItems[i].id === product.id) {
+          const sendData = {
+            ...cartItems[i], // 기존 상태
 
-      console.log("cartItems :: ", cartItems);
+            quantity: cartItems[i].quantity + (product.quantity ?? 1),
+            cartItemId: cartItems[i].cartItemId,
+            userId,
+            id : product.id
+          }
+          cartItemId = cartItems[i].cartItemId;
+          const responseJsonObject = await cartApi.cartModifyCartItem(sendData);
+          break          
+        }
+      }
+      //END 기존 항목 수량 변경  
+    }
+    else{
+      //START 신규 등록
+      const sendData = {
+          ...product, // 기존 상태
+          id: product.id,
+          userId,
+          quantity: product.quantity ?? 1
+      }; 
+      console.log("헤이 sendData :: ", sendData);
+      const responseJsonObject = await cartApi.cartWriteAction(sendData);
+      cartItemId = responseJsonObject.data;
+      product.cartItemId = cartItemId;
+      //END 신규 등록      
+    }
 
-        /*기존소스 주석처리
-    const addQty = product.quantity ?? 1;  
+
+    const addQty = product.quantity ?? 1; 
     setCartItems((prev) => {
+     
       const exist = prev.find(
-
+        (item) =>
+          item.id === product.id 
+        /*
         (item) =>
           item.id === product.id &&
           (item.selectedProductColor ?? null) === (product.selectedProductColor ?? null) &&
           (item.selectedProductSize ?? null) === (product.selectedProductSize ?? null)
-          
-         (item) =>
-          item.id === product.id
+          */
       );
-
       if (exist) {
         cogoToast.info('Product already in cart', { position: 'bottom-left' });
         return prev.map((item) =>
-         item.cartItemId === exist.cartItemId
-            ? { ...item, quantity: item.quantity + addQty }
-            : item
+          item.cartItemId === exist.cartItemId ? { ...item, quantity: item.quantity + 1 } : item
         );
       }
 
-      console.log("exist" , exist );
-      console.log("기존상품" , product );
-
       cogoToast.success('Added to cart', { position: 'bottom-left' });
-      
-      //return [...prev, { ...product, quantity: addQty, cartItemId: Date.now() }];
-      return [...prev, { ...product, quantity: addQty, cartItemId: cartItemId }]; //cartItemId를 백엔드에서 받아오도록 수정
-    
-      
-    
+      return [
+        ...prev,
+        {
+          ...product,
+          quantity: 1,
+          //cartItemId: Date.now(),
+          cartItemId:cartItemId,
+        },
+      ];
     });
-  
-      alert("5여기얌????????");
-      const sendData = {
-          ...product, // 기존 상태
-          id: product.id,
-          userId : "guard1",
-          quantity: product.quantity ?? 1
-      };
-
-  
-      console.log("product :: ", product);
-      console.log("손보연sendData :: ", sendData);
-
-    */
   };
 
 
@@ -143,7 +158,7 @@ export const useCart = (initialCart = []) =>{
 
   const deleteAllFromCart = async() => {
     //START 백엔드 삭제 호출
-    const responseJsonObject = await cartApi.cartDeleteUserId("guard1");
+    const responseJsonObject = await cartApi.cartDeleteUserId(userId);
     console.log("deleteAllFromCart responseJsonObject :: ", responseJsonObject);
     //END 백엔드 삭제 호출    
     setCartItems([]);

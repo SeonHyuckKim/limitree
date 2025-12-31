@@ -1,29 +1,36 @@
-import { useState } from "react";
-import reviewsData from "../data/reviews.json";
-// import * as reviewApi from "../api/reviewApi";  // 나중에 사용
+import { useEffect, useState } from "react";
+import * as reviewApi from "../api/reviewApi";
 
-export const useReview = () => {
-  const [reviews, setReviews] = useState(reviewsData);
+export const useReview = (productId) => {
+  const [reviews, setReviews] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  /* 상품별 리뷰 조회 */
-  const getReviewsByProductId = (productId) => {
-    return reviews.filter(
-      (review) => String(review.productId) === String(productId)
-    );
-  };
+  useEffect(() => {
+    if (!productId) return;
 
-  /* 리뷰 추가 */
+    const fetchReviews = async () => {
+      try {
+        const data = await reviewApi.reviewListByProductAction(productId);
+        setReviews(data); // ⭐ 핵심
+        console.log("3213123123",data);
+      } catch (error) {
+        console.error("리뷰 조회 실패", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchReviews();
+  }, [productId]); // ⭐ 반드시 productId
+
+  /* 리뷰 추가 (프론트 상태) */
   const addReview = (review) => {
-    // ⭐ 지금 (프론트 only)
     setReviews((prev) => [...prev, review]);
-
-    // ⭐ 나중에 Spring 연결 시 ↓↓↓
-    // await reviewApi.createReview(review);
   };
 
   return {
     reviews,
-    getReviewsByProductId,
+    loading,
     addReview,
   };
 };

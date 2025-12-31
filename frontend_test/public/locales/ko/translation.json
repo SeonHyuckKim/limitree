@@ -1,181 +1,5 @@
 {
-  "home": "홈",
-  "home_group_one": "홈 그룹 1",
-  "home_group_two": "홈 그룹 2",
-  "home_group_three": "홈 그룹 3",
-  "home_fashion": "패션 홈",
-  "home_fashion_two": "패션 홈 2",
-  "home_fashion_three": "패션 홈 3",
-  "home_fashion_four": "패션 홈 4",
-  "home_fashion_five": "패션 홈 5",
-  "home_fashion_six": "패션 홈 6",
-  "home_fashion_seven": "패션 홈 7",
-  "home_fashion_eight": "패션 홈 8",
-  "home_kids_fashion": "키즈 패션",
-  "home_cosmetics": "화장품",
-  "home_furniture": "가구",
-  "home_furniture_two": "가구 홈 2",
-  "home_furniture_three": "가구 홈 3",
-  "home_furniture_four": "가구 홈 4",
-  "home_furniture_five": "가구 홈 5",
-  "home_furniture_six": "가구 홈 6",
-  "home_furniture_seven": "가구 홈 7",
-  "home_electronics": "전자제품",
-  "home_electronics_two": "전자제품 홈 2",
-  "home_electronics_three": "전자제품 홈 3",
-  "home_book_store": "서점",
-  "home_book_store_two": "서점 홈 2",
-  "home_plants": "식물",
-  "home_flower_shop": "플라워샵",
-  "home_flower_shop_two": "플라워샵 2",
-  "home_organic_food": "유기농 식품",
-  "home_organic_food_two": "유기농 식품 2",
-  "home_onepage_scroll": "원페이지 스크롤",
-  "home_grid_banner": "그리드 배너 홈",
-  "home_auto_parts": "자동차 부품",
-  "home_cake_shop": "케이크 샵",
-  "home_handmade": "핸드메이드",
-  "home_pet_food": "반려동물 사료",
-  "home_medical_equipment": "의료 장비",
-  "home_christmas": "크리스마스",
-  "home_black_friday": "블랙 프라이데이",
-  "home_black_friday_two": "블랙 프라이데이 2",
-  "home_valentines_day": "발렌타인 데이",
-  "shop": "쇼핑",
-  "shop_layout": "쇼핑 레이아웃",
-  "shop_grid_standard": "상품 그리드 기본형",
-  "shop_grid_filter": "상품 그리드 필터",
-  "shop_grid_two_column": "상품 그리드 2열",
-  "shop_grid_no_sidebar": "사이드바 없는 그리드",
-  "shop_grid_full_width": "전체 폭 그리드",
-  "shop_grid_right_sidebar": "오른쪽 사이드바 그리드",
-  "shop_list_standard": "상품 리스트 기본형",
-  "shop_list_full_width": "전체 폭 리스트",
-  "shop_list_two_column": "상품 리스트 2열",
-  "product_details": "상품 상세",
-  "product_tab_bottom": "상품 탭 (하단)",
-  "product_tab_left": "상품 탭 (좌측)",
-  "product_tab_right": "상품 탭 (우측)",
-  "product_sticky": "고정 상품",
-  "product_slider": "상품 슬라이더",
-  "product_fixed_image": "고정 이미지 상품",
-  "product_simple": "심플 상품",
-  "product_variation": "옵션 상품",
-  "product_affiliate": "제휴 상품",
-  "collection": "컬렉션",
-  "pages": "페이지",
-  "wishlist": "위시리스트",
-  "compare": "상품 비교",
-  "my_account": "마이페이지",
-  "login_register": "로그인 / 회원가입",
-  "about_us": "회사 소개",
-  "contact_us": "문의하기",
-  "404_page": "404 페이지",
-  "blog": "블로그",
-  "blog_standard": "블로그 기본형",
-  "blog_no_sidebar": "사이드바 없는 블로그",
-  "blog_right_sidebar": "오른쪽 사이드바 블로그",
-  "blog_details_standard": "블로그 상세",
-  "blog_details_video": "블로그 영상 상세",
-  "blog_details_slider": "블로그 슬라이더 상세",
-  "order": {
-    "loading": "주문 정보를 불러오는 중입니다...",
-    "complete_title": "주문 완료",
-    "complete_description": "주문이 성공적으로 완료되었습니다",
-    "thank_you": "주문해 주셔서 감사합니다!",
-    "success_message": "주문이 정상적으로 접수되었습니다.",
-    "total": "주문 총액",
-    "continue_shopping": "쇼핑 계속하기",
-    "summary": "주문 요약"
-  },
-  "breadcrumb": {
-    "home": "홈",
-    "cart": "장바구니",
-    "checkout": "결제"
-  },
-
-  "cart": {
-    "title": "장바구니",
-    "description": "장바구니 페이지",
-    "your_items": "장바구니 상품",
-
-    "table": {
-      "image": "이미지",
-      "product_name": "상품명",
-      "unit_price": "가격",
-      "qty": "수량",
-      "subtotal": "소계",
-      "action": "삭제"
-    },
-
-    "color": "색상",
-    "size": "사이즈",
-
-    "continue_shopping": "쇼핑 계속하기",
-    "clear_cart": "장바구니 비우기",
-
-    "shipping_tax": "배송비 및 세금 계산",
-    "shipping_desc": "배송지를 입력하면 예상 배송비를 확인할 수 있습니다.",
-    "get_quote": "배송비 계산",
-
-    "coupon_title": "쿠폰 코드 사용",
-    "coupon_desc": "보유한 쿠폰 코드가 있다면 입력하세요.",
-    "apply_coupon": "쿠폰 적용",
-
-    "total": "장바구니 합계",
-    "total_products": "상품 합계",
-    "grand_total": "총 결제금액",
-    "checkout": "결제하기",
-
-    "empty": "장바구니에 상품이 없습니다",
-    "shop_now": "쇼핑하러 가기"
-  },
-
-  "checkout": {
-    "title": "결제",
-    "description": "결제 페이지",
-
-    "billing_details": "결제 정보",
-    "first_name": "이름",
-    "last_name": "성",
-    "company_name": "회사명",
-    "country": "국가",
-    "select_country": "국가 선택",
-    "street_address": "주소",
-    "address_line_1": "도로명 및 번지",
-    "address_line_2": "상세 주소",
-    "city": "도시",
-    "state": "주 / 도",
-    "zip": "우편번호",
-    "phone": "전화번호",
-    "email": "이메일 주소",
-
-    "create_account": "계정 생성",
-    "password": "비밀번호",
-    "register": "회원가입",
-
-    "additional_info": "추가 정보",
-    "order_notes": "주문 메모",
-    "order_notes_placeholder": "주문 관련 요청사항을 입력하세요.",
-
-    "your_order": "주문 내역",
-    "product": "상품",
-    "total": "합계",
-    "shipping": "배송",
-    "free_shipping": "무료 배송",
-
-    "bank_transfer": "무통장 입금",
-    "bank_transfer_desc": "은행 계좌로 직접 입금해 주세요.",
-
-    "cod": "착불 결제",
-    "cod_desc": "상품 수령 시 현금으로 결제합니다.",
-
-    "place_order": "주문하기",
-
-    "empty_cart": "장바구니에 상품이 없습니다",
-    "shop_now": "쇼핑하러 가기"
-  },
-    "nav": {
+  "nav": {
     "home": "홈",
     "shop": "쇼핑",
     "collection": "컬렉션",
@@ -186,16 +10,32 @@
     "cart": "장바구니",
     "checkout": "결제",
     "wishlist": "위시리스트",
-    "compare": "비교",
+    "compare": "상품 비교",
     "myAccount": "마이페이지",
     "loginRegister": "로그인 / 회원가입",
-    "aboutUs": "회사소개",
+    "aboutUs": "회사 소개",
     "notFound": "404 페이지",
 
     "blogStandard": "블로그 기본",
-    "blogNoSidebar": "블로그 사이드바 없음",
-    "blogRightSidebar": "블로그 우측 사이드바",
-    "blogDetailsStandard": "블로그 상세"
+    "blogNoSidebar": "사이드바 없음",
+    "blogRightSidebar": "오른쪽 사이드바",
+    "blogDetailsStandard": "블로그 상세",
+     "consultation": "상담",
+    "bottoms": "하의",
+    "livingroom": "거실",
+    "clothes": "의류",
+
+    "chair": "의자",
+    "sofa": "소파",
+    "closet": "옷장",
+    "table": "테이블",
+    "lighting": "조명",
+
+    "kitchen": "주방",
+    "cooktable": "조리대",
+    "pantry": "팬트리",
+    "kitchenappliances": "주방 가전",
+    "kitchencounter": "주방 카운터"
   },
 
   "home": {
@@ -253,51 +93,143 @@
 
   "shop": {
     "layout": "쇼핑 레이아웃",
-    "gridStandard": "그리드 기본",
-    "gridFilter": "그리드 필터",
-    "gridTwoColumn": "그리드 2열",
-    "gridNoSidebar": "사이드바 없음",
-    "gridFullWidth": "전체 너비",
-    "gridRightSidebar": "우측 사이드바",
-    "listStandard": "리스트 기본",
-    "listFullWidth": "리스트 전체",
-    "listTwoColumn": "리스트 2열"
+    "gridStandard": "상품 그리드 기본형",
+    "gridFilter": "상품 그리드 필터",
+    "gridTwoColumn": "상품 그리드 2열",
+    "gridNoSidebar": "사이드바 없는 그리드",
+    "gridFullWidth": "전체 폭 그리드",
+    "gridRightSidebar": "오른쪽 사이드바 그리드",
+
+    "listStandard": "상품 리스트 기본형",
+    "listFullWidth": "전체 폭 리스트",
+    "listTwoColumn": "상품 리스트 2열"
   },
 
   "product": {
     "details": "상품 상세",
-    "tabBottom": "탭 하단",
-    "tabLeft": "탭 좌측",
-    "tabRight": "탭 우측",
+    "tabBottom": "상품 탭 (하단)",
+    "tabLeft": "상품 탭 (좌측)",
+    "tabRight": "상품 탭 (우측)",
     "sticky": "고정 상품",
-    "slider": "슬라이더",
-    "fixedImage": "고정 이미지",
-    "simple": "단순 상품",
+    "slider": "상품 슬라이더",
+    "fixedImage": "고정 이미지 상품",
+    "simple": "심플 상품",
     "variation": "옵션 상품",
     "affiliate": "제휴 상품"
   },
-   "nav": {
+
+  "blog": {
+    "standard": "블로그 기본형",
+    "noSidebar": "사이드바 없는 블로그",
+    "rightSidebar": "오른쪽 사이드바 블로그",
+    "detailsStandard": "블로그 상세",
+    "detailsVideo": "블로그 영상 상세",
+    "detailsSlider": "블로그 슬라이더 상세"
+  },
+
+  "breadcrumb": {
     "home": "홈",
-    "shop": "쇼핑",
-    "collection": "컬렉션",
-    "pages": "페이지",
-    "blog": "블로그",
-    "contact": "문의하기",
-
     "cart": "장바구니",
+    "checkout": "결제"
+  },
+
+  "order": {
+    "loading": "주문 정보를 불러오는 중입니다...",
+    "completeTitle": "주문 완료",
+    "completeDescription": "주문이 성공적으로 완료되었습니다",
+    "thankYou": "주문해 주셔서 감사합니다!",
+    "successMessage": "주문이 정상적으로 접수되었습니다.",
+    "total": "주문 총액",
+    "continueShopping": "쇼핑 계속하기",
+    "summary": "주문 요약"
+  },
+
+ "cart": {
+    "title": "장바구니",
+    "description": "장바구니 페이지",
+
+    "yourItems": "장바구니 상품",
+    "continueShopping": "쇼핑 계속하기",
+    "clearCart": "장바구니 비우기",
+    "total": "장바구니 합계",
+    "totalProducts": "상품 합계",
+    "grandTotal": "총 결제금액",
     "checkout": "결제하기",
-    "wishlist": "위시리스트",
-    "compare": "상품 비교",
-    "myAccount": "마이페이지",
-    "loginRegister": "로그인 / 회원가입",
-    "aboutUs": "회사 소개",
-    "notFound": "404 페이지",
+    "empty": "장바구니에 상품이 없습니다",
+    "shopNow": "쇼핑하러 가기",
 
-    "blogStandard": "블로그 기본",
-    "blogNoSidebar": "사이드바 없음",
-    "blogRightSidebar": "오른쪽 사이드바",
-    "blogDetailsStandard": "블로그 상세",
+    "your_items": "장바구니 상품",
+    "continue_shopping": "쇼핑 계속하기",
+    "clear_cart": "장바구니 비우기",
+    "total_products": "상품 합계",
+    "grand_total": "총 결제금액",
+    "shop_now": "쇼핑하러 가기",
 
-    "homeGridBanner": "그리드 배너 홈"
+    "table": {
+      "image": "이미지",
+      "productName": "상품명",
+      "unitPrice": "가격",
+      "qty": "수량",
+      "subtotal": "소계",
+      "action": "삭제",
+
+      "product_name": "상품명",
+      "unit_price": "단가"
+    },
+
+    "color": "색상",
+    "size": "사이즈",
+
+    "shipping_tax": "배송비 및 세금",
+    "shipping_desc": "배송지 정보를 입력하여 예상 배송비를 확인하세요.",
+    "country": "국가",
+    "state": "주 / 도",
+    "zip": "우편번호",
+    "get_quote": "배송비 계산",
+
+    "coupon_title": "할인 쿠폰",
+    "coupon_desc": "쿠폰 코드를 입력하세요.",
+    "apply_coupon": "쿠폰 적용"
+  },
+  "category": {
+    "error": "카테고리를 불러올 수 없습니다.",
+
+    "all": "전체 상품",
+
+    "furniture": "가구",
+    "chair": "의자",
+    "table": "테이블",
+    "sofa": "소파",
+    "bed": "침대",
+    "storage": "수납 가구",
+    "cabinet": "캐비닛",
+    "shelf": "선반",
+
+    "lighting": "조명",
+    "lamp": "램프",
+
+    "decor": "인테리어 소품",
+    "rug": "러그",
+    "curtain": "커튼",
+
+    "office": "오피스 가구",
+    "desk": "책상",
+    "officeChair": "사무용 의자",
+
+    "kitchen": "주방",
+    "kitchenware": "주방용품",
+    "dining": "다이닝",
+
+    "electronics": "전자제품",
+    "appliance": "가전제품",
+
+    "kids": "키즈",
+    "kidsFurniture": "키즈 가구",
+
+    "pet": "반려동물",
+    "petFurniture": "반려동물 가구",
+
+    "outdoor": "아웃도어",
+    "garden": "정원 / 가든"
   }
 }
