@@ -58,12 +58,14 @@ export const useCart = () =>{
           const sendData = {
             ...cartItems[i], // 기존 상태
 
-            quantity: cartItems[i].quantity + (product.quantity ?? 1),
+            quantity: (cartItems[i].quantity ?? 0) + 1,
             cartItemId: cartItems[i].cartItemId,
             userId,
             id : product.id
           }
           cartItemId = cartItems[i].cartItemId;
+          product.quantity = sendData.quantity;
+          console.log("헤이 sendData :: ", sendData);
           const responseJsonObject = await cartApi.cartModifyCartItem(sendData);
           break          
         }
@@ -131,7 +133,8 @@ export const useCart = () =>{
           quantity: cartItems[i].quantity - 1 // 수량 감소
         };
         if(sendData.quantity <= 0){
-          const responseJsonObject = await cartApi.cartDeleteCartItemId(cartItemId);
+          //const responseJsonObject = await cartApi.cartDeleteCartItemId(cartItemId);
+          const responseJsonObject = await cartApi.cartModifyCartItem(sendData);
           console.log("cartModifyCartItemId responseJsonObject :: ", responseJsonObject);
           return;
         }
@@ -155,6 +158,7 @@ export const useCart = () =>{
   const deleteFromCart = async (cartItemId) => {
     //START 백엔드 삭제 호출
     const responseJsonObject = await cartApi.cartDeleteCartItemId(cartItemId);
+
     console.log("cartDeleteAction responseJsonObject :: ", responseJsonObject);
     //END 백엔드 삭제 호출
     setCartItems((prev) => prev.filter((item) => item.cartItemId !== cartItemId));

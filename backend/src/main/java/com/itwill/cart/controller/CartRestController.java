@@ -19,6 +19,7 @@ import io.swagger.v3.oas.annotations.Operation;
 
 import com.itwill.cart.CartService;
 import com.itwill.cart.dto.CartDtoSingle;
+import com.itwill.cart.entity.Cart;
 import com.itwill.user.entity.User;
 
 
@@ -81,7 +82,12 @@ public class CartRestController {
 		String msg = "성공";
 		/******************************************/
 		System.out.println("########### cart_delete_cartItemId cartItemId : " + cartItemId);
-		cartService.cartDeleteCartItemId(cartItemId);
+		//cartService.cartDeleteCartItemId(cartItemId);
+ 
+		Cart cart = Cart.builder()
+					.cartItemId(cartItemId)
+					.build();
+		cartService.cartDeleteCartItemId(cart);
 		status=1;
 		msg="";
 		/******************************************/

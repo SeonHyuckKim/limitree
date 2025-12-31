@@ -3,6 +3,7 @@ package com.itwill.cart;
 import java.util.List;
 
 import com.itwill.cart.dto.CartDtoSingle;
+import com.itwill.cart.entity.Cart;
 import com.itwill.user.entity.User;
 
 import jakarta.transaction.Transactional;
@@ -23,6 +24,7 @@ public interface CartService {
 	 * cartItemId로삭제
 	 */
 	int cartDeleteCartItemId(String cartItemId) throws Exception;
+	int cartDeleteCartItemId(Cart cart) throws Exception;
     /*
 	 * userId로삭제
 	 */
