@@ -29,6 +29,9 @@ public class CartDtoSingle {
     private ProductDto product;
     //END product 컬럼들
 
+    private String selectedProductColor;
+    private String selectedProductSize;
+
     @Schema(hidden = true)
    public static CartDtoSingle toDto(Cart cartEntity) {
     return CartDtoSingle.builder()
@@ -37,6 +40,8 @@ public class CartDtoSingle {
             .product(cartEntity.getProduct().toDto())
             .userId(cartEntity.getUser().getUserId())
             .quantity(cartEntity.getQuantity())
+            .selectedProductColor(cartEntity.getSelectedProductColor())
+            .selectedProductSize(cartEntity.getSelectedProductSize())
             .build();
     }
 }

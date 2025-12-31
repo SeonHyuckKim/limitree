@@ -54,7 +54,7 @@ public class CartServiceImpl implements CartService{
       List <CartDtoSingle> cartDtoSingles = new  ArrayList<CartDtoSingle>();
       for (Cart cart : carts) {
         cartDtoSingles.add(CartDtoSingle.toDto(cart));
-        System.out.println("베베 ############################# cartDtoSingle    -- " + cart.getCartItemId() + "  -- " + cart.getProduct().getId() + "  ----- " + cart.getProduct().getName() + "  ----- " + cart.getProduct().getImage());
+        System.out.println("베베 ############################# cartDtoSingle    -- " + cart.getSelectedProductColor() + "  -- " + cart.getSelectedProductSize() + "  ----- " + cart.getProduct().getName() + "  ----- " + cart.getProduct().getImage());
       }
       //CartDtoMulti cartDtoMulti = CartDtoMulti.toDtoMulti(carts);
       return cartDtoSingles;

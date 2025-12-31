@@ -42,29 +42,24 @@ export const getProductCartQuantity = (cartItems, product, color, size) => {
       (single.selectedProductSize ? single.selectedProductSize === size : true)
   );
   if (cartItems.length >= 1 && productInCart) {
-    /*
     if (product.variation) {
+const cartItem = cartItems.find(single =>
+      single.id === product.id &&
+      single.selectedProductColor === color &&  
+      single.selectedProductSize === size
+    );
+console.log("cartItem :::::: ", cartItem);
+      return null;
+      /*
       return cartItems.find(
         single =>
           single.id === product.id &&
           single.selectedProductColor === color &&
           single.selectedProductSize === size
       ).quantity;
+      */
     } else {
-      return cartItems.find(single => product.id === single.id).quantity;
-    }
-  } else {
-    return 0;
-  }
-    */
-    if (product.variation) {
-      return cartItems.find(
-        single =>
-          single.id === product.id &&
-          single.selectedProductColor === color &&
-          single.selectedProductSize === size
-      ).quantity;
-    } else {
+      alert("product.id   ::::: " +  product.id + "  :: " + productInCart.quantity);
       return cartItems.find(single => product.id === single.id).quantity;
     }
   } else {

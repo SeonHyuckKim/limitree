@@ -23,14 +23,15 @@ export const useCart = () =>{
         console.log("asdasdasdasdsad",responseJsonObject.data);
         const normalized = data.map(item => ({
         cartItemId: item.cartItemId,
-        quantity: item.quantity,
+        //quantity: item.quantity,
+        quantity: item.quantity ?? item.product.quantity,
         id: item.product.id,
         userId: item.userId,
         image:item.product.image,
         price:item.product.price,
         name:item.product.name
       }));
-      
+      console.log("#########normalized",normalized);
       setCartItems(normalized);
     }
   };
@@ -47,64 +48,36 @@ export const useCart = () =>{
       return;
     }
     let cartItemId = null;
+    /*
+
     const exist = cartItems.find(
       (item) =>
         item.id === product.id  
     );
-    if (exist) {
-      //START 기존 항목 수량 변경
-      for (let i = 0; i < cartItems.length; i++) {
-        if (cartItems[i].id === product.id) {
-          const sendData = {
-            ...cartItems[i], // 기존 상태
+    */
 
-            quantity: (cartItems[i].quantity ?? 0) + 1,
-            cartItemId: cartItems[i].cartItemId,
-            userId,
-            id : product.id
-          }
-          cartItemId = cartItems[i].cartItemId;
-          product.quantity = sendData.quantity;
-          console.log("헤이 sendData :: ", sendData);
-          const responseJsonObject = await cartApi.cartModifyCartItem(sendData);
-          break          
-        }
-      }
-      //END 기존 항목 수량 변경  
-    }
-    else{
-      //START 신규 등록
-      const sendData = {
-          ...product, // 기존 상태
-          id: product.id,
-          userId,
-          quantity: product.quantity ?? 1
-      }; 
-      console.log("헤이 sendData :: ", sendData);
-      const responseJsonObject = await cartApi.cartWriteAction(sendData);
-      cartItemId = responseJsonObject.data;
-      product.cartItemId = cartItemId;
-      //END 신규 등록      
-    }
 
 
     const addQty = product.quantity ?? 1; 
     setCartItems((prev) => {
      
       const exist = prev.find(
+        /*
         (item) =>
           item.id === product.id 
-        /*
+        */
+ 
         (item) =>
           item.id === product.id &&
           (item.selectedProductColor ?? null) === (product.selectedProductColor ?? null) &&
           (item.selectedProductSize ?? null) === (product.selectedProductSize ?? null)
-          */
+
       );
       if (exist) {
         cogoToast.info('Product already in cart', { position: 'bottom-left' });
         return prev.map((item) =>
-          item.cartItemId === exist.cartItemId ? { ...item, quantity: item.quantity + 1 } : item
+          //item.cartItemId === exist.cartItemId ? { ...item, quantity: item.quantity + 1 } : item
+        item.cartItemId === exist.cartItemId ? { ...item, quantity: item.quantity} : item
         );
       }
 
@@ -119,6 +92,59 @@ export const useCart = () =>{
         },
       ];
     });
+
+
+    const exist = cartItems.find(
+      (item) =>
+        item.id === product.id &&
+        (item.selectedProductColor ?? null) === (product.selectedProductColor ?? null) &&
+        (item.selectedProductSize ?? null) === (product.selectedProductSize ?? null)
+    );
+    if (exist) {
+      //START 기존 항목 수량 변경
+      for (let i = 0; i < cartItems.length; i++) {
+        if (cartItems[i].id === product.id && cartItems[i].selectedProductColor === product.selectedProductColor && cartItems[i].selectedProductSize === product.selectedProductSize) {
+
+          if(cartItems[i].quantity > 1){
+
+          }
+          const sendData = {
+            ...cartItems[i], // 기존 상태
+
+            quantity: (cartItems[i].quantity ?? 0) + 1,
+            cartItemId: cartItems[i].cartItemId,
+            userId,
+            id : product.id,  
+            selectedProductColor:cartItems[i].selectedProductColor,
+            selectedProductSize:cartItems[i].selectedProductSize                   
+          }
+          cartItemId = cartItems[i].cartItemId;
+
+          product.quantity = sendData.quantity;
+
+          console.log("기존 항목 수량 변경 sendData :: ", sendData);
+          const responseJsonObject = await cartApi.cartModifyCartItem(sendData);
+          break          
+        }
+      }
+      //END 기존 항목 수량 변경  
+    }
+    else{
+      //START 신규 등록
+      const sendData = {
+          ...product, // 기존 상태
+          id: product.id,
+          userId,
+          quantity: product.quantity ?? 1
+      }; 
+      console.log("신규 등록 sendData :: ", sendData);
+      const responseJsonObject = await cartApi.cartWriteAction(sendData);
+      cartItemId = responseJsonObject.data;
+      product.cartItemId = cartItemId;
+      //END 신규 등록      
+    }
+
+
   };
 
 
@@ -133,8 +159,8 @@ export const useCart = () =>{
           quantity: cartItems[i].quantity - 1 // 수량 감소
         };
         if(sendData.quantity <= 0){
-          //const responseJsonObject = await cartApi.cartDeleteCartItemId(cartItemId);
-          const responseJsonObject = await cartApi.cartModifyCartItem(sendData);
+          const responseJsonObject = await cartApi.cartDeleteCartItemId(cartItemId);
+          //const responseJsonObject = await cartApi.cartModifyCartItem(sendData);
           console.log("cartModifyCartItemId responseJsonObject :: ", responseJsonObject);
           return;
         }

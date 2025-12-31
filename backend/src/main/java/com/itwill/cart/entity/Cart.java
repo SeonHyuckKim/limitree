@@ -47,6 +47,8 @@ public class Cart {
     // quantity
     private Integer quantity;
 
+    private String selectedProductColor;
+    private String selectedProductSize;
 
     public static Cart toEntitySingle(CartDtoSingle cartDtoSingle) {
         return Cart.builder()
@@ -56,6 +58,8 @@ public class Cart {
                      .build())
                 .user(User.builder().userId(cartDtoSingle.getUserId()).build())
                 .quantity(cartDtoSingle.getQuantity())
+                .selectedProductColor(cartDtoSingle.getSelectedProductColor())
+                .selectedProductSize(cartDtoSingle.getSelectedProductSize())
                 .build();
     }      
 }
