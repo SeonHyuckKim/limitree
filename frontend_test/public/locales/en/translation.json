@@ -149,7 +149,7 @@
     "clearCart": "Clear Shopping Cart",
 
     "total": "Cart Total",
-    "totalProducts": "Total products",
+    "totalProducts": "Total Products",
     "grandTotal": "Grand Total",
     "checkout": "Proceed to Checkout",
 
@@ -161,20 +161,46 @@
     "title": "Checkout",
     "description": "Checkout page",
 
+    "billing_details": "Billing Details",
     "billingDetails": "Billing Details",
-    "firstName": "First Name",
-    "lastName": "Last Name",
-    "companyName": "Company Name",
+
+    "first_name": "First Name",
+    "last_name": "Last Name",
+    "company_name": "Company Name",
     "country": "Country",
-    "streetAddress": "Street Address",
+    "select_country": "Select a country",
+
+    "street_address": "Street Address",
+    "address_line_1": "House number and street name",
+    "address_line_2": "Apartment, suite, unit, etc. (optional)",
+
     "city": "Town / City",
-    "state": "State",
-    "zip": "Zip",
+    "state": "State / County",
+    "zip": "Postcode / ZIP",
+
     "phone": "Phone",
     "email": "Email Address",
 
-    "placeOrder": "Place Order",
-    "emptyCart": "No items found in cart",
-    "shopNow": "Shop Now"
+    "additional_info": "Additional Information",
+    "order_notes": "Order Notes",
+    "order_notes_placeholder": "Notes about your order, e.g. special instructions",
+
+    "your_order": "Your Order",
+    "product": "Product",
+    "total": "Total",
+
+    "shipping": "Shipping",
+    "free_shipping": "Free Shipping",
+
+    "bank_transfer": "Direct Bank Transfer",
+    "bank_transfer_desc": "Make your payment directly into our bank account.",
+
+    "cod": "Cash on Delivery",
+    "cod_desc": "Pay with cash upon delivery.",
+
+    "place_order": "Place Order",
+
+    "empty_cart": "No items found in cart",
+    "shop_now": "Shop Now"
   }
 }
