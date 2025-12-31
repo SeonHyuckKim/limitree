@@ -9,6 +9,8 @@ import java.util.stream.Collectors;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.itwill.cart.entity.Cart;
 import com.itwill.product.dto.ProductDto;
+import com.itwill.product.dto.Size;
+import com.itwill.product.dto.Variation;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -18,6 +20,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
+import jakarta.validation.constraints.Min;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -95,6 +98,44 @@ public class Product {
                          .build();
                          
     }
+    public void update(ProductDto dto){
+        if (dto.getName() != null) this.name = dto.getName();
+        if (dto.getPrice() != null) this.price = dto.getPrice();
+        if (dto.getDiscount() != null) this.discount = dto.getDiscount();
+        if (dto.getOfferEnd() != null) this.offerEnd = dto.getOfferEnd();
+        if (dto.getIsNew() != null) this.isNew = dto.getIsNew();
+        if (dto.getStock() != null) this.stock = dto.getStock();
+        if (dto.getCategory() != null) this.category = String.join(",", dto.getCategory());
+        if (dto.getTag() != null) this.tag = String.join(",", dto.getTag());
+        if (dto.getImage() != null) this.image = String.join(",", dto.getImage());
+        if (dto.getShortDescription() != null) this.shortDescription = dto.getShortDescription();
+        if (dto.getFullDescription() != null) this.fullDescription = dto.getFullDescription();
+        if (dto.getVariation() !=null) {
+            this.productVariations.clear(); // 기존 variation 전체 삭제
+            for (Variation varDto : dto.getVariation()) {
+                ProductVariation pv =varDto.toEntity();
+                pv.setId(null); // 새 엔티티 만들기
+                pv.setProduct(this); // 양방향 연관관계 설정 
+
+                if (pv.getProductVariationSizes() ==null) {
+                    pv.setProductVariationSizes(new ArrayList<>());
+                }
+                if (varDto.getSize()!=null) {
+                    
+                    for (Size sizeDto : varDto.getSize()) {
+                        ProductVariationSize pvs = sizeDto.toEntity();
+                        pvs.setId(null);
+                        pvs.setProductVariation(pv); // 양방향 연관관계 설정
+                        pv.getProductVariationSizes().add(pvs);
+                    }
+                }
+                this.productVariations.add(pv);
+            }
+        }
+
+    }   
+
+
 
 
 

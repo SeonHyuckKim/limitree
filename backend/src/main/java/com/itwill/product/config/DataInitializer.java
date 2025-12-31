@@ -555,6 +555,39 @@ public class DataInitializer implements ApplicationRunner{
         pv10_2.setProductVariationSizes(Arrays.asList(pvs10_3, pvs10_4));
         product10.setProductVariations(Arrays.asList(pv10_1, pv10_2));
 
+
+        // Product 11: 레더 벨트 (단품)
+        Product product11 = Product.builder()
+        .sku("BLT-BK-011")
+        .name("프리미엄 레더 벨트")
+        .price(new BigDecimal("39000"))
+        .discount(0)
+        .isNew(false)
+        .rating(5)
+        .saleCount(280)
+        .category("잡화,벨트")
+        .tag("베스트셀러,가죽,기본템")
+        .stock(200)
+        .image("/assets/img/product/fashion/1.jpg")
+        .shortDescription("고급 천연 가죽 벨트")
+        .fullDescription("100% 천연 가죽으로 제작된 프리미엄 벨트입니다. 클래식한 디자인으로 다양한 스타일에 활용 가능합니다.")
+        .build();
+
+        ProductVariation pv11 = ProductVariation.builder()
+        .product(product11)
+        .color("black")
+        .image("/assets/img/product/fashion/1.jpg")
+        .build();
+
+ProductVariationSize pvs11 = ProductVariationSize.builder()
+        .productVariation(pv11)
+        .name("FREE")
+        .stock(200)
+        .build();
+
+pv11.setProductVariationSizes(Arrays.asList(pvs11));
+product11.setProductVariations(Arrays.asList(pv11));
+
         // DB에 저장 (CascadeType.ALL로 설정되어 있어 연관된 엔티티들도 함께 저장됨)
         productRepository.save(product1);
         productRepository.save(product2);
@@ -566,7 +599,8 @@ public class DataInitializer implements ApplicationRunner{
         productRepository.save(product8);
         productRepository.save(product9);
         productRepository.save(product10);
+        productRepository.save(product11);
 
-        System.out.println("========== 10개의 샘플 상품 데이터가 저장되었습니다 ==========");
+        System.out.println("========== 11개의 샘플 상품 데이터가 저장되었습니다 ==========");
     }
 }
