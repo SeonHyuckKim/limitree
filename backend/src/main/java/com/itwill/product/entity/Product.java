@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.itwill.cart.entity.Cart;
+import com.itwill.compare.entity.Compare;
 import com.itwill.product.dto.ProductDto;
 import com.itwill.product.dto.Size;
 import com.itwill.product.dto.Variation;
@@ -74,6 +75,11 @@ public class Product {
     @OneToMany(mappedBy = "product")
     @JsonIgnore
     private List<Cart> cart = new ArrayList<>();    
+
+    //Compare 조인 걸음 
+    @OneToMany(mappedBy = "product")
+    @JsonIgnore
+    private List<Compare> compare = new ArrayList<>();
 
     public ProductDto toDto(){
         return ProductDto.builder()

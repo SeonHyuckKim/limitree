@@ -3,7 +3,9 @@ package com.itwill.user.entity;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.itwill.cart.entity.Cart;
+import com.itwill.compare.entity.Compare;
 import com.itwill.user.dto.UserDto;
 
 import jakarta.persistence.Column;
@@ -33,6 +35,11 @@ public class User {
 	private String name;
 	@Column(unique = true)
 	private String email;
+
+	// Compare와 조인 
+	@OneToMany(mappedBy = "user")
+	@JsonIgnore
+	private List<Compare> compare = new ArrayList<>();
 
     @OneToMany(mappedBy = "user")
     private List<Cart> carts = new ArrayList<>();
