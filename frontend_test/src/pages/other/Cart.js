@@ -136,7 +136,7 @@ const Cart = () => {
                                     />
                                     <button
                                       className="inc qtybutton"
-                                      onClick={() => addToCartHandler(cartItem)}
+                                       onClick={() => addToCartHandler({ ...cartItem, quantity: 1 })}
                                     >
                                       +
                                     </button>
