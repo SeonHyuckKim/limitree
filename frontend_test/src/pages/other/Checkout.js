@@ -196,7 +196,7 @@ const handlePostcode = () => {
                     <h3>{t('checkout.billing_details')}</h3>
 
                     <div className="row">
-                      <div className="col-lg-6 col-md-6">
+                      <div className="col-lg-12 col-md-6">
                         <div className="billing-info mb-20">
                           <label>{t('checkout.first_name')} *</label>
                           <input
@@ -208,46 +208,18 @@ const handlePostcode = () => {
                           />
                         </div>
                       </div>
-
-                      <div className="col-lg-6 col-md-6">
+                      
+                      <div className="col-lg-12">
                         <div className="billing-info mb-20">
-                          <label>{t('checkout.last_name')} *</label>
+                          <label>{t('checkout.zip')} *</label>
                           <input
                             type="text"
-                            name="lastName"
-                            value={billingInfo.lastName}
+                            name="zip"
+                            value={billingInfo.zip}
                             onChange={handleInputChange}
+                            onClick={handlePostcode}
                             required
                           />
-                        </div>
-                      </div>
-
-                      <div className="col-lg-12">
-                        <div className="billing-info mb-20">
-                          <label>{t('checkout.company_name')}</label>
-                          <input
-                            type="text"
-                            name="companyName"
-                            value={billingInfo.companyName}
-                            onChange={handleInputChange}
-                          />
-                        </div>
-                      </div>
-
-                      <div className="col-lg-12">
-                        <div className="billing-select mb-20">
-                          <label>{t('checkout.country')}</label>
-                          <select
-                            name="country"
-                            value={billingInfo.country}
-                            onChange={handleInputChange}
-                          >
-                            <option value="">{t('checkout.select_country')}</option>
-                            <option value="Bangladesh">Bangladesh</option>
-                            <option value="Albania">Albania</option>
-                            <option value="Belgium">Belgium</option>
-                            <option value="Korea">Korea</option>
-                          </select>
                         </div>
                       </div>
 
@@ -273,44 +245,7 @@ const handlePostcode = () => {
                         </div>
                       </div>
 
-                      <div className="col-lg-12">
-                        <div className="billing-info mb-20">
-                          <label>{t('checkout.city')} *</label>
-                          <input
-                            type="text"
-                            name="city"
-                            value={billingInfo.city}
-                            onChange={handleInputChange}
-                            required
-                          />
-                        </div>
-                      </div>
 
-                      <div className="col-lg-6 col-md-6">
-                        <div className="billing-info mb-20">
-                          <label>{t('checkout.state')}</label>
-                          <input
-                            type="text"
-                            name="state"
-                            value={billingInfo.state}
-                            onChange={handleInputChange}
-                          />
-                        </div>
-                      </div>
-
-                      <div className="col-lg-6 col-md-6">
-                        <div className="billing-info mb-20">
-                          <label>{t('checkout.zip')} *</label>
-                          <input
-                            type="text"
-                            name="zip"
-                            value={billingInfo.zip}
-                            onChange={handleInputChange}
-                            onClick={handlePostcode}
-                            required
-                          />
-                        </div>
-                      </div>
 
                       <div className="col-lg-6 col-md-6">
                         <div className="billing-info mb-20">
@@ -424,40 +359,6 @@ const handlePostcode = () => {
                     </div>
 
                     <div className="payment-method">
-                      <div className="payment-accordion element-mrg">
-                        <div className="panel-group" id="accordion">
-                          <div className="panel panel-default">
-                            <div className="panel-heading">
-                              <h4 className="panel-title">
-                                <a className="collapsed" data-bs-toggle="collapse" href="#method1">
-                                  {t('checkout.bank_transfer')}
-                                </a>
-                              </h4>
-                            </div>
-                            <div id="method1" className="panel-collapse collapse">
-                              <div className="panel-body">
-                                <p>{t('checkout.bank_transfer_desc')}</p>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="panel panel-default">
-                            <div className="panel-heading">
-                              <h4 className="panel-title">
-                                <a className="collapsed" data-bs-toggle="collapse" href="#method2">
-                                  {t('checkout.cod')}
-                                </a>
-                              </h4>
-                            </div>
-                            <div id="method2" className="panel-collapse collapse">
-                              <div className="panel-body">
-                                <p>{t('checkout.cod_desc')}</p>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
                       <div className="place-order mt-25">
                         <button className="btn-hover" type="button" onClick={placeOrderHandler}>
                           {t('checkout.place_order')}
