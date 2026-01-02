@@ -69,7 +69,7 @@ public class CompareService {
     */
    public List<CompareDto> getCompareListByUserId(String userId)throws Exception{
         
-        User user = userRepository.findById(userId).orElseThrow(()->new RuntimeException(userId+"회원 정보는 존재하지 않습니다."));
+        User user = userRepository.findById(userId).orElseThrow(()->new RuntimeException(userId+"라는 회원 정보는 존재하지 않습니다."));
         List<Compare> compareList = compareRepository.findByUserUserId(user.getUserId());
 
         return compareList.stream()
@@ -89,6 +89,7 @@ public class CompareService {
     비교 목록에서 단일 상품 삭제
    */
   public int deleteFromCompare(String compareItemId) throws Exception{
+    
     try{
         compareRepository.deleteById(compareItemId);
         return 1;
@@ -102,6 +103,7 @@ public class CompareService {
     사용자의 비교 목록 전체 삭제
   */
  public int deleteAllByUserId(String userId)throws Exception{
+    userRepository.findById(userId).orElseThrow(()->new RuntimeException("존재하지 않는 회원입니다."));
     try{
         compareRepository.deleteAllByUserUserId(userId);
         return 1;
@@ -122,6 +124,7 @@ public class CompareService {
     비교목록 개수 조회
  */
  public int getCompareCount(String userId) throws Exception{
+    userRepository.findById(userId).orElseThrow(()->new RuntimeException("존재하지 않는 회원입니다."));
     return compareRepository.countByUserUserId(userId);
  }
 
