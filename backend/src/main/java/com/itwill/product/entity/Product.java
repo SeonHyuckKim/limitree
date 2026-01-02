@@ -12,6 +12,7 @@ import com.itwill.compare.entity.Compare;
 import com.itwill.product.dto.ProductDto;
 import com.itwill.product.dto.Size;
 import com.itwill.product.dto.Variation;
+import com.itwill.wishlist.entity.Wishlist;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -75,6 +76,11 @@ public class Product {
     @OneToMany(mappedBy = "product")
     @JsonIgnore
     private List<Cart> cart = new ArrayList<>();    
+
+   //Wishlist와 조인 걸음
+    @OneToMany(mappedBy = "product")
+    @JsonIgnore
+    private List<Wishlist> wishlist = new ArrayList<>();   
 
     //Compare 조인 걸음 
     @OneToMany(mappedBy = "product")

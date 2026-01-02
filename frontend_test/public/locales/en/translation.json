@@ -19,7 +19,12 @@
     "blogStandard": "Blog Standard",
     "blogNoSidebar": "Blog No Sidebar",
     "blogRightSidebar": "Blog Right Sidebar",
-    "blogDetailsStandard": "Blog Details"
+    "blogDetailsStandard": "Blog Details",
+
+    "clothes": "Clothes",
+    "livingroom": "Livingroom",
+    "kitchen": "Kitchen",
+    "bottoms": "Bottoms"
   },
 
   "home": {
