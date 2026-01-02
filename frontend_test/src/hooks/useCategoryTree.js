@@ -9,7 +9,7 @@ const useCategoryTree = () => {
   useEffect(() => {
     let isMounted = true;
 
-    const CategoryTree = async () => {
+    const fetchCategoryTree = async () => {
       try {
         setLoading(true);
         setError(null);
@@ -30,7 +30,7 @@ const useCategoryTree = () => {
       }
     };
 
-    CategoryTree();
+    fetchCategoryTree();
 
     return () => {
       isMounted = false;
