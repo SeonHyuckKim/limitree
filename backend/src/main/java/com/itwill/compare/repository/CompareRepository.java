@@ -17,7 +17,7 @@ public interface CompareRepository extends JpaRepository<Compare,String> {
 
     //userId로 모든 비교 목록 삭제
     @Transactional
-    void deleteByUserUserId(String userId);
+    void deleteAllByUserUserId(String userId);
 
     //userId 와 productId로 존재 여부 확인
     boolean existsByUserUserIdAndProductId(String userId,Long productId);
