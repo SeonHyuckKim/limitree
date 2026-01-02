@@ -67,10 +67,10 @@ public class Order {
     @Column(name = "total_amount", precision = 10, scale = 2)
     private BigDecimal totalAmount;
 
-   /*  // OrderItem과의 관계 (상품 목록)
+    // OrderItem과의 관계 (상품 목록)
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderItem> orderItems = new ArrayList<>();
- */
+
     // 자동 초기화
     @PrePersist
     public void prePersist() {
@@ -82,7 +82,7 @@ public class Order {
         }
     }
 
-   /*  // OrderItem 추가
+    // OrderItem 추가
     public void addOrderItem(OrderItem orderItem) {
         this.orderItems.add(orderItem);
         orderItem.setOrder(this);
@@ -93,5 +93,5 @@ public class Order {
         this.totalAmount = orderItems.stream()
             .map(item -> item.getPrice().multiply(new BigDecimal(item.getQuantity())))
             .reduce(BigDecimal.ZERO, BigDecimal::add);
-    } */
+    }
 }
