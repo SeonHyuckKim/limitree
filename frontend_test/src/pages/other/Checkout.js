@@ -94,12 +94,12 @@ const handlePostcode = () => {
   const validateForm = () => {
     const requiredFields = [
       { field: 'firstName', label: '이름' },
-      { field: 'lastName', label: '성' },
+      //{ field: 'lastName', label: '성' },
       { field: 'streetAddress', label: '주소' },
-      { field: 'city', label: '도시' },
+      //{ field: 'city', label: '도시' },
       { field: 'zip', label: '우편번호' },
       { field: 'phone', label: '전화번호' },
-      { field: 'email', label: '이메일' },
+      //{ field: 'email', label: '이메일' },
     ];
 
     for (let { field, label } of requiredFields) {
@@ -108,13 +108,13 @@ const handlePostcode = () => {
         return false;
       }
     }
-
+/* 
     // 이메일 형식 검증
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(billingInfo.email)) {
       cogoToast.error('올바른 이메일 형식을 입력해주세요', { position: 'bottom-left' });
       return false;
-    }
+    } */
 
     return true;
   };
