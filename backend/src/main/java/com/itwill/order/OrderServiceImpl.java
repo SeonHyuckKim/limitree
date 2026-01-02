@@ -10,28 +10,22 @@ import com.itwill.order.dto.OrderDto;
 import com.itwill.order.dto.OrderItemDto;
 import com.itwill.order.entity.Order;
 import com.itwill.order.entity.OrderItem;
-import com.itwill.order.repository.OrderItemRepository;
 import com.itwill.order.repository.OrderRepository;
 import com.itwill.product.entity.Product;
 import com.itwill.product.repository.ProductRepository;
 
 import jakarta.transaction.Transactional;
-import lombok.Builder;
 
 /**
  * OrderServiceImpl - 주문 서비스 구현체
  *
  * CartServiceImpl 패턴 따름
  */
-@Builder
 @Service
 public class OrderServiceImpl implements OrderService {
 
     @Autowired
     private OrderRepository orderRepository;
-
-    @Autowired
-    private OrderItemRepository orderItemRepository;
 
     @Autowired
     private ProductRepository productRepository;

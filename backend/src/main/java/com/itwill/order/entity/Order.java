@@ -69,6 +69,7 @@ public class Order {
 
     // OrderItem과의 관계 (상품 목록)
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
     private List<OrderItem> orderItems = new ArrayList<>();
 
     // 자동 초기화
