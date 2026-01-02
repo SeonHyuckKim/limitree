@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.itwill.cart.entity.Cart;
 import com.itwill.compare.entity.Compare;
 import com.itwill.user.dto.UserDto;
+import com.itwill.wishlist.entity.Wishlist;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -41,9 +42,14 @@ public class User {
 	@JsonIgnore
 	private List<Compare> compare = new ArrayList<>();
 
+	// 카트와 조인
     @OneToMany(mappedBy = "user")
     private List<Cart> carts = new ArrayList<>();
 	
+	// 카트와 조인
+    @OneToMany(mappedBy = "user")
+    private List<Wishlist> wishlists = new ArrayList<>();
+
 	public static User toEntity(UserDto userDto) {
 		return User.builder()
 				.userId(userDto.getUserId())
