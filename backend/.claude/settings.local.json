@@ -1,7 +1,11 @@
 {
   "permissions": {
     "allow": [
-      "Bash(git pull:*)"
+      "Bash(git pull:*)",
+      "Bash(./gradlew build:*)",
+      "Bash(java -version:*)",
+      "Bash(where:*)",
+      "Bash(./gradlew clean build:*)"
     ]
   }
 }
