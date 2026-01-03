@@ -3,36 +3,30 @@ package com.itwill.user.entity;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.itwill.cart.entity.Cart;
+import com.itwill.compare.entity.Compare;
 import com.itwill.user.dto.UserDto;
+import com.itwill.wishlist.entity.Wishlist;
 
-import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
-import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.ToString;
-
-/*
- *  사용자관리를 위하여 필요한 도메인클래스(VO,DTO)
- *  USERINFO 테이블의 각컬럼에해당하는 멤버를 가지고있다
- */
 
 @Getter
 @Setter
 @AllArgsConstructor
 @Builder
 @NoArgsConstructor
-@ToString
 @Entity(name = "userinfo")
+@Table(name = "userinfo")
 public class User {
 
 	@Id
@@ -43,23 +37,18 @@ public class User {
 	@Column(unique = true)
 	private String email;
 
-	private boolean social;
+	// Compare와 조인 
+	@OneToMany(mappedBy = "user")
+	@JsonIgnore
+	private List<Compare> compare = new ArrayList<>();
 
-	@ElementCollection(fetch = FetchType.EAGER)
-	@CollectionTable(name = "USERINFO_ROLES", joinColumns = @JoinColumn(name = "USERID"))
-	@Column(name = "ROLES")
-	@Builder.Default
-	private List<UserRole> roles = new ArrayList<>();
-
-
+	// 카트와 조인
     @OneToMany(mappedBy = "user")
-    @Builder.Default
-    private List<Cart> cart = new ArrayList<Cart>();
-
-
-	public void addRole(UserRole userRole) {
-		roles.add(userRole);
-	}
+    private List<Cart> carts = new ArrayList<>();
+	
+	// 카트와 조인
+    @OneToMany(mappedBy = "user")
+    private List<Wishlist> wishlists = new ArrayList<>();
 
 	public static User toEntity(UserDto userDto) {
 		return User.builder()
@@ -67,8 +56,18 @@ public class User {
 				.password(userDto.getPassword())
 				.name(userDto.getName())
 				.email(userDto.getEmail())
-				.social(userDto.isSocial())
-				.roles(userDto.getRoles())
 				.build();
 	}
+
+	/*
+	 * 패쓰워드 일치여부 검사
+	 */
+	public boolean isMatchPassword(String password) {
+		boolean isMatch = false;
+		if (this.password.equals(password)) {
+			isMatch = true;
+		}
+		return isMatch;
+	}
+
 }

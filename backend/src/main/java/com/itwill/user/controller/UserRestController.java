@@ -1,19 +1,10 @@
 package com.itwill.user.controller;
 
-import java.nio.charset.Charset;
-import java.security.Principal;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.AccessDeniedException;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContext;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,195 +17,179 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.itwill.user.UserService;
+import com.itwill.user.controller.interceptor.LoginCheck;
 import com.itwill.user.dto.UserDto;
 import com.itwill.user.exception.ExistedUserException;
-import com.itwill.user.security.SecurityUser;
-
+import com.itwill.user.exception.PasswordMismatchException;
+import com.itwill.user.exception.UnauthorizedUserException;
+import com.itwill.user.exception.UserNotFoundException;
+import com.itwill.user.repository.UserRepository;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.servlet.http.HttpSession;
 
 /*
-POST 	/user/login 		- create  user 
-GET 	/user/login 		- check  user 
-GET   	/user/logout		- logout user 
-POST 	/user 				- create user 
-PUT 	/user/{id} 			- modify user by {id}
-GET 	/user/{id} 			- GETs the details of the user with {id}
-GET 	/user/social/{email}- GETs the details of the social user with {email}
-GET 	/user 			    - GETs the list of the user
-DELETE 	/user/{id} 			- Delete the user with id 
+POST 	/user/login 			- 로그인
+GET 	/user 			        - 회원리스트 
+GET 	/user/login 			- 로그인체크 
+GET   	/user/logout			- 로그아웃
+POST 	/user 					- 회원가입
+PUT 	/user/{userId} 			- 회원수정
+GET 	/user/{userId} 			- 회원정보보기
+DELETE 	/user/{userId} 			- Delete the user with {userId} 
 */
+@CrossOrigin(
+    origins = "http://localhost:3000",
+    allowCredentials = "true"
+)
 
 @RestController
 @RequestMapping("/user")
 public class UserRestController {
-	@Autowired
-	private UserService userService;
-
-	@Operation(summary = "SecurityContext")
-	@SecurityRequirement(name = "BearerAuth")
-	@GetMapping("/context")
-	public SecurityContext context()
-			throws ExistedUserException, Exception {
-
-		return SecurityContextHolder.getContext();
+	private final UserService userService;
+	
+	public UserRestController(UserService userService){
+		this.userService=userService;
 	}
+
 
 	@Operation(summary = "회원가입")
 	@PostMapping
 	public ResponseEntity<Response> user_write_action(@RequestBody UserDto userDto)
 			throws ExistedUserException, Exception {
-		System.out.println(">>>>>>>>" + userDto);
 		userService.create(userDto);
 		Response response = new Response();
 		response.setStatus(ResponseStatusCode.CREATED_USER);
-		response.setMessage(ResponseMessage.CREATED_USER);
+		response.setMessage(ResponseMessage.CREATED_USER);	
 		response.setData(userDto);
 
-		HttpHeaders httpHeaders = new HttpHeaders();
-		httpHeaders.setContentType(new MediaType(MediaType.APPLICATION_JSON, Charset.forName("UTF-8")));
-
-		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, httpHeaders,
-				HttpStatus.CREATED);
-		return responseEntity;
+		return ResponseEntity.status(HttpStatus.CREATED).body(response);
 	}
 
-	@Operation(summary = "회원로그인(스프링폼로그인)")
-	@PostMapping(value = "/login", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
-	public void springformLogin(
-			@RequestParam(name = "userId") String userId,
-			@RequestParam(name = "password") String password) {
+	@Operation(summary = "회원로그인")
+	@PostMapping("/login")
+	public ResponseEntity<Response> user_login_action(
+			@RequestParam(name = "userId") String userId, 
+			@RequestParam(name = "password") String password,
+			HttpSession session)
+			throws UserNotFoundException,PasswordMismatchException,Exception {
+		
+		userService.login(userId, password);
+		session.setAttribute("sUserId", userId);
+		UserDto loginUser=userService.findUser(userId);
+				
+		Response response = new Response();
+		response.setStatus(ResponseStatusCode.LOGIN_SUCCESS);
+		response.setMessage(ResponseMessage.LOGIN_SUCCESS);
+		response.setData(loginUser);
+		return ResponseEntity.status(HttpStatus.OK).body(response);
 	}
 
 	@Operation(summary = "회원로그아웃")
-	@SecurityRequirement(name = "BearerAuth")
-	@PreAuthorize("hasAnyRole('ROLE_USER')") // 권한 설정
+	@LoginCheck
 	@GetMapping("/logout")
 	public ResponseEntity<Response> user_logout_action(HttpSession session) throws Exception {
+		
 		session.invalidate();
+
 		Response response = new Response();
 		response.setStatus(ResponseStatusCode.LOGOUT_USER);
 		response.setMessage(ResponseMessage.LOGOUT_USER);
-		HttpHeaders httpHeaders = new HttpHeaders();
-		httpHeaders.setContentType(new MediaType(MediaType.APPLICATION_JSON, Charset.forName("UTF-8")));
-		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, httpHeaders, HttpStatus.OK);
-		return responseEntity;
+
+		
+		return ResponseEntity.ok().body(response);
 	}
 
 	@Operation(summary = "회원정보보기")
-	@SecurityRequirement(name = "BearerAuth")
-	
+	@LoginCheck
 	@GetMapping("/{userId}")
-	@PreAuthorize("hasAnyRole('ROLE_USER')")
-	public ResponseEntity<Response> user_view(
-			@PathVariable("userId") String userId)
-			throws Exception {
-		if(!userId.equals(SecurityContextHolder.getContext().getAuthentication().getName())){
-			throw new AccessDeniedException("접근 권한 없음");
-		}
-
-		UserDto loginUserDto = userService.findUser(userId);
-
+	public ResponseEntity<Response> user_view(@PathVariable("userId") String userId, HttpSession session)
+			throws Exception, UnauthorizedUserException {
+		/*********************세션아이디얻기******************/		
+		String sUserId = (String)session.getAttribute("sUserId");
+		/*****************************************************/			
+		UserDto loginUser=userService.findUser(sUserId);
+		
 		Response response = new Response();
 		response.setStatus(ResponseStatusCode.READ_USER);
 		response.setMessage(ResponseMessage.READ_USER);
-		response.setData(loginUserDto);
+		response.setData(loginUser);
 
-		HttpHeaders httpHeaders = new HttpHeaders();
-		httpHeaders.setContentType(new MediaType(MediaType.APPLICATION_JSON, Charset.forName("UTF-8")));
-		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, httpHeaders, HttpStatus.OK);
+		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, HttpStatus.OK);
+		return responseEntity;
+	}
+	@Operation(summary = "회원리스트")
+	@LoginCheck
+	@GetMapping
+	public ResponseEntity<Response> user_list( HttpSession session)
+			throws Exception, UnauthorizedUserException {
+	
+		List<UserDto> userDtoList=userService.findUserList();
+		
+		Response response = new Response();
+		response.setStatus(ResponseStatusCode.READ_USER);
+		response.setMessage(ResponseMessage.READ_USER);
+		response.setData(userDtoList);
+		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, HttpStatus.OK);
 		return responseEntity;
 	}
 
 	@Operation(summary = "회원수정")
-	@SecurityRequirement(name = "BearerAuth")
-	@PreAuthorize("hasAnyRole('ROLE_USER')")
+	@LoginCheck
 	@PutMapping("/{userId}")
 	public ResponseEntity<Response> user_modify_action(@PathVariable("userId") String userId,
-			@RequestBody UserDto userDto)
+			@RequestBody UserDto userDto,
+			HttpSession session)
 			throws Exception {
-		if(!userId.equals(SecurityContextHolder.getContext().getAuthentication().getName())){
-			throw new AccessDeniedException("접근 권한 없음");
-		}		
-
+				
 		userDto.setUserId(userId);
 		userService.update(userDto);
+		
 		Response response = new Response();
 		response.setStatus(ResponseStatusCode.UPDATE_USER);
 		response.setMessage(ResponseMessage.UPDATE_USER);
 		response.setData(userDto);
-
-		HttpHeaders httpHeaders = new HttpHeaders();
-		httpHeaders.setContentType(new MediaType(MediaType.APPLICATION_JSON, Charset.forName("UTF-8")));
-		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, httpHeaders, HttpStatus.OK);
-		return responseEntity;
+		return ResponseEntity.ok().body(response);
 	}
 
 	@Operation(summary = "회원탈퇴")
-	@SecurityRequirement(name = "BearerAuth")
-	@PreAuthorize("hasAnyRole('ROLE_USER')")
+	@LoginCheck
 	@DeleteMapping("/{userId}")
-	public ResponseEntity<Response> user_remove_action(@PathVariable("userId") String userId)
+	public ResponseEntity<Response> user_remove_action(@PathVariable("userId") String userId, 
+	        											HttpSession session)
 			throws Exception {
-		if(!userId.equals(SecurityContextHolder.getContext().getAuthentication().getName())){
-			throw new AccessDeniedException("접근 권한 없음");
-		}	
-		userService.remove(userId);
+		/*********************세션아이디얻기******************/		
+		String sUserId = (String)session.getAttribute("sUserId");
+		/*****************************************************/							
+		userService.remove(sUserId);
+		session.invalidate();
+		
 		Response response = new Response();
 		response.setStatus(ResponseStatusCode.DELETE_USER);
 		response.setMessage(ResponseMessage.DELETE_USER);
-
-		HttpHeaders httpHeaders = new HttpHeaders();
-		httpHeaders.setContentType(new MediaType(MediaType.APPLICATION_JSON, Charset.forName("UTF-8")));
-		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, httpHeaders, HttpStatus.OK);
-		return responseEntity;
+		response.setData(userId);
+		return ResponseEntity.ok().body(response);
 	}
 
-	@Operation(summary = "회원리스트")
-	@SecurityRequirement(name = "BearerAuth")
-	@PreAuthorize("hasAnyRole('ROLE_ADMIN')") // 권한 설정
-	@GetMapping
-	public ResponseEntity<Response> user_list() throws Exception {
-		List<UserDto> userList = userService.findUserList();
+	@Operation(summary = "회원로그인여부체크")
+	@GetMapping("/login")
+	public ResponseEntity<Response> user_login_check(HttpSession session)
+			throws Exception, UserNotFoundException {
+		String sUserId=(String)session.getAttribute("sUserId");
+		System.out.println(">>> 세션:"+sUserId);
 		Response response = new Response();
-		response.setStatus(ResponseStatusCode.READ_USERS);
-		response.setMessage(ResponseMessage.READ_USERS);
-		response.setData(userList);
-		HttpHeaders httpHeaders = new HttpHeaders();
-		httpHeaders.setContentType(new MediaType(MediaType.APPLICATION_JSON, Charset.forName("UTF-8")));
-		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, httpHeaders, HttpStatus.OK);
+		if(sUserId==null){
+			response.setStatus(ResponseStatusCode.LOGIN_CHECK_FAIL_USER);
+			response.setMessage(ResponseMessage.LOGIN_CHECK_FAIL_USER);
+		}else{
+			UserDto loginUserDto=userService.findUser(sUserId);
+			response.setStatus(ResponseStatusCode.LOGIN_CHECK_SUCCESS_USER);
+			response.setMessage(ResponseMessage.LOGIN_CHECK_SUCCESS_USER);
+			response.setData(loginUserDto);
+		}		
+
+		ResponseEntity<Response> responseEntity = 
+			new ResponseEntity<Response>(response, HttpStatus.OK);
 		return responseEntity;
 	}
 
-	@Operation(summary = "소셜회원정보보기")
-	@SecurityRequirement(name = "BearerAuth")
-	@PreAuthorize("hasAnyRole('ROLE_USER')") // 임시로 권한 설정
-	@GetMapping("/social/{email}")
-	public ResponseEntity<Response> user_view_email(
-			@PathVariable("email") String email,
-			Authentication authentication, Principal principal)
-			throws Exception {
-
-		if (!email.equals(((SecurityUser) SecurityContextHolder.getContext().getAuthentication().getPrincipal())
-				.getEmail())) {
-			throw new AccessDeniedException("접근 권한 없음");
-			// throw new UnauthorizedUserException("접근 권한 없음");
-			// throw new AuthorizationDeniedException("접근 권한 없음");
-		}
-
-		UserDto loginUserDto = userService.findUserByEmail(email);
-		System.out.println(">>>" + authentication.getName());
-		System.out.println(">>>" + authentication.getAuthorities());
-		System.out.println(">>>" + authentication.getPrincipal());
-		Response response = new Response();
-		response.setStatus(ResponseStatusCode.READ_USER);
-		response.setMessage(ResponseMessage.READ_USER);
-		response.setData(loginUserDto);
-
-		HttpHeaders httpHeaders = new HttpHeaders();
-		httpHeaders.setContentType(new MediaType(MediaType.APPLICATION_JSON, Charset.forName("UTF-8")));
-		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, httpHeaders, HttpStatus.OK);
-		return responseEntity;
-	}
 }
