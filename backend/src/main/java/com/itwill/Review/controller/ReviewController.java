@@ -18,18 +18,16 @@ import java.util.Map;
 
 @RestController
 @RequiredArgsConstructor
-/* 
 @RequestMapping("/products/{productId}/reviews")
 @CrossOrigin(origins = {"http://localhost:3000",
                         "http://172.21.48.1:3000"
 },allowCredentials = "true")
-*/
 public class ReviewController {
 
     private final ReviewService reviewService;
 
-    	@Operation(summary = "리뷰 쓰기")
-	@PostMapping(value="/review")
+    @Operation(summary = "리뷰 쓰기")
+	@PostMapping
 	public ResponseEntity<Map<String, Object>> cart_write_action(@RequestBody ReviewDto reviewDto) throws Exception{
 		
 		System.out.println("############################# reviewDto.getCartItemId()    -- " + reviewDto.getContent());
@@ -50,7 +48,7 @@ public class ReviewController {
 				.body(resultMap);
 	}
 
-    @GetMapping(value="/products/{productId}/reviews")
+    @GetMapping
     public List<ReviewDto> reviews(@PathVariable Long productId) {
         return reviewService.getReviewsByProduct(productId);
     }
