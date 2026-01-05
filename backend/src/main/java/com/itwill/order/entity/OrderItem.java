@@ -44,7 +44,7 @@ public class OrderItem {
 
     // Product와의 관계 (Cart의 product 패턴)
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "productid", nullable = false)
+    @JoinColumn(name = "product_id", nullable = false)
     private Product product;
 
     // Cart 패턴 따라감
