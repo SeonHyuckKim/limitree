@@ -27,6 +27,30 @@
     "bottoms": "Bottoms"
   },
 
+  "sidebar": {
+    "categoriesTitle": "Categories",
+    "allCategories": "All Categories",
+    "noCategories": "No categories found"
+  },
+
+  "shopCategory": {
+    "CLOTHES": "Clothes",
+    "TOP": "Tops",
+    "TSHIRT": "T-Shirts",
+    "BOTTOM": "Bottoms",
+    "JEANS": "Jeans",
+    "KNIT": "Knitwear",
+    "HOOD": "Hoodies",
+    "SHIRT": "Shirts",
+    "JOGGER_PANTS": "Joggers",
+    "CARGO_PANTS": "Cargo Pants",
+    "OUTER": "Outerwear",
+    "PADDING": "Puffer Jackets",
+    "COAT": "Coats",
+    "ACCESSORIES": "Accessories",
+    "BELT": "Belts"
+  },
+
   "home": {
     "groupOne": "Home Group One",
     "groupTwo": "Home Group Two",

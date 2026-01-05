@@ -38,6 +38,30 @@
     "kitchencounter": "주방 카운터"
   },
 
+  "sidebar": {
+    "categoriesTitle": "카테고리",
+    "allCategories": "전체 카테고리",
+    "noCategories": "카테고리가 없습니다"
+  },
+
+  "shopCategory": {
+    "CLOTHES": "의류",
+    "TOP": "상의",
+    "TSHIRT": "티셔츠",
+    "BOTTOM": "하의",
+    "JEANS": "청바지",
+    "KNIT": "니트",
+    "HOOD": "후드",
+    "SHIRT": "셔츠",
+    "JOGGER_PANTS": "조거팬츠",
+    "CARGO_PANTS": "카고팬츠",
+    "OUTER": "아우터",
+    "PADDING": "패딩",
+    "COAT": "코트",
+    "ACCESSORIES": "잡화",
+    "BELT": "벨트"
+  },
+
   "home": {
     "groupOne": "홈 스타일 1",
     "groupTwo": "홈 스타일 2",
