@@ -45,6 +45,7 @@ public class Review {
                      .build())
                 .userId(reviewDto.getUserId())
                 .userName(reviewDto.getUserName())
+                .rating(reviewDto.getRating())
                 .content(reviewDto.getContent())
                 .createdAt(reviewDto.getCreatedAt())
                 .build();
