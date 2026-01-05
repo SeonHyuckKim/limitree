@@ -102,7 +102,7 @@ public class Product {
     private List<Compare> compare = new ArrayList<>();
 
 
-    // ✅ (추가) category 한글 -> "키"로 변환
+    // (추가) category 한글 -> "키"로 변환
     // 1안 시작 버전: DB는 한국어여도, 응답은 키로 내려가게 함
     private String categoryKoToKey(String ko) {
         if (ko == null) return null;
@@ -174,7 +174,7 @@ public class Product {
         if (dto.getIsNew() != null) this.isNew = dto.getIsNew();
         if (dto.getStock() != null) this.stock = dto.getStock();
 
-        // ⚠️ 여기(update)는 “저장” 로직이야.
+        // 여기(update)는 “저장” 로직이야.
         // 1안 정석은 DB에도 키를 저장하는 거지만,
         // 지금은 "응답만 키"로 바꾸는 단계이므로 우선 그대로 둬도 됨.
         if (dto.getCategory() != null) this.category = String.join(",", dto.getCategory());
