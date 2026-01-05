@@ -32,7 +32,7 @@ const ProductDescriptionTab = ({
     e.preventDefault();
 
   const newReview = {
-  reviewId: "",
+  reviewId: null,
   productId,
   userId: "guest",
   userName: "익명",
