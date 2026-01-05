@@ -6,5 +6,6 @@ import java.util.List;
 
 public interface ReviewService {
 
+    Long reviewCreate(ReviewDto reviewDto) throws Exception;
     List<ReviewDto> getReviewsByProduct(Long productId);
 }

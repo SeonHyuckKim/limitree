@@ -1,6 +1,11 @@
 package com.itwill.review.entity;
 
+import com.itwill.cart.dto.CartDtoSingle;
+import com.itwill.cart.entity.Cart;
 import com.itwill.product.entity.Product;
+import com.itwill.review.dto.ReviewDto;
+import com.itwill.user.entity.User;
+
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -31,4 +36,17 @@ public class Review {
     private String content;
 
     private LocalDate createdAt;
+
+    public static Review toEntity(ReviewDto reviewDto) {
+        return Review.builder()
+                .reviewId(reviewDto.getReviewId())
+                .product(Product.builder()
+                     .id(reviewDto.getProductId())
+                     .build())
+                .userId(reviewDto.getUserId())
+                .userName(reviewDto.getUserName())
+                .content(reviewDto.getContent())
+                .createdAt(reviewDto.getCreatedAt())
+                .build();
+    }  
 }

@@ -13,7 +13,10 @@ const ProductDescriptionTab = ({
     const productId = product?.id;
 
   // ⭐ 선택한 상품 id로 리뷰 조회
-  const { reviews: productReviews, addReview } = useReview(product.id);
+ // const { reviews: productReviews, addReview } = useReview(product.id);
+ // ⭐ 선택한 상품 id로 리뷰 조회
+const { reviews: productReviews, createReview } = useReview(product.id);
+
 
   const [rating, setRating] = useState(5);
   const [content, setContent] = useState("");
@@ -22,6 +25,7 @@ const ProductDescriptionTab = ({
   if (!productId) return null;
 
   // ⭐ 리뷰 등록
+  /*
   const handleSubmitReview = (e) => {
     e.preventDefault();
 
@@ -38,6 +42,22 @@ const ProductDescriptionTab = ({
     setRating(5);
     setContent("");
   };
+  */
+ const handleSubmitReview = (e) => {
+  alert("메롱" + content);
+  e.preventDefault();
+
+  createReview({
+    productId,
+    rating,
+    content,
+  });
+
+  setRating(5);
+  setContent("");
+};
+
+
 
   return (
     <div className={clsx("description-review-area", spaceBottomClass)}>
@@ -113,7 +133,7 @@ const ProductDescriptionTab = ({
                           <div className="review-content">
                             <div className="review-top-wrap">
                               <div className="review-left">
-                                <h4>{review.userName}</h4>
+                                <h4>{review.username || review.userName}</h4>
                                 <div className="review-rating">
                                   {[...Array(5)].map((_, i) => (
                                     <i
