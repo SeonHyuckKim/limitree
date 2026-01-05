@@ -40,4 +40,16 @@ public class OrderItemDto {
             .selectedProductSize(entity.getSelectedProductSize())
             .build();
     }
+
+    // DTO → Entity (생성 시)
+    // 주의: Product와 Order는 별도로 설정 필요
+    public OrderItem toEntity() {
+        return OrderItem.builder()
+            .orderItemId(this.orderItemId)
+            .quantity(this.quantity)
+            .price(this.price)
+            .selectedProductColor(this.selectedProductColor)
+            .selectedProductSize(this.selectedProductSize)
+            .build();
+    }
 } 

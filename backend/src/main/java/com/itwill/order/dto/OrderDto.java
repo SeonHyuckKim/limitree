@@ -51,4 +51,19 @@ public class OrderDto {
                 .collect(Collectors.toList()))
             .build();
     }
+
+    // DTO → Entity (생성 시)
+    public Order toEntity() {
+        return Order.builder()
+            .orderId(this.orderId)
+            .customerName(this.customerName)
+            .postalCode(this.postalCode)
+            .shippingAddress(this.shippingAddress)
+            .phoneNumber(this.phoneNumber)
+            .orderMemo(this.orderMemo)
+            .orderDate(this.orderDate)
+            .orderStatus(this.orderStatus)
+            .totalAmount(this.totalAmount)
+            .build();
+    }
 }
