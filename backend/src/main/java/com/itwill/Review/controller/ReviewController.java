@@ -50,7 +50,7 @@ public class ReviewController {
 				.body(resultMap);
 	}
 
-    @GetMapping
+    @GetMapping(value="/products/{productId}/reviews")
     public List<ReviewDto> reviews(@PathVariable Long productId) {
         return reviewService.getReviewsByProduct(productId);
     }

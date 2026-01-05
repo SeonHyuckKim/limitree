@@ -13,50 +13,61 @@ const ProductDescriptionTab = ({
     const productId = product?.id;
 
   // ⭐ 선택한 상품 id로 리뷰 조회
- // const { reviews: productReviews, addReview } = useReview(product.id);
+  const { reviews: productReviews, addReview } = useReview(product.id);
  // ⭐ 선택한 상품 id로 리뷰 조회
-const { reviews: productReviews, createReview } = useReview(product.id);
+//const { reviews: productReviews, createReview } = useReview(product.id);
 
 
   const [rating, setRating] = useState(5);
   const [content, setContent] = useState("");
+  //const [review, setReview] = useState("");
 
   // ⭐ product 없으면 렌더링 X
   if (!productId) return null;
 
   // ⭐ 리뷰 등록
-  /*
+  
+
   const handleSubmitReview = (e) => {
     e.preventDefault();
 
-    addReview({
-      reviewId: Date.now(),
-      productId,
-      userId: "guest",
-      userName: "익명",
-      rating,
-      content,
-      createdAt: new Date().toISOString().slice(0, 10),
-    });
+  const newReview = {
+  reviewId: null,
+  productId,
+  userId: "guest",
+  userName: "익명",
+  rating,
+  content,
+  createdAt: new Date().toISOString().slice(0, 10),
+  };
 
+  addReview(newReview);
+  console.log("방금 추가한 리뷰:", newReview);
     setRating(5);
     setContent("");
   };
-  */
+  
+ /*
  const handleSubmitReview = (e) => {
-  alert("메롱" + content);
   e.preventDefault();
 
-  createReview({
-    productId,
-    rating,
-    content,
-  });
+  setReview({
+    reviewId: null,          
+    productId: productId,          
+    userId: null,               
+    userName: null,
+    rating: rating,                
+    content: content,             
+    createdAt: new Date().toISOString().slice(0, 10)
+
+  });  
+console.log("헤이 review :: ", review);
+  createReview(review);
 
   setRating(5);
   setContent("");
 };
-
+*/
 
 
   return (
