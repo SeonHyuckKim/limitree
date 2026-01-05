@@ -1,10 +1,9 @@
 package com.itwill.review.entity;
 
-import com.itwill.cart.dto.CartDtoSingle;
-import com.itwill.cart.entity.Cart;
+
 import com.itwill.product.entity.Product;
 import com.itwill.review.dto.ReviewDto;
-import com.itwill.user.entity.User;
+
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -47,7 +46,7 @@ public class Review {
                 .userName(reviewDto.getUserName())
                 .rating(reviewDto.getRating())
                 .content(reviewDto.getContent())
-                .createdAt(reviewDto.getCreatedAt())
+                .createdAt(reviewDto.getCreatedAt()) 
                 .build();
     }  
 }
