@@ -43,7 +43,7 @@ const Wishlist = () => {
                   <table>
                     <thead>
                       <tr>
-                        <th>Image여기얌?????</th>
+                        <th>Image</th>
                         <th>Product Name</th>
                         <th>Unit Price</th>
                         <th>Add To Cart</th>

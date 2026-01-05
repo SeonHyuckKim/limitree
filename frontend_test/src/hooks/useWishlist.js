@@ -69,19 +69,22 @@ export const useWishlist = (initialWishlist = []) => {
     fetchCart();
   }, [userId]);
 
-  const deleteFromWishlist = async(productId) => {
-    console.log("e데이터들 ??" , wishlistItems);
-    for (let i = 0; i < wishlistItems.length; i++) {
-      if (wishlistItems[i].id === productId) {
-        const wishlistId1 = wishlistItems[i].wishlistId;
-    alert("1삭제할꺼야??" + wishlistId1);
-        await wishlistApi.wishlistDeleteWishlistId(wishlistId1);
-          return;
-      }
+  const deleteFromWishlist = async (productId) => {
+  for (let i = 0; i < wishlistItems.length; i++) {
+    if (wishlistItems[i].id === productId) {
+      const wishlistId = wishlistItems[i].wishlistId;
+
+      await wishlistApi.wishlistDeleteWishlistId(wishlistId);
+
+      setWishlistItems((prev) =>
+        prev.filter((item) => item.id !== productId)
+      );
+
+      cogoToast.error('Removed from wishlist', { position: 'bottom-left' });
+      return;
     }
-    setWishlistItems((prev) => prev.filter((item) => item.id !== productId));
-    cogoToast.error('Removed from wishlist', { position: 'bottom-left' });
-  };
+  }
+};
 
   const deleteAllFromWishlist = async () => {
     await wishlistApi.wishlistDeleteUserId(userId);    

@@ -1960,3 +1960,7 @@ button:disabled {
 .swiper-wrap {
   position: relative;
 }
+.product-thumbnail img{
+  width: 80px;
+  object-fit: cover;
+}
