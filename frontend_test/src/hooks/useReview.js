@@ -8,7 +8,6 @@ export const useReview = (productId) => {
   const { loginUser } = useUserContext();
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [review, setReview] = useState("");
 
   const userId = loginUser?.userId;
 
@@ -39,7 +38,7 @@ export const useReview = (productId) => {
           return;
         }
       const newReview = {
-        ... review,
+        ...review,
         userId: userId,
         userName: loginUser.name
       };

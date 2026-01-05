@@ -45,9 +45,9 @@ export const reviewListByProductAction = async (productId) => {
   ⭐ 리뷰 작성
   POST /product/{productId}/reviews
 */
-export const createReviewAction = async (sendJsonObject)=>{
+export const createReviewAction = async (sendJsonObject,productId)=>{
   console.log("####################", sendJsonObject);
-    const response= await fetch(`${BACKEND_SERVER}/review`,{
+    const response= await fetch(`${BACKEND_SERVER}/products/${productId}/reviews`,{
         method:'POST',
         headers:{
             'Content-type':'application/json'
