@@ -43,14 +43,8 @@ public class OrderServiceImpl implements OrderService {
             throw new IllegalArgumentException("주문 상품이 없습니다.");
         }
 
-        // Order 엔티티 생성
-        Order order = Order.builder()
-            .customerName(orderDto.getCustomerName())
-            .postalCode(orderDto.getPostalCode())
-            .shippingAddress(orderDto.getShippingAddress())
-            .phoneNumber(orderDto.getPhoneNumber())
-            .orderMemo(orderDto.getOrderMemo())
-            .build();
+        // DTO → Entity 변환 (Product 패턴 따름)
+        Order order = orderDto.toEntity();
 
         // OrderItem 추가
         for (OrderItemDto itemDto : orderDto.getOrderItems()) {
@@ -63,13 +57,9 @@ public class OrderServiceImpl implements OrderService {
                 .orElseThrow(() -> new IllegalArgumentException(
                     "상품을 찾을 수 없습니다. 상품 ID: " + itemDto.getProductId()));
 
-            OrderItem orderItem = OrderItem.builder()
-                .product(product)
-                .quantity(itemDto.getQuantity())
-                .price(itemDto.getPrice())
-                .selectedProductColor(itemDto.getSelectedProductColor())
-                .selectedProductSize(itemDto.getSelectedProductSize())
-                .build();
+            // DTO → Entity 변환
+            OrderItem orderItem = itemDto.toEntity();
+            orderItem.setProduct(product);  // Product 설정
 
             order.addOrderItem(orderItem);  // 양방향 관계 설정
         }
