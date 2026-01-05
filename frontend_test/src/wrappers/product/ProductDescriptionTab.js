@@ -36,7 +36,7 @@ const ProductDescriptionTab = ({
   productId,
   userId: "guest",
   userName: "익명",
-  rating:rating,
+  rating,
   content,
   createdAt: new Date().toISOString().slice(0, 10),
   };
