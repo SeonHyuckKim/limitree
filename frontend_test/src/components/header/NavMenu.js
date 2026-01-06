@@ -40,7 +40,7 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
               </Link>
 
               {menu.children?.length > 0 && (
-                <ul className="mega-menu mega-menu-padding">
+                <ul className="submenu">
                   <li>
                     <ul>
                       {menu.children.map((child) => (
