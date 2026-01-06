@@ -27,7 +27,7 @@ const HomeGridBanner = () => {
                     <img
                       src={
                         process.env.PUBLIC_URL +
-                        "/assets/img/product/hm6-pro-1.jpg"
+                        "/assets/img/banner/소파1.png"
                       }
                       alt=""
                     />
@@ -35,8 +35,8 @@ const HomeGridBanner = () => {
                   <div className="product-content-4 text-center position-1">
                     <h4>
                       <Link to={process.env.PUBLIC_URL + "/shop-grid-standard"}>
-                        T- Shirt And <br />
-                        Jeans
+                        SÖDERHAMN 쇠데르함 <br />
+                        
                       </Link>
                     </h4>
                     </div>
@@ -48,7 +48,7 @@ const HomeGridBanner = () => {
                     <img
                       src={
                         process.env.PUBLIC_URL +
-                        "/assets/img/product/hm6-pro-3.jpg"
+                        "/assets/img/banner/암막커튼1.png"
                       }
                       alt=""
                     />
@@ -56,8 +56,8 @@ const HomeGridBanner = () => {
                   <div className="product-content-4 text-center position-1">
                     <h4>
                       <Link to={process.env.PUBLIC_URL + "/shop-grid-standard"}>
-                        T- Shirt And <br />
-                        Jeans
+                        ROSENMANDEL 로센만델 <br />
+                        
                       </Link>
                     </h4>
                   </div>
@@ -69,7 +69,7 @@ const HomeGridBanner = () => {
                     <img
                       src={
                         process.env.PUBLIC_URL +
-                        "/assets/img/product/hm6-pro-4.jpg"
+                        "/assets/img/banner/수납장1.png"
                       }
                       alt=""
                     />
@@ -77,8 +77,8 @@ const HomeGridBanner = () => {
                   <div className="product-content-4 text-center position-3">
                     <h4>
                       <Link to={process.env.PUBLIC_URL + "/shop-grid-standard"}>
-                        T- Shirt And <br />
-                        Jeans
+                        LIXHULT 릭스훌트 <br />
+                        
                       </Link>
                     </h4>
                   </div>
@@ -90,7 +90,7 @@ const HomeGridBanner = () => {
                     <img
                       src={
                         process.env.PUBLIC_URL +
-                        "/assets/img/product/hm6-pro-2.jpg"
+                        "/assets/img/banner/공기청정기1.png"
                       }
                       alt=""
                     />
@@ -98,8 +98,8 @@ const HomeGridBanner = () => {
                   <div className="product-content-4 product-content-center position-2">
                     <h4>
                       <Link to={process.env.PUBLIC_URL + "/shop-grid-standard"}>
-                        T- Shirt And <br />
-                        Jeans
+                        STARKVIND 스타르크빈드 <br />
+                        
                       </Link>
                     </h4>
                   </div>
