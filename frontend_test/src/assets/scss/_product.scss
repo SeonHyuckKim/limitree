@@ -2036,6 +2036,77 @@
       transform: scale(1);
     }
   }
+  .gridBannerLink {
+  position: relative;
+  display: block;
+}
+
+/* 기존 템플릿이 img로 만들던 높이/비율 유지 */
+.gridBannerSizer {
+  width: 100%;
+  height: auto;
+  visibility: hidden;
+}
+
+/* 배경 이미지가 덮어서 실제로 보이게 */
+.gridBannerBg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.gridBannerLink {
+  position: relative;
+  display: block;
+  overflow: hidden; /* scale 잘림 방지 */
+}
+
+/* 사이즈 유지용 img */
+.gridBannerSizer {
+  width: 100%;
+  height: auto;
+  visibility: hidden;
+}
+
+/* 실제 배경 */
+.gridBannerBg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  transform: scale(1);
+  transition: transform 0.6s ease;
+}
+
+/* 어두운 오버레이 */
+.gridBannerLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+/* HOVER EFFECTS */
+.gridBannerLink:hover .gridBannerBg {
+  transform: scale(1.08);
+}
+
+.gridBannerLink:hover::after {
+  opacity: 1;
+}
+.product-content-4 {
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.gridBannerLink:hover .product-content-4 {
+  transform: translateY(-8px);
+}
   .position-1 {
     position: absolute;
     right: 0;
