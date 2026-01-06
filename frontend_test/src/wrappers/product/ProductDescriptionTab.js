@@ -14,30 +14,61 @@ const ProductDescriptionTab = ({
 
   // ⭐ 선택한 상품 id로 리뷰 조회
   const { reviews: productReviews, addReview } = useReview(product.id);
+ // ⭐ 선택한 상품 id로 리뷰 조회
+//const { reviews: productReviews, createReview } = useReview(product.id);
+
 
   const [rating, setRating] = useState(5);
   const [content, setContent] = useState("");
+  //const [review, setReview] = useState("");
 
   // ⭐ product 없으면 렌더링 X
   if (!productId) return null;
 
   // ⭐ 리뷰 등록
+  
+
   const handleSubmitReview = (e) => {
     e.preventDefault();
 
-    addReview({
-      reviewId: Date.now(),
-      productId,
-      userId: "guest",
-      userName: "익명",
-      rating,
-      content,
-      createdAt: new Date().toISOString().slice(0, 10),
-    });
+  const newReview = {
+  reviewId: "",
+  productId,
+  userId: "guest",
+  userName: "익명",
+  rating:rating,
+  content,
+  createdAt: new Date().toISOString().slice(0, 10),
+  };
 
+  addReview(newReview);
+  console.log("방금 추가한 리뷰:", newReview);
     setRating(5);
     setContent("");
   };
+  
+ /*
+ const handleSubmitReview = (e) => {
+  e.preventDefault();
+
+  setReview({
+    reviewId: null,          
+    productId: productId,          
+    userId: null,               
+    userName: null,
+    rating: rating,                
+    content: content,             
+    createdAt: new Date().toISOString().slice(0, 10)
+
+  });  
+console.log("헤이 review :: ", review);
+  createReview(review);
+
+  setRating(5);
+  setContent("");
+};
+*/
+
 
   return (
     <div className={clsx("description-review-area", spaceBottomClass)}>
@@ -113,7 +144,7 @@ const ProductDescriptionTab = ({
                           <div className="review-content">
                             <div className="review-top-wrap">
                               <div className="review-left">
-                                <h4>{review.userName}</h4>
+                                <h4>{review.username || review.userName}</h4>
                                 <div className="review-rating">
                                   {[...Array(5)].map((_, i) => (
                                     <i

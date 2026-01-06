@@ -1,12 +1,17 @@
 package com.itwill.review.entity;
 
+
 import com.itwill.product.entity.Product;
+import com.itwill.review.dto.ReviewDto;
+
+
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
 
 @Entity
+@Table(name = "REVIEWS")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -15,7 +20,12 @@ import java.time.LocalDate;
 public class Review {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "review_seq")
+    @SequenceGenerator(
+        name = "review_seq",
+        sequenceName = "REVIEW_SEQ",
+        allocationSize = 1
+    )
     private Long reviewId;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -31,4 +41,18 @@ public class Review {
     private String content;
 
     private LocalDate createdAt;
+
+    public static Review toEntity(ReviewDto reviewDto) {
+        return Review.builder()
+               // .reviewId(reviewDto.getReviewId())
+                .product(Product.builder()
+                     .id(reviewDto.getProductId())
+                     .build())
+                .userId(reviewDto.getUserId())
+                .userName(reviewDto.getUserName())
+                .rating(reviewDto.getRating())
+                .content(reviewDto.getContent())
+                .createdAt(reviewDto.getCreatedAt()) 
+                .build();
+    }  
 }
