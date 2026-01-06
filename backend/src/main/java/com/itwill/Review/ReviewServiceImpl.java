@@ -34,10 +34,11 @@ public class ReviewServiceImpl implements ReviewService {
 
         Product product = productRepository.findById(productId)
                 .orElseThrow(() -> new RuntimeException("상품 없음"));
-
+/*
         return reviewRepository.findByProduct(product)
                 .stream()
                 .map(ReviewDto::fromEntity)
-                .toList();
+                .toList(); */
+                return null;
     }
 }
