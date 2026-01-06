@@ -14,7 +14,11 @@ export const useCompare = (initialCompare = []) => {
       cogoToast.error('로그인이 필요합니다.',{position: 'bottom-left'});
       return;
     }
-
+    
+    if (compareItems.length>=4) {
+      cogoToast.error('You can compare up to 4 items.',{position:'bottom-left'});
+      return;
+    }
 
     setCompareItems((prev) => {
       if (prev.find((item) => item.id === product.id)) { // find() 로 돌려서 해당 같은 product.id를 찾으면 비교 종료한다. 
@@ -64,12 +68,24 @@ useEffect(()=>{
 },[userId]);
 
 
-  const deleteFromCompare = (product) => {
-    setCompareItems((prev) => prev.filter((item) => item.id !== product.id)); // 삭제할 상품과 다른 상품들을 한해서 새로운 배열 생성. 
-    cogoToast.error('Removed from compare', { position: 'bottom-left' });
+  const deleteFromCompare = async(product) => {
+    const productId = typeof product === 'object' ? product.id : product;
+    console.log('추출된 productId: ',productId);
+    for(let i = 0  ; i<compareItems.length ; i++){
+      if (compareItems[i].id===productId) {
+        const compareId = compareItems[i].compareItemId;
+
+        const responseJsonObject = await compareApi.compareDeleteCompareId(compareId);
+        console.log(responseJsonObject);
+    
+    setCompareItems((prev) => prev.filter((item) => item.id !== productId)); // 삭제할 상품과 다른 상품들을 한해서 새로운 배열 생성. 
+    return;
+  }
+}
   };
 
-  const deleteAllFromCompare = () => {
+  const deleteAllFromCompare = async() => {
+    await compareApi.compareDeleteByUserId(userId);
     setCompareItems([]);
     cogoToast.error('Compare list cleared', { position: 'bottom-left' });
   };
