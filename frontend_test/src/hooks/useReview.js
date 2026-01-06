@@ -1,83 +1,37 @@
-
-import { useEffect, useState } from "react";
-import * as reviewApi from "../api/reviewApi";
-import { useUserContext } from '../context/UserContext';
-import cogoToast from "cogo-toast";
-
-export const useReview = (productId) => {
-  const { loginUser } = useUserContext();
-  const [reviews, setReviews] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  const userId = loginUser?.userId;
-
-  useEffect(() => {
-    if (!productId) return;
-
-    const fetchReviews = async () => {
-      try {
-        const data = await reviewApi.reviewListByProductAction(productId);
-        setReviews(data); // ⭐ 핵심
-        console.log("3213123123",data);
-      } catch (error) {
-        console.error("리뷰 조회 실패", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchReviews();
-  }, [productId]); // ⭐ 반드시 productId
-
-  /* 리뷰 추가 (프론트 상태) */
-
-
-  const addReview = (review) => {
-     if (!userId) {
-          cogoToast.info('로그인해주세요.', { position: 'bottom-left' });
-          return;
-        }
-      const newReview = {
-        ...review,
-        userId: userId,
-        userName: loginUser.name
-      };
-      reviewApi.createReviewAction(newReview);
-      console.log("ㅕ기까지 완씀  " , newReview);
-    setReviews((prev) => [...prev, review]);
-
-  };
-
-  return {
-    reviews,
-    loading,
-    addReview,
-  };
-};
-
-/*
-
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState, useCallback } from "react";
 import * as reviewApi from "../api/reviewApi";
 import { useUserContext } from "../context/UserContext";
 import cogoToast from "cogo-toast";
 
-export const useReview = (productId) => {
+export const useReview = (product) => {
+  const productId = product?.id;
+
   const { loginUser } = useUserContext();
+  const userId = loginUser?.userId;
+
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const userId = loginUser?.userId;
-  const username = loginUser?.username; // ⭐ 중요
+  const [rating, setRating] = useState(5);
+  const [content, setContent] = useState("");
 
-  /* 리뷰 조회 
   useEffect(() => {
-    if (!productId) return;
+    setRating(5);
+    setContent("");
+  }, [productId]);
+
+  useEffect(() => {
+    if (!productId) {
+      setReviews([]);
+      setLoading(false);
+      return;
+    }
 
     const fetchReviews = async () => {
+      setLoading(true);
       try {
         const data = await reviewApi.reviewListByProductAction(productId);
-        setReviews(data);
+        setReviews(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error("리뷰 조회 실패", error);
       } finally {
@@ -88,36 +42,86 @@ export const useReview = (productId) => {
     fetchReviews();
   }, [productId]);
 
-  /* ⭐ 리뷰 작성 (DB 저장) 
-  const createReview = async (review) => {
-    if (!userId) {
-      cogoToast.info("로그인해주세요.", { position: "bottom-left" });
-      return;
-    }
-    console.log("리뷰 작성 유저 아이디:", review);
-    try {
-      const sendData = {
-          ...review,
-          userId: userId,
-          username: loginUser.username
-        };      
-        console.log("헤이 sendData :: ", sendData);
-        const savedReview = await reviewApi.createReviewAction(sendData);
+  const reviewCount = useMemo(() => reviews.length, [reviews]);
 
-      alert("2여기얌");
-      // 화면 즉시 반영
-      setReviews((prev) => [...prev, savedReview]);
-      cogoToast.success("리뷰가 등록되었습니다.");
-    } catch (error) {
-      console.error("리뷰 등록 실패", error);
-      cogoToast.error("리뷰 등록 실패");
-    }
-  };
+  const handleClickStar = useCallback((star) => {
+    setRating(star);
+  }, []);
+
+  const handleChangeContent = useCallback((e) => {
+    setContent(e.target.value);
+  }, []);
+
+  const addReview = useCallback(
+    async (payload) => {
+      if (!userId) {
+        cogoToast.info("로그인해주세요.", { position: "bottom-left" });
+        return null;
+      }
+      if (!productId) {
+        cogoToast.error("상품 정보가 없습니다.", { position: "bottom-left" });
+        return null;
+      }
+      if (!payload?.content || payload.content.trim() === "") {
+        cogoToast.error("리뷰 내용을 입력해주세요.", { position: "bottom-left" });
+        return null;
+      }
+
+      const newReview = {
+        productId,
+        rating: payload.rating,
+        content: payload.content,
+        createdAt: new Date().toISOString().slice(0, 10),
+        userId,
+        userName: loginUser?.name,
+      };
+
+      try {
+        // ✅ 변경: 백엔드가 "reviewId(Long)"만 내려주니까 객체 가정 X
+        const reviewId = await reviewApi.createReviewAction(productId, newReview); // ✅ 변경
+
+        // ✅ 변경: 프론트 상태에 넣을 때 reviewId를 붙여서 넣기 (key 해결)
+        const toInsert = {
+          ...newReview,
+          reviewId: reviewId ?? `tmp-${Date.now()}`, // ✅ 변경 (혹시 응답 없을 때 임시값)
+        };
+
+        setReviews((prev) => [...prev, toInsert]);
+        cogoToast.success("리뷰가 등록되었습니다.", { position: "bottom-left" });
+
+        return toInsert;
+      } catch (e) {
+        console.error("리뷰 등록 실패", e);
+        cogoToast.error("리뷰 등록 실패", { position: "bottom-left" });
+        return null;
+      }
+    },
+    [userId, productId, loginUser?.name] // ✅ 변경: rating은 payload에서 받으니 deps에서 제거해도 됨
+  );
+
+  const handleSubmitReview = useCallback(
+    async (e) => {
+      e.preventDefault();
+
+      const result = await addReview({ rating, content });
+      if (result) {
+        setRating(5);
+        setContent("");
+      }
+    },
+    [addReview, rating, content]
+  );
 
   return {
     reviews,
+    reviewCount,
     loading,
-    createReview, // ⭐ addReview 대신 이거 사용
+    rating,
+    content,
+    setRating,
+    setContent,
+    handleClickStar,
+    handleChangeContent,
+    handleSubmitReview,
   };
 };
-*/

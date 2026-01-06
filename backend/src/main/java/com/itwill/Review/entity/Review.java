@@ -11,7 +11,6 @@ import lombok.*;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "REVIEWS")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -20,12 +19,7 @@ import java.time.LocalDate;
 public class Review {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "review_seq")
-    @SequenceGenerator(
-        name = "review_seq",
-        sequenceName = "REVIEW_SEQ",
-        allocationSize = 1
-    )
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long reviewId;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -44,7 +38,7 @@ public class Review {
 
     public static Review toEntity(ReviewDto reviewDto) {
         return Review.builder()
-               // .reviewId(reviewDto.getReviewId())
+                .reviewId(reviewDto.getReviewId())
                 .product(Product.builder()
                      .id(reviewDto.getProductId())
                      .build())
