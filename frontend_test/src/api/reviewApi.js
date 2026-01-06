@@ -1,31 +1,5 @@
-//const BACKEND_SERVER = "http://localhost:8080";
-
-/*
-  특정 상품의 리뷰 목록 조회
-  GET /products/{productId}/reviews
-*/
-/*
-export const reviewListByProductAction = async (productId) => {
-  const response = await fetch(
-    `${BACKEND_SERVER}/product/${productId}/reviews`,
-    {
-      method: "GET",
-    }
-  );
-
-  if (!response.ok) {
-    throw new Error("리뷰 목록 조회 실패");
-  }
-
-  return await response.json();
-};
-*/
 const BACKEND_SERVER = "http://localhost:8080";
 
-/*
-  특정 상품의 리뷰 목록 조회
-  GET /product/{productId}/reviews
-*/
 export const reviewListByProductAction = async (productId) => {
   const response = await fetch(
     `${BACKEND_SERVER}/products/${productId}/reviews`,
@@ -43,19 +17,30 @@ export const reviewListByProductAction = async (productId) => {
 
 /*
   ⭐ 리뷰 작성
-  POST /product/{productId}/reviews
+  POST /products/{productId}/reviews/write
 */
-export const createReviewAction = async (sendJsonObject,productId)=>{
+export const createReviewAction = async (productId, sendJsonObject) => {
+  // ✅ 변경 1: 함수 파라미터 순서 명확히 (productId 먼저)
   console.log("####################", sendJsonObject);
-    const response= await fetch(`${BACKEND_SERVER}/products/${sendJsonObject.productId}/reviews/write`,{
-        method:'POST',
-        headers:{
-            'Content-type':'application/json'
-        },
-        body:JSON.stringify(sendJsonObject)
-    });
-    const resultJsonObject=await response.json();
-    console.log("resultJsonObject     :::::" , resultJsonObject);
-    
-    return resultJsonObject;
+
+  const response = await fetch(
+    `${BACKEND_SERVER}/products/${productId}/reviews/write`, // ✅ 변경 2: URL에 productId 직접 사용
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json", // ✅ 소문자 content-type → 표준 Content-Type
+      },
+      body: JSON.stringify(sendJsonObject),
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error("리뷰 등록 실패"); // ✅ 변경 3: 에러 처리 추가
   }
+
+  const resultJsonObject = await response.json();
+  console.log("resultJsonObject :::::", resultJsonObject);
+
+  // ✅ 변경 4: 백엔드가 내려준 reviewId(Long)만 리턴
+  return resultJsonObject.data;
+};
