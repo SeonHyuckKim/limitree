@@ -14,7 +14,11 @@ export const useCompare = (initialCompare = []) => {
       cogoToast.error('로그인이 필요합니다.',{position: 'bottom-left'});
       return;
     }
-
+    
+    if (compareItems.length>=4) {
+      cogoToast.error('You can compare up to 4 items.',{position:'bottom-left'});
+      return;
+    }
 
     setCompareItems((prev) => {
       if (prev.find((item) => item.id === product.id)) { // find() 로 돌려서 해당 같은 product.id를 찾으면 비교 종료한다. 
