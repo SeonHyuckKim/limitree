@@ -66,7 +66,7 @@ export const useOrders = (initialOrders = []) => {
         cogoToast.success('주문이 완료되었습니다!', { position: 'bottom-left' });
         return newOrder; // 생성된 주문 반환
       } else {
-        cogoToast.error('주문 실패: ' + responseJsonObject.message, {
+        cogoToast.error('주문 실패: ' + (responseJsonObject.msg ?? '알 수 없는 오류'), {
           position: 'bottom-left',
         });
         return null;
