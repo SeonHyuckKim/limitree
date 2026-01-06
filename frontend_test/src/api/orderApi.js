@@ -1,190 +1,158 @@
 // ========================================
 // 백엔드 서버 URL 설정
 // ========================================
-const BACKEND_SERVER = 'http://localhost:8080';
+const BACKEND_SERVER = "http://localhost:8080";
 
 // ========================================
-// localStorage 헬퍼 함수
+// 공통 fetch 헬퍼
 // ========================================
-const ORDERS_STORAGE_KEY = 'orders_data';
-
-const getOrdersFromStorage = () => {
-  const orders = localStorage.getItem(ORDERS_STORAGE_KEY);
-  return orders ? JSON.parse(orders) : [];
-};
-
-const saveOrdersToStorage = (orders) => {
-  localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
-};
-
-const generateUUID = () => {
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-    const r = Math.random() * 16 | 0;
-    const v = c === 'x' ? r : (r & 0x3 | 0x8);
-    return v.toString(16);
+async function request(path, options = {}) {
+  const res = await fetch(`${BACKEND_SERVER}${path}`, {
+    headers: {
+      "Content-Type": "application/json",
+      ...(options.headers || {}),
+    },
+    ...options,
   });
-};
+
+  // 백엔드가 항상 JSON 준다는 가정
+  const data = await res.json().catch(() => null);
+  return data;
+}
 
 // ========================================
 // 주문 생성 API
 // ========================================
-// 체크아웃 시 호출되어 새로운 주문을 생성합니다.
-// @param {Object} sendJsonObject - 주문 데이터 (cartItems, currency, userId 등)
-// @returns {Object} - 서버 응답 객체 (status, data, message)
 export const orderCreate = async (sendJsonObject) => {
-  // localStorage를 사용한 로컬 저장 (백엔드 없이 테스트용)
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      const orders = getOrdersFromStorage();
 
-      const newOrder = {
-        orderId: generateUUID(),
-        userId: sendJsonObject.userId,
-        cartItems: sendJsonObject.cartItems,
-        currency: sendJsonObject.currency,
-        createdAt: sendJsonObject.createdAt,
-        //item:images.product.item
-      };
+  console.log("===== orderCreate 들어온 원본 데이터 =====");
+  console.log("sendJsonObject =", sendJsonObject);
+  console.log("sendJsonObject.billingInfo =", sendJsonObject?.billingInfo);
+  console.log("sendJsonObject.cartItems =", sendJsonObject?.cartItems);
 
-      orders.push(newOrder);
-      saveOrdersToStorage(orders);
+  /**
+   * ✅ 핵심: sendJsonObject는 Flone 템플릿 기준으로 보통 cartItems 기반
+   * 백엔드는 orderItems([{productId, quantity, selectedProductColor, selectedProductSize}])를 원함
+   * -> cartItems를 orderItems로 변환해서 보내야 함
+   */
 
-      resolve({
-        status: 1,
-        data: newOrder,
-        message: '주문이 성공적으로 생성되었습니다',
-      });
-    }, 500);
+  // 1) cartItems -> orderItems 변환
+  console.log("cartItems[0] raw:", sendJsonObject.cartItems?.[0]);
+  const orderItems = (sendJsonObject.cartItems || []).map((ci) => {
+    // productId 위치는 프로젝트마다 다를 수 있어서 여러 후보를 두고 안전하게 매핑
+    const productId =
+      ci.id;
+
+    const quantity =
+      ci.quantity ??
+      ci.qty ??
+      ci.cartQuantity ??
+      ci.c_qty ??
+      1;
+
+    return {
+      productId,
+      quantity,
+      selectedProductColor:
+        ci.selectedProductColor ?? ci.color ?? ci.selectedColor ?? null,
+      selectedProductSize:
+        ci.selectedProductSize ?? ci.size ?? ci.selectedSize ?? null,
+      // price는 서버에서 product 가격으로 세팅하므로 프론트에서 보내지 않아도 됨
+    };
   });
 
-  // 실제 백엔드 API 호출 (나중에 사용)
-  // const response = await fetch(`${BACKEND_SERVER}/order`, {
-  //   method: 'POST',
-  //   headers: {
-  //     'Content-Type': 'application/json',
-  //   },
-  //   body: JSON.stringify(sendJsonObject),
-  // });
-  // const resultJsonObject = await response.json();
-  // return resultJsonObject;
+  const invalid = orderItems.findIndex((it) => !it.productId);
+  if (invalid !== -1) {
+    console.error("productId 매핑 실패. cartItem=", sendJsonObject.cartItems?.[invalid]);
+    throw new Error("productId 매핑 실패: cartItems 구조를 확인하세요.");
+  }
+
+  // 2) 백엔드 OrderDto 구조로 payload 구성
+  // (billingInfo 구조가 있다면 거기서 꺼내오도록 fallback 처리)
+  const payload = {
+    customerName: (
+      `${sendJsonObject.billingInfo?.firstName ?? sendJsonObject.billingInfo?.fName ?? ""} ` + `${sendJsonObject.billingInfo?.lastName ?? sendJsonObject.billingInfo?.lName ?? ""}`
+    ).trim(),
+
+    postalCode:
+      sendJsonObject.postalCode ??
+      sendJsonObject.billingInfo?.zip ??
+      sendJsonObject.billingInfo?.postalCode ??
+      "",
+
+    shippingAddress:
+      sendJsonObject.shippingAddress ??
+      sendJsonObject.billingInfo?.streetAddress ??
+      "",
+
+    phoneNumber:
+      sendJsonObject.phoneNumber ??
+      sendJsonObject.billingInfo?.phone ??
+      sendJsonObject.billingInfo?.tel ??
+      "",
+
+    orderMemo:
+      sendJsonObject.orderMemo ??
+      sendJsonObject.billingInfo?.orderNotes ??
+      sendJsonObject.billingInfo?.memo ??
+      "",
+
+    orderItems,
+  };
+
+  if (!payload.customerName || payload.customerName.trim() === "") {
+    throw new Error("customerName이 비어있습니다. Checkout 입력값/매핑을 확인하세요.");
+  }
+  if (!payload.shippingAddress || payload.shippingAddress.trim() === "") {
+    throw new Error("shippingAddress가 비어있습니다. Checkout 입력값/매핑을 확인하세요.");
+  }
+  if (!payload.phoneNumber || payload.phoneNumber.trim() === "") {
+    throw new Error("phoneNumber가 비어있습니다. Checkout 입력값/매핑을 확인하세요.");
+  }
+
+  // 3) 디버그 로그 (첫 1개만 보면 충분)
+  console.log("POST /order payload:", payload);
+  console.log("orderItems sample:", payload.orderItems?.[0]);
+
+  // 4) 요청
+  return await request("/order", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
 };
 
 // ========================================
-// 주문 목록 조회 API
+// 주문 목록 조회 API (백엔드: 전체 조회만 지원)
 // ========================================
-// 특정 사용자의 모든 주문 목록을 가져옵니다.
-// @param {string} userId - 사용자 ID
-// @returns {Object} - 서버 응답 객체 (status, data: 주문 배열)
 export const orderList = async (userId) => {
-  // localStorage를 사용한 로컬 조회
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      const orders = getOrdersFromStorage();
-      const userOrders = orders.filter(order => order.userId === userId);
-
-      resolve({
-        status: 1,
-        data: userOrders,
-        message: '주문 목록 조회 성공',
-      });
-    }, 300);
-  });
-
-  // 실제 백엔드 API 호출 (나중에 사용)
-  // const response = await fetch(`${BACKEND_SERVER}/orders/${userId}`);
-  // const responseJsonObject = await response.json();
-  // return responseJsonObject;
+  // 백엔드는 GET /orders 로 전체 목록만 제공
+  // (userId별 조회는 현재 백엔드 설계상 불가능)
+  return await request("/orders", { method: "GET" });
 };
 
 // ========================================
 // 주문 상세 조회 API
 // ========================================
-// 특정 주문의 상세 정보를 가져옵니다.
-// @param {string} orderId - 주문 ID
-// @returns {Object} - 서버 응답 객체 (status, data: 주문 상세 정보)
 export const orderDetail = async (orderId) => {
-  // localStorage를 사용한 로컬 조회
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      const orders = getOrdersFromStorage();
-      const order = orders.find(order => order.orderId === orderId);
-
-      if (order) {
-        resolve({
-          status: 1,
-          data: order,
-          message: '주문 조회 성공',
-        });
-      } else {
-        resolve({
-          status: 0,
-          data: null,
-          message: '주문을 찾을 수 없습니다',
-        });
-      }
-    }, 300);
-  });
-
-  // 실제 백엔드 API 호출 (나중에 사용)
-  // const response = await fetch(`${BACKEND_SERVER}/order/${orderId}`);
-  // const responseJsonObject = await response.json();
-  // return responseJsonObject;
+  return await request(`/order/${orderId}`, { method: "GET" });
 };
 
 // ========================================
-// 주문 취소 API
+// 주문 취소(삭제) API
 // ========================================
-// 특정 주문을 취소합니다.
-// @param {string} orderId - 취소할 주문 ID
-// @returns {Object} - 서버 응답 객체 (status, message)
 export const orderCancel = async (orderId) => {
-  // localStorage를 사용한 로컬 삭제
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      const orders = getOrdersFromStorage();
-      const updatedOrders = orders.filter(order => order.orderId !== orderId);
-      saveOrdersToStorage(updatedOrders);
-
-      resolve({
-        status: 1,
-        message: '주문이 취소되었습니다',
-      });
-    }, 300);
-  });
-
-  // 실제 백엔드 API 호출 (나중에 사용)
-  // const response = await fetch(`${BACKEND_SERVER}/order/${orderId}`, {
-  //   method: 'DELETE',
-  // });
-  // const responseJsonObject = await response.json();
-  // return responseJsonObject;
+  return await request(`/order/${orderId}`, { method: "DELETE" });
 };
 
 // ========================================
-// 모든 주문 삭제 API (개발/테스트용)
+// 모든 주문 삭제 API
 // ========================================
-// 특정 사용자의 모든 주문을 삭제합니다.
-// @param {string} userId - 사용자 ID
-// @returns {Object} - 서버 응답 객체 (status, message)
+// 백엔드에 이런 API가 없어서 지금은 구현 불가.
+// 필요하면 백엔드에 DELETE /orders 같은 걸 추가해야 함.
 export const orderDeleteAll = async (userId) => {
-  // localStorage를 사용한 로컬 삭제
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      const orders = getOrdersFromStorage();
-      const updatedOrders = orders.filter(order => order.userId !== userId);
-      saveOrdersToStorage(updatedOrders);
-
-      resolve({
-        status: 1,
-        message: '모든 주문이 삭제되었습니다',
-      });
-    }, 300);
-  });
-
-  // 실제 백엔드 API 호출 (나중에 사용)
-  // const response = await fetch(`${BACKEND_SERVER}/orders/${userId}`, {
-  //   method: 'DELETE',
-  // });
-  // const responseJsonObject = await response.json();
-  // return responseJsonObject;
+  return {
+    status: 2,
+    msg: "백엔드에 전체 삭제 API가 없습니다. (DELETE /orders 등 추가 필요)",
+    data: null,
+  };
 };

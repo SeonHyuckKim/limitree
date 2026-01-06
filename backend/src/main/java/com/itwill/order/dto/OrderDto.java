@@ -54,7 +54,7 @@ public class OrderDto {
 
     // DTO → Entity (생성 시)
     public Order toEntity() {
-        return Order.builder()
+        Order order = Order.builder()
             .orderId(this.orderId)
             .customerName(this.customerName)
             .postalCode(this.postalCode)
@@ -65,5 +65,10 @@ public class OrderDto {
             .orderStatus(this.orderStatus)
             .totalAmount(this.totalAmount)
             .build();
-    }
+
+        // ✅ 핵심: 리스트 초기화
+        order.setOrderItems(new java.util.ArrayList<>());
+
+        return order;
+}
 }
