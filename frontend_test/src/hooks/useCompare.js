@@ -71,18 +71,25 @@ useEffect(()=>{
   const deleteFromCompare = async(product) => {
     const productId = typeof product === 'object' ? product.id : product;
     console.log('추출된 productId: ',productId);
-    for(let i = 0  ; i<compareItems.length ; i++){
-      if (compareItems[i].id===productId) {
-        const compareId = compareItems[i].compareItemId;
 
-        const responseJsonObject = await compareApi.compareDeleteCompareId(compareId);
-        console.log(responseJsonObject);
+    //compareItemId 찾기
+    const targetItem = compareItems.find(item => item.id === productId);
+      console.log('targetItem:', targetItem);
+    if(!targetItem){
+      console.log('해당 상품을 찾을 수 없습니다.');
+      return;
+    }
+    const compareId = targetItem.compareItemId;
+
+    const responseJsonObject = await compareApi.compareDeleteCompareId(compareId);
+    console.log("Delete CompareItemId: ",compareId);
     
+    if(responseJsonObject.status ===1){
     setCompareItems((prev) => prev.filter((item) => item.id !== productId)); // 삭제할 상품과 다른 상품들을 한해서 새로운 배열 생성. 
-    return;
-  }
-}
+    }
   };
+
+  
 
   const deleteAllFromCompare = async() => {
     await compareApi.compareDeleteByUserId(userId);
