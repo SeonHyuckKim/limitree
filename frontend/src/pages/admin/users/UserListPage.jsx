@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import SEO from "../../../components/seo";
 import Breadcrumb from "../../../wrappers/breadcrumb/Breadcrumb";
@@ -7,154 +7,141 @@ import Breadcrumb from "../../../wrappers/breadcrumb/Breadcrumb";
 import UserFilters from "../../../components/admin/users/UserFilters";
 import UserTable from "../../../components/admin/users/UserTable";
 
-/* ======================
-   Dummy Data
-====================== */
-const DUMMY = Array.from({ length: 37 }).map((_, i) => ({
-  id: i + 1,
-  name: `사용자${i + 1}`,
-  email: `user${i + 1}@test.com`,
-  phone: `010-1234-${String(i + 1).padStart(4, "0")}`,
-  role: i % 10 === 0 ? "ADMIN" : "USER",
-  status: i % 7 === 0 ? "SUSPENDED" : "ACTIVE",
-  createdAt: "2026-01-01",
-}));
+import { fetchUsers } from "../../../api/adminUserApi";
 
 export default function UserListPage() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
+  // 검색/페이징
   const [keyword, setKeyword] = useState("");
-  const [page, setPage] = useState(1); // 1-based
+  const [page, setPage] = useState(1); // 1-base (UI용)
   const [size] = useState(10);
-  const [loading] = useState(false);
-  const [error] = useState(null);
 
-  /* ======================
-     Filtering & Paging
-  ====================== */
-  const filtered = useMemo(() => {
-    const k = keyword.trim().toLowerCase();
-    if (!k) return DUMMY;
-    return DUMMY.filter(
-      (u) =>
-        u.name.toLowerCase().includes(k) ||
-        u.email.toLowerCase().includes(k)
-    );
-  }, [keyword]);
+  // 실데이터 state
+  const [users, setUsers] = useState([]);
+  const [total, setTotal] = useState(0);
 
-  const total = filtered.length;
-  const totalPages = Math.max(1, Math.ceil(total / size));
-  const currentPage = Math.min(page, totalPages);
+  // 상태
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
-  const users = useMemo(() => {
-    const start = (currentPage - 1) * size;
-    return filtered.slice(start, start + size);
-  }, [filtered, currentPage, size]);
-
+  // 검색어 바뀌면 1페이지로
   useEffect(() => {
     setPage(1);
   }, [keyword]);
 
-  /* ======================
-     Handlers
-  ====================== */
+  // ✅ 데이터 로드 (mock/real 공통)
+  useEffect(() => {
+    const run = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const res = await fetchUsers({
+          page: page - 1, // API는 0-base
+          size,
+          keyword,
+        });
+        setUsers(res.data.content);
+        setTotal(res.data.totalElements);
+      } catch (e) {
+        setError("회원 목록을 불러오지 못했습니다.");
+      } finally {
+        setLoading(false);
+      }
+    };
+    run();
+  }, [page, size, keyword]);
+
+  // total 기반 페이지 계산
+  const totalPages = useMemo(() => {
+    return Math.max(1, Math.ceil(total / size));
+  }, [total, size]);
+
+  const currentPage = Math.min(page, totalPages);
+
+  // 상세 이동
   const onClickDetail = (user) => {
     navigate(`/admin/users/${user.id}`);
   };
 
-  /* ======================
-     Render
-  ====================== */
   return (
     <Fragment>
-      <SEO
-        titleTemplate="회원 리스트"
-        description="관리자 회원 관리 페이지"
+      <SEO titleTemplate="회원 리스트" description="관리자 회원 관리 페이지" />
+
+      <Breadcrumb
+        pages={[
+          { label: "홈", path: process.env.PUBLIC_URL + "/" },
+          { label: "관리자", path: process.env.PUBLIC_URL + "/admin/users" },
+          { label: "회원 리스트", path: process.env.PUBLIC_URL + pathname },
+        ]}
       />
 
-        <Breadcrumb
-          pages={[
-            { label: "홈", path: process.env.PUBLIC_URL + "/" },
-            { label: "관리자", path: process.env.PUBLIC_URL + "/admin/users" },
-            { label: "회원 리스트", path: process.env.PUBLIC_URL + pathname },
-          ]}
-        />
+      <div className="cart-main-area pt-90 pb-100">
+        <div className="container">
+          <h3 className="cart-page-title">회원 리스트</h3>
 
-        {/* === Cart 스타일 메인 영역 === */}
-        <div className="cart-main-area pt-90 pb-100">
-          <div className="container">
-            <h3 className="cart-page-title">회원 리스트</h3>
+          <UserFilters keyword={keyword} onChangeKeyword={setKeyword} />
 
-            {/* 검색 */}
-            <UserFilters
-              keyword={keyword}
-              onChangeKeyword={setKeyword}
-            />
+          {error && (
+            <div style={{ marginTop: 12, color: "crimson" }}>{error}</div>
+          )}
 
-            {error && (
-              <div style={{ marginTop: 12, color: "crimson" }}>
-                {error}
+          <div className="row">
+            <div className="col-12">
+              <div className="table-content table-responsive cart-table-content">
+                <UserTable
+                  users={users}
+                  loading={loading}
+                  onClickDetail={onClickDetail}
+                />
               </div>
-            )}
+            </div>
+          </div>
 
-            {/* 테이블 */}
-            <div className="row">
-              <div className="col-12">
-                <div className="table-content table-responsive cart-table-content">
-                  <UserTable
-                    users={users}
-                    loading={loading}
-                    onClickDetail={onClickDetail}
-                  />
+          {/* ✅ 이전/다음 버튼 동일 디자인(다음 버튼 스타일로 통일) */}
+          <div className="row">
+            <div className="col-lg-12">
+              <div
+                className="cart-shiping-update-wrapper"
+                style={{ justifyContent: "space-between", alignItems: "center" }}
+              >
+                <div className="cart-clear">
+                  <button
+                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    disabled={currentPage === 1}
+                    style={{
+                      opacity: currentPage === 1 ? 0.4 : 1,
+                      cursor: currentPage === 1 ? "not-allowed" : "pointer",
+                    }}
+                  >
+                    이전
+                  </button>
+                </div>
+
+                <div>
+                  {currentPage} / {totalPages} (총 {total}명)
+                </div>
+
+                <div className="cart-clear">
+                  <button
+                    onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                    disabled={currentPage === totalPages}
+                    style={{
+                      opacity: currentPage === totalPages ? 0.4 : 1,
+                      cursor:
+                        currentPage === totalPages ? "not-allowed" : "pointer",
+                    }}
+                  >
+                    다음
+                  </button>
                 </div>
               </div>
             </div>
-
-<div className="row">
-  <div className="col-lg-12">
-    <div
-      className="cart-shiping-update-wrapper"
-      style={{ justifyContent: "space-between", alignItems: "center" }}
-    >
-      {/* 이전 버튼 */}
-      <div className="cart-clear">
-        <button
-          onClick={() => setPage((p) => Math.max(1, p - 1))}
-          disabled={currentPage === 1}
-          style={{
-            opacity: currentPage === 1 ? 0.4 : 1,
-            cursor: currentPage === 1 ? "not-allowed" : "pointer",
-          }}
-        >
-          이전
-        </button>
-      </div>
-
-      {/* 페이지 정보 */}
-      <div>
-        {currentPage} / {totalPages} (총 {total}명)
-      </div>
-
-      {/* 다음 버튼 */}
-      <div className="cart-clear">
-        <button
-          onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-          disabled={currentPage === totalPages}
-          style={{
-            opacity: currentPage === totalPages ? 0.4 : 1,
-            cursor: currentPage === totalPages ? "not-allowed" : "pointer",
-          }}
-        >
-          다음
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
-
           </div>
+
         </div>
+      </div>
     </Fragment>
   );
 }
