@@ -1,12 +1,12 @@
 import { Fragment, useContext, useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
-import SEO from '../../components/seo';
+import SEO from '../../../components/seo';
 
-import LayoutOne from '../../layouts/LayoutOne';
-import { ShopGlobalCommonContext } from '../../App';
-
-import { getSortedProducts } from '../../helpers/product';
+import LayoutOne from '../../../layouts/LayoutOne';
+import { ShopGlobalCommonContext } from '../../../App';
+import  * as productApi from "../../../api/productApi";
+import { getSortedProducts } from '../../../helpers/product';
 import { useTranslation } from 'react-i18next';
 
 
@@ -15,11 +15,10 @@ import { useTranslation } from 'react-i18next';
 const AdminProduct = () => {
     
 
-  const [ setLayout] = useState('grid three-column');
-  const [sortType, setSortType] = useState('');
-  const [sortValue, setSortValue] = useState('');
-  const [filterSortType, setFilterSortType] = useState('');
-  const [filterSortValue, setFilterSortValue] = useState('');
+  const [sortType] = useState('');
+  const [sortValue] = useState('');
+  const [filterSortType] = useState('');
+  const [filterSortValue] = useState('');
   const [offset] = useState(0);
   const [currentData, setCurrentData] = useState([]);
   const [sortedProducts, setSortedProducts] = useState([]);
@@ -36,9 +35,21 @@ const { t } = useTranslation();
     setSortedProducts(sortedProducts);
     setCurrentData(sortedProducts.slice(offset, offset + pageLimit));
   }, [offset, products, sortType, sortValue, filterSortType, filterSortValue]);
-  const {
-    deleteFromAdminProductHandler
-  } = useContext(ShopGlobalCommonContext);
+  
+  const deleteFromAdminProduct=async (productId)=>{
+
+   const test = await productApi.deleteProductById(productId);
+  };
+
+  const deleteFromAdminProductAll=async ()=>{
+
+   //const test = await productApi.;
+   //console.log("왜 안지워져....", test);
+  };
+
+
+  
+
   return (
     <Fragment>
       <SEO titleTemplate={t('cart.title')} description={t('cart.description')} />
@@ -112,7 +123,7 @@ const { t } = useTranslation();
                                 </td>
 
                                 <td className="product-remove">
-                                  {product.new}안녀ㅑㅇ
+                                  {product.isNew ? "신상품" : "이월상품"}
                                 </td>
 
                                 <td className="product-remove">
@@ -133,7 +144,7 @@ const { t } = useTranslation();
 
                                 <td className="product-remove">
                                   <button
-                                    onClick={() => deleteFromAdminProductHandler(product.id)}
+                                    onClick={() => deleteFromAdminProduct(product.id)}
                                   >
                                     <i className="fa fa-times"></i>
                                   </button>
@@ -157,7 +168,7 @@ const { t } = useTranslation();
                         </Link>
                       </div>
                       <div className="cart-clear">
-                        <button onClick="">{t('admin.product_deleteAll')}</button>
+                        <button onClick={() => deleteFromAdminProductAll()}>{t('admin.product_deleteAll')}</button>
                       </div>
                     </div>
                   </div>

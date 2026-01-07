@@ -49,7 +49,7 @@ const Checkout = lazy(() => import('./pages/other/Checkout'));
 const NotFound = lazy(() => import('./pages/other/NotFound'));
 const OrderComplete = lazy(() => import('./pages/other/OrderComplete'));
 //admin
-const AdminProduct = lazy(() => import('./pages/admin/AdminProduct'));
+const AdminProduct = lazy(() => import('./pages/admin/product/AdminProduct'));
 
 /* ======================
    Context
@@ -80,7 +80,6 @@ const App = () => {
     useCompare(compareData);
   const { orders, setOrders, addOrder, deleteOrder, deleteAllOrders } = useOrders(ordersData);
   const { products} = useProducts([]);
-
   
   /* ======================
      user
