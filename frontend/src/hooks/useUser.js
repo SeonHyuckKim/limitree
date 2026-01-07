@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import * as userApi from "../api/userApi";
-import * as responseStatusCode from "../api/responseStatusCode";
+import * as responseStatusCode from "../api/ResponseStatusCode";
 import cogoToast from "cogo-toast";
 
 export const useUser = () => {
