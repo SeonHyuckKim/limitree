@@ -69,14 +69,14 @@ const ProductImageGalleryLeftThumb = ({ product, thumbPosition }) => {
               : "col-xl-10")}
         >
           <div className="product-large-image-wrapper">
-            {product.discount || product.new ? (
+            {product.discount || product.isNew ? (
               <div className="product-img-badges">
                 {product.discount ? (
                   <span className="pink">-{product.discount}%</span>
                 ) : (
                   ""
                 )}
-                {product.new ? <span className="purple">New</span> : ""}
+                {product.isNew ? <span className="purple">New</span> : ""}
               </div>
             ) : (
               ""
