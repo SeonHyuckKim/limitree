@@ -7,7 +7,7 @@ import Breadcrumb from "../../../wrappers/breadcrumb/Breadcrumb";
 import UserFilters from "../../../components/admin/users/UserFilters";
 import UserTable from "../../../components/admin/users/UserTable";
 
-import { fetchUsers } from "../../../api/adminUserApi";
+import { fetchUsers } from "../../api/adminUserApi";
 
 export default function UserListPage() {
   const navigate = useNavigate();

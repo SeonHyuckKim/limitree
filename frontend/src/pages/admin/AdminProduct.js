@@ -5,7 +5,7 @@ import SEO from '../../components/seo';
 
 import LayoutOne from '../../layouts/LayoutOne';
 import { ShopGlobalCommonContext } from '../../App';
-
+import  * as productApi from "../../api/productApi";
 import { getSortedProducts } from '../../helpers/product';
 import { useTranslation } from 'react-i18next';
 
@@ -36,9 +36,11 @@ const { t } = useTranslation();
     setSortedProducts(sortedProducts);
     setCurrentData(sortedProducts.slice(offset, offset + pageLimit));
   }, [offset, products, sortType, sortValue, filterSortType, filterSortValue]);
-  const {
-    deleteFromAdminProductHandler
-  } = useContext(ShopGlobalCommonContext);
+  const deleteFromAdminProductHandler=async (productId)=>{
+
+   await productApi.deleteProductById(productId);
+
+  };
   return (
     <Fragment>
       <SEO titleTemplate={t('cart.title')} description={t('cart.description')} />

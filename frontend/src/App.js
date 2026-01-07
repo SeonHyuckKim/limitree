@@ -80,7 +80,6 @@ const App = () => {
     useCompare(compareData);
   const { orders, setOrders, addOrder, deleteOrder, deleteAllOrders } = useOrders(ordersData);
   const { products} = useProducts([]);
-
   
   /* ======================
      user
