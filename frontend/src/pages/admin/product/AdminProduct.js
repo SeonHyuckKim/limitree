@@ -163,7 +163,7 @@ const { t } = useTranslation();
                   <div className="col-lg-12">
                     <div className="cart-shiping-update-wrapper">
                       <div className="cart-shiping-update">
-                        <Link to={process.env.PUBLIC_URL + '/shop-grid-standard'}>
+                        <Link to={process.env.PUBLIC_URL + '/admin-product-regist'}>
                           {t('admin.product_regist')}
                         </Link>
                       </div>
