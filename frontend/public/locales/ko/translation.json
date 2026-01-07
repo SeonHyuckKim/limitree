@@ -330,6 +330,9 @@
       "saleCount": "saleCount",
       "category": "category",
       "tag": "tag"      
-    }    
+    },
+    "delete" : "삭제",
+    "empty" : "등록된 제품이 없습니다."
+
   }
 }

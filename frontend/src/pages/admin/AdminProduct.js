@@ -53,17 +53,13 @@ const AdminProduct = () => {
     setCurrentData(sortedProducts.slice(offset, offset + pageLimit));
   }, [offset, products, sortType, sortValue, filterSortType, filterSortValue]);
 
+
   return (
     <Fragment>
       <SEO titleTemplate={t('cart.title')} description={t('cart.description')} />
 
       <LayoutOne headerTop="visible">
-        <Breadcrumb
-          pages={[
-            { label: t('breadcrumb.home'), path: process.env.PUBLIC_URL + '/' },
-            { label: t('breadcrumb.cart'), path: process.env.PUBLIC_URL + pathname },
-          ]}
-        />
+
 
         <div className="cart-main-area pt-90 pb-100">
           <div className="container">
@@ -77,95 +73,77 @@ const AdminProduct = () => {
                       <table>
                         <thead>
                           <tr>
-                            <th>{t('cart.table.image')}</th>
-                            <th>{t('cart.table.product_name')}</th>
-                            <th>{t('cart.table.unit_price')}</th>
-                            <th>{t('cart.table.qty')}</th>
-                            <th>{t('cart.table.subtotal')}</th>
-                            <th>{t('cart.table.action')}</th>
+                            <th>{t('admin.ptoduct_table.id')}</th>
+                            <th>{t('admin.ptoduct_table.name')}</th>
+                            <th>{t('admin.ptoduct_table.price')}</th>
+                            <th>{t('admin.ptoduct_table.discount')}</th>
+                            <th>{t('admin.ptoduct_table.rating')}</th>
+                            <th>{t('admin.ptoduct_table.saleCount')}</th>
+                            <th>{t('admin.ptoduct_table.new')}</th>
+                            <th>{t('admin.ptoduct_table.sku')}</th>
+                            <th>{t('admin.ptoduct_table.category')}</th>
+                            <th>{t('admin.ptoduct_table.ratitagng')}</th>
+                            <th>{t('admin.ptoduct_table.offerEnd')}</th>
+                            <th>{t('admin.delete')}</th>
                           </tr>
                         </thead>
                         <tbody>
-                          {products.map((cartItem) => {
-                            const discountedPrice = getDiscountPrice(
-                              cartItem.price,
-                              cartItem.discount
-                            );
-
-
+                          {products.map((product) => {
                             return (
-                              <tr key={cartItem.cartItemId}>
+                              
+                              <tr key={product.id}>
                                 <td className="product-thumbnail">
-                                  <Link to={process.env.PUBLIC_URL + '/product/' + cartItem.id}>
+                                  <Link to={process.env.PUBLIC_URL + '/product/' + product.id}>
                                     <img
                                       className="img-fluid"
-                                      src={process.env.PUBLIC_URL + cartItem.image[0]}
-                                      alt={cartItem.name}
+                                      src={process.env.PUBLIC_URL + product.image[0]}
+                                      alt={product.name}
                                     />
                                   </Link>
                                 </td>
 
                                 <td className="product-name">
-                                  <Link to={process.env.PUBLIC_URL + '/product/' + cartItem.id}>
-                                    {cartItem.name}
+                                  <Link to={process.env.PUBLIC_URL + '/product/' + product.id}>
+                                    {product.name}
                                   </Link>
-
-                                  {cartItem.selectedProductColor &&
-                                    cartItem.selectedProductSize && (
-                                      <div className="cart-item-variation">
-                                        <span>
-                                          {t('cart.color')}: {cartItem.selectedProductColor}
-                                        </span>
-                                        <span>
-                                          {t('cart.size')}: {cartItem.selectedProductSize}
-                                        </span>
-                                      </div>
-                                    )}
                                 </td>
 
                                 <td className="product-price-cart">
-                                  {discountedPrice ? (
-                                    <Fragment>
-                                      <span className="amount old">
-                                        1000
-                                      </span>
-                                      <span className="amount">
-                                        1000
-                                      </span>
-                                    </Fragment>
-                                  ) : (
-                                    <span className="amount">
-                                      1000
-                                    </span>
-                                  )}
+                                  {product.price}
                                 </td>
 
                                 <td className="product-quantity">
                                   <div className="cart-plus-minus">
-                                    <button
-                                      className="dec qtybutton"
-                            
-                                    >
-                                      -
-                                    </button>
-                                    <input
-                                      className="cart-plus-minus-box"
-                                      type="text"
-                                      value={cartItem.quantity}
-                                      readOnly
-                                    />
-                                    <button
-                                      className="inc qtybutton"
-                                       onClick={() => alert("증가")}
-
-                                    >
-                                      +
-                                    </button>
+                                    {product.discount}
                                   </div>
                                 </td>
 
                                 <td className="product-subtotal">
-                                  1000
+                                  {product.rating}
+                                </td>
+
+                                <td className="product-remove">
+                                  {product.saleCount}
+                                </td>
+
+                                <td className="product-remove">
+                                  {product.isNew}
+                                </td>
+
+                                <td className="product-remove">
+                                  {product.sku}
+                                </td>
+
+                                <td className="product-remove">
+                                  {product.category}
+                                </td>
+
+                                <td className="product-remove">
+                                  {product.ratitagng}
+                                </td>
+
+                                <td className="product-remove">
+                                   {product.offerEnd}
                                 </td>
 
                                 <td className="product-remove">
@@ -200,81 +178,7 @@ const AdminProduct = () => {
                   </div>
                 </div>
 
-                {/* 하단 3컬럼 */}
-                <div className="row">
-                  <div className="col-lg-4 col-md-6">
-                    <div className="cart-tax">
-                      <div className="title-wrap">
-                        <h4 className="cart-bottom-title section-bg-gray">
-                          {t('cart.shipping_tax')}
-                        </h4>
-                      </div>
-                      <div className="tax-wrapper">
-                        <p>{t('cart.shipping_desc')}</p>
 
-                        <div className="tax-select-wrapper">
-                          <div className="tax-select">
-                            <label>{t('cart.country')}</label>
-                            <select className="email s-email s-wid">
-                              <option>Bangladesh</option>
-                              <option>Albania</option>
-                              <option>Belgium</option>
-                            </select>
-                          </div>
-                          <div className="tax-select">
-                            <label>{t('cart.state')}</label>
-                            <select className="email s-email s-wid">
-                              <option>Dhaka</option>
-                              <option>Tirana</option>
-                              <option>Brussels</option>
-                            </select>
-                          </div>
-                          <div className="tax-select">
-                            <label>{t('cart.zip')}</label>
-                            <input type="text" />
-                          </div>
-                          <button className="cart-btn-2">{t('cart.get_quote')}</button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="col-lg-4 col-md-6">
-                    <div className="discount-code-wrapper">
-                      <div className="title-wrap">
-                        <h4 className="cart-bottom-title section-bg-gray">
-                          {t('cart.coupon_title')}
-                        </h4>
-                      </div>
-                      <div className="discount-code">
-                        <p>{t('cart.coupon_desc')}</p>
-                        <form>
-                          <input type="text" />
-                          <button className="cart-btn-2">{t('cart.apply_coupon')}</button>
-                        </form>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="col-lg-4 col-md-12">
-                    <div className="grand-totall">
-                      <div className="title-wrap">
-                        <h4 className="cart-bottom-title section-bg-gary-cart">
-                          {t('cart.total')}
-                        </h4>
-                      </div>
-                      <h5>
-                        {t('cart.total_products')}{' '}
-                        <span>1000</span>
-                      </h5>
-                      <h4 className="grand-totall-title">
-                        {t('cart.grand_total')}{' '}
-                        <span>10000</span>
-                      </h4>
-                      <Link to={process.env.PUBLIC_URL + '/checkout'}>{t('cart.checkout')}</Link>
-                    </div>
-                  </div>
-                </div>
               </Fragment>
             ) : (
               <div className="row">
@@ -284,11 +188,8 @@ const AdminProduct = () => {
                       <i className="pe-7s-cart"></i>
                     </div>
                     <div className="item-empty-area__text">
-                      {t('cart.empty')}
+                      {t('admin.empty')}
                       <br />
-                      <Link to={process.env.PUBLIC_URL + '/shop-grid-standard'}>
-                        {t('cart.shop_now')}
-                      </Link>
                     </div>
                   </div>
                 </div>
