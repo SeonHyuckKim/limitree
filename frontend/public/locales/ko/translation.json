@@ -387,7 +387,6 @@
     "delete" : "삭제",
     "empty" : "등록된 제품이 없습니다.", 
     "product_regist" : "제품 등록하기",
-    "product_deleteAll" : "제품 등록하기"
-
+    "product_deleteAll" : "제품 전체 삭제"
   }
 }
