@@ -76,6 +76,16 @@ public void deleteById(Long id){
 }
 /************************논리적 삭제도 한번 고민해보기 *********************/
 
+/*
+    상품 전체삭제
+*/
+@Transactional
+public long deleteAll(){
+    long count = productRepository.count(); // 상품 총 개수
+    productRepository.deleteAll();
+    return count;
+}
+
 
 /*
     유효성 체크 메서드
