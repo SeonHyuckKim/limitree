@@ -1,0 +1,190 @@
+import { Fragment, useContext, useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+
+import SEO from '../../components/seo';
+
+import LayoutOne from '../../layouts/LayoutOne';
+import { ShopGlobalCommonContext } from '../../App';
+
+import { getSortedProducts } from '../../helpers/product';
+import { useTranslation } from 'react-i18next';
+
+
+
+
+const AdminProduct = () => {
+    
+
+  const [ setLayout] = useState('grid three-column');
+  const [sortType, setSortType] = useState('');
+  const [sortValue, setSortValue] = useState('');
+  const [filterSortType, setFilterSortType] = useState('');
+  const [filterSortValue, setFilterSortValue] = useState('');
+  const [offset] = useState(0);
+  const [currentData, setCurrentData] = useState([]);
+  const [sortedProducts, setSortedProducts] = useState([]);
+  const { products } = useContext(ShopGlobalCommonContext);
+
+  const pageLimit = 15;
+
+const { t } = useTranslation();
+  useEffect(() => {
+    //producApi로 productList 요청
+    let sortedProducts = getSortedProducts(products, sortType, sortValue);
+    const filterSortedProducts = getSortedProducts(sortedProducts, filterSortType, filterSortValue);
+    sortedProducts = filterSortedProducts;
+    setSortedProducts(sortedProducts);
+    setCurrentData(sortedProducts.slice(offset, offset + pageLimit));
+  }, [offset, products, sortType, sortValue, filterSortType, filterSortValue]);
+  const {
+    deleteFromAdminProductHandler
+  } = useContext(ShopGlobalCommonContext);
+  return (
+    <Fragment>
+      <SEO titleTemplate={t('cart.title')} description={t('cart.description')} />
+
+      <LayoutOne headerTop="visible">
+
+
+        <div className="cart-main-area pt-90 pb-100">
+          <div className="container">
+            {products && products.length >= 1 ? (
+              <Fragment>
+                <h3 className="cart-page-title">{t('admin.product_list')}</h3>
+
+                <div className="row">
+                  <div className="col-12">
+                    <div className="table-content table-responsive cart-table-content">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>{t('admin.product_table.id')}</th>
+                            <th>{t('admin.product_table.name')}</th>
+                            <th>{t('admin.product_table.price')}</th>
+                            <th>{t('admin.product_table.discount')}</th>
+                            <th>{t('admin.product_table.rating')}</th>
+                            <th>{t('admin.product_table.saleCount')}</th>
+                            <th>{t('admin.product_table.new')}</th>
+                            <th>{t('admin.product_table.sku')}</th>
+                            <th>{t('admin.product_table.category')}</th>
+                            <th>{t('admin.product_table.rating')}</th>
+                            <th>{t('admin.product_table.offerEnd')}</th>
+                            <th>{t('admin.delete')}</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {products.map((product) => {
+                            return (
+                              
+                              <tr key={product.id}>
+                                <td className="product-thumbnail">
+                                  <Link to={process.env.PUBLIC_URL + '/product/' + product.id}>
+                                    <img
+                                      className="img-fluid"
+                                      src={process.env.PUBLIC_URL + product.image[0]}
+                                      alt={product.name}
+                                    />
+                                  </Link>
+                                </td>
+
+                                <td className="product-name">
+                                  <Link to={process.env.PUBLIC_URL + '/product/' + product.id}>
+                                    {product.name}
+                                  </Link>
+                                </td>
+
+                                <td className="product-price-cart">
+                                  {product.price}
+                                </td>
+
+                                <td className="product-quantity">
+                                  <div className="cart-plus-minus">
+                                    {product.discount}
+                                  </div>
+                                </td>
+
+                                <td className="product-subtotal">
+                                  {product.rating}
+                                </td>
+
+                                <td className="product-remove">
+                                  {product.saleCount}
+                                </td>
+
+                                <td className="product-remove">
+                                  {product.new}안녀ㅑㅇ
+                                </td>
+
+                                <td className="product-remove">
+                                  {product.sku}
+                                </td>
+
+                                <td className="product-remove">
+                                  {product.category}
+                                </td>
+
+                                <td className="product-remove">
+                                  {product.rating}
+                                </td>
+
+                                <td className="product-remove">
+                                   {product.offerEnd}
+                                </td>
+
+                                <td className="product-remove">
+                                  <button
+                                    onClick={() => deleteFromAdminProductHandler(product.id)}
+                                  >
+                                    <i className="fa fa-times"></i>
+                                  </button>
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 하단 버튼 */}
+                <div className="row">
+                  <div className="col-lg-12">
+                    <div className="cart-shiping-update-wrapper">
+                      <div className="cart-shiping-update">
+                        <Link to={process.env.PUBLIC_URL + '/shop-grid-standard'}>
+                          {t('admin.product_regist')}
+                        </Link>
+                      </div>
+                      <div className="cart-clear">
+                        <button onClick="">{t('admin.product_deleteAll')}</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+
+              </Fragment>
+            ) : (
+              <div className="row">
+                <div className="col-lg-12">
+                  <div className="item-empty-area text-center">
+                    <div className="item-empty-area__icon mb-30">
+                      <i className="pe-7s-cart"></i>
+                    </div>
+                    <div className="item-empty-area__text">
+                      {t('admin.empty')}
+                      <br />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </LayoutOne>
+    </Fragment>
+  );
+};
+
+export default AdminProduct;
