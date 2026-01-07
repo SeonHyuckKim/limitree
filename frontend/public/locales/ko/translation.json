@@ -370,6 +370,7 @@
 },
 
   "admin": {
+    "admin-list":"관리자 운영 메뉴",
     "product_list": "어드민 프로덕트 리스트",
     "product_table": {
       "id": "제품 아이디",
@@ -389,4 +390,5 @@
     "product_regist" : "제품 등록하기",
     "product_deleteAll" : "제품 전체 삭제"
   }
+
 }
