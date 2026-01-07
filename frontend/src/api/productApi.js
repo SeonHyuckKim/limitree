@@ -45,4 +45,13 @@ export const deleteProductById=async(productId)=>{
     });
     const responseJsonObject= await response.json();
   return responseJsonObject;
+
+
+
+  /*
+    상품 전체삭제
+  */
+ /* export const deleteAll = async()=>{
+  
+ } */
 }
