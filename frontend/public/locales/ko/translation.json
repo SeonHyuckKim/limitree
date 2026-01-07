@@ -316,6 +316,7 @@
     "forgotPassword": "비밀번호를 잊으셨나요?",
     "loggingIn": "로그인 중..."
   },
+
    "myAccount": {
     "seoTitle": "마이페이지",
     "seoDescription": "마이페이지",
@@ -365,8 +366,8 @@
       "cancelOrder": "주문 취소",
       "cancelConfirm": "이 주문을 취소하시겠습니까?",
       "empty": "주문 내역이 없습니다."
-    },
-
+    }
+  },
   "admin": {
     "product_list": "어드민 프로덕트 리스트",
     "ptoduct_table": {
@@ -383,5 +384,4 @@
       "tag": "tag"      
     }    
   }
-}
 }
