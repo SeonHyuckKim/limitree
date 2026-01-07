@@ -39,7 +39,6 @@ const { t } = useTranslation();
   const deleteFromAdminProduct=async (productId)=>{
 
    const test = await productApi.deleteProductById(productId);
-   console.log("왜 안지워져....", test);
   };
 
   const deleteFromAdminProductAll=async ()=>{
