@@ -66,3 +66,10 @@ export const userLoginAction = async (sendJsonObject) => {
   });
   return await response.json();
 };
+export const userListAction = async () => {
+  const response = await fetch(`${BACKEND_SERVER}/user`, {
+    method: "GET",
+    credentials: "include",
+  });
+  return await response.json();
+};
