@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import * as userApi from "../api/userApi";
-import * as responseStatusCode from "../api/ResponseStatusCode";
+import * as responseStatusCode from "../api/responseStatusCode";
 import cogoToast from "cogo-toast";
 
 export const useUser = () => {
@@ -59,6 +59,46 @@ export const useUser = () => {
       setLoading(false);
     }
   };
+  const userModifyAtion= async({ userId,password ,password2})=>{
+     if(password ===""){
+        cogoToast.error("비번을 입력하십시요.");
+        return;
+      }
+      if(password2 ===""){
+        cogoToast.error("비번확인을 입력하십시요.");
+        return;
+      }
+      if(password !==password2){
+        cogoToast.error("비밀번호와 비밀번호 확인은 일치하여야합니다.");
+        return;
+      }
+      const requestBody = {
+        userId,
+        password
+      };
+      try{
+      setLoading(true);
+      const responseJsonObject = await userApi.userModifyAction(requestBody);
+      console.log(responseJsonObject)
+      if (responseJsonObject.status === responseStatusCode.UPDATE_USER) {
+        setIsLogin(true);
+        setLoginUser(responseJsonObject.data);
+        cogoToast.success("비밀번호 변경 성공");
+        return true;
+      } else {
+        cogoToast.warn(responseJsonObject.message || "비밀번호 변경 실패");
+        return false;
+      }
+      }
+      catch(err){
+        setError(err);
+        cogoToast.error("비밀번호 변경 중 오류 발생");
+        return false;
+      }finally {
+      setLoading(false);
+      }
+  };
+
   const userWriteAtion= async({userId, password ,password2,name,email})=>{
       if(userId ===""){
         cogoToast.error("아이디를 입력하십시요.");
@@ -84,7 +124,7 @@ export const useUser = () => {
         cogoToast.error("비밀번호와 비밀번호 확인은 일치하여야합니다.");
         return;
       }
-       const requestBody = {
+      const requestBody = {
       userId,
       password,
       name,
@@ -150,5 +190,6 @@ export const useUser = () => {
     logout,
     loginCheck,
     userWriteAtion,
+    userModifyAtion
   };
 };
