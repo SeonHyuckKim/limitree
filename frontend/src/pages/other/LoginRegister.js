@@ -6,13 +6,15 @@ import SEO from "../../components/seo";
 import LayoutOne from "../../layouts/LayoutOne";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
 import { useUserContext } from "../../context/UserContext";
-import { useTranslation } from "react-i18next"; // ★ 추가
+import { useTranslation } from "react-i18next";
+
+import { userLoginCheck } from "../../api/userApi";
 
 const LoginRegister = () => {
   let { pathname } = useLocation();
   const navigate = useNavigate();
   const { login, loading, userWriteAtion } = useUserContext();
-  const { t } = useTranslation(); // ★ 추가
+  const { t } = useTranslation();
 
   const [userId, setUserId] = useState("");
   const [password, setPassword] = useState("");
@@ -20,6 +22,7 @@ const LoginRegister = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
 
+  // ✅ 1) 로그인 함수 (기존 그대로)
   const handleLogin = async (e) => {
     e.preventDefault();
     const success = await login({ userId, password });
@@ -28,6 +31,14 @@ const LoginRegister = () => {
     }
   };
 
+  // ✅ 2) 로그인 체크 테스트 함수 (handleLogin 밖!)
+  const testLoginCheck = async () => {
+    const result = await userLoginCheck();
+    console.log("🔥 로그인 체크 결과:", result);
+    alert("콘솔(Console)에서 결과를 확인하세요");
+  };
+
+  // ✅ 3) 회원가입 함수 (기존 그대로)
   const handleWriteAction = async (e) => {
     e.preventDefault();
     const success = await userWriteAtion({
@@ -35,7 +46,7 @@ const LoginRegister = () => {
       password,
       password2,
       name,
-      email
+      email,
     });
     if (success) {
       navigate("/");
@@ -44,18 +55,12 @@ const LoginRegister = () => {
 
   return (
     <Fragment>
-      <SEO
-        titleTemplate={t("auth.login")}
-        description={t("auth.loginDescription")}
-      />
+      <SEO titleTemplate={t("auth.login")} description={t("auth.loginDescription")} />
       <LayoutOne headerTop="visible">
         <Breadcrumb
           pages={[
             { label: t("common.home"), path: process.env.PUBLIC_URL + "/" },
-            {
-              label: t("auth.loginRegister"),
-              path: process.env.PUBLIC_URL + pathname
-            }
+            { label: t("auth.loginRegister"), path: process.env.PUBLIC_URL + pathname },
           ]}
         />
 
@@ -96,22 +101,28 @@ const LoginRegister = () => {
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                               />
+
                               <div className="button-box">
                                 <div className="login-toggle-btn">
                                   <input type="checkbox" />
-                                  <label className="ml-10">
-                                    {t("auth.rememberMe")}
-                                  </label>
+                                  <label className="ml-10">{t("auth.rememberMe")}</label>
                                   <Link to={process.env.PUBLIC_URL + "/"}>
                                     {t("auth.forgotPassword")}
                                   </Link>
                                 </div>
+
                                 <button type="submit" disabled={loading}>
-                                  <span>
-                                    {loading
-                                      ? t("auth.loggingIn")
-                                      : t("auth.login")}
-                                  </span>
+                                  <span>{loading ? t("auth.loggingIn") : t("auth.login")}</span>
+                                </button>
+
+                                {/* ✅ 여기! 테스트 버튼 추가 */}
+                                <button
+                                  type="button"
+                                  onClick={testLoginCheck}
+                                  disabled={loading}
+                                  style={{ marginTop: 10 }}
+                                >
+                                  로그인 체크 테스트
                                 </button>
                               </div>
                             </form>
@@ -149,6 +160,7 @@ const LoginRegister = () => {
                                 placeholder={t("auth.email")}
                                 onChange={(e) => setEmail(e.target.value)}
                               />
+
                               <div className="button-box">
                                 <button type="submit" disabled={loading}>
                                   <span>{t("auth.register")}</span>

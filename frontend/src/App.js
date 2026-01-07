@@ -49,7 +49,9 @@ const Checkout = lazy(() => import('./pages/other/Checkout'));
 const NotFound = lazy(() => import('./pages/other/NotFound'));
 const OrderComplete = lazy(() => import('./pages/other/OrderComplete'));
 //admin
-const AdminProduct = lazy(() => import('./pages/admin/AdminProduct'));
+const AdminOrder = lazy(() => import('./pages/admin/AdminOrder'));
+const AdminProduct = lazy(() => import('./pages/admin/product/AdminProduct'));
+const AdminProductRegist = lazy(() => import('./pages/admin/product/AdminProductRegist'));
 
 /* ======================
    Context
@@ -80,7 +82,6 @@ const App = () => {
     useCompare(compareData);
   const { orders, setOrders, addOrder, deleteOrder, deleteAllOrders } = useOrders(ordersData);
   const { products} = useProducts([]);
-
   
   /* ======================
      user
@@ -166,6 +167,8 @@ const App = () => {
               </Route>
               
               <Route path="/admin-product" element={<AdminProduct />} />
+              <Route path="/admin-order" element={<AdminOrder />} />
+              <Route path="/admin-product-regist" element={<AdminProductRegist />} />
 
               <Route path="*" element={<NotFound />} />
             </Routes>
