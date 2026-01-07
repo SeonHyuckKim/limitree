@@ -1,49 +1,33 @@
 import { Fragment, useContext, useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
 
 import SEO from '../../components/seo';
-import { getDiscountPrice } from '../../helpers/product';
+
 import LayoutOne from '../../layouts/LayoutOne';
-import Breadcrumb from '../../wrappers/breadcrumb/Breadcrumb';
 import { ShopGlobalCommonContext } from '../../App';
 
 import { getSortedProducts } from '../../helpers/product';
+import { useTranslation } from 'react-i18next';
 
 
 
 
 const AdminProduct = () => {
-    const { t } = useTranslation();
+    
 
-  const [layout, setLayout] = useState('grid three-column');
+  const [ setLayout] = useState('grid three-column');
   const [sortType, setSortType] = useState('');
   const [sortValue, setSortValue] = useState('');
   const [filterSortType, setFilterSortType] = useState('');
   const [filterSortValue, setFilterSortValue] = useState('');
-  const [offset, setOffset] = useState(0);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [offset] = useState(0);
   const [currentData, setCurrentData] = useState([]);
   const [sortedProducts, setSortedProducts] = useState([]);
   const { products } = useContext(ShopGlobalCommonContext);
 
   const pageLimit = 15;
-  let { pathname } = useLocation();
 
-  const getLayout = (layout) => {
-    setLayout(layout);
-  };
-
-  const getSortParams = (sortType, sortValue) => {
-    setSortType(sortType);
-    setSortValue(sortValue);
-  };
-
-  const getFilterSortParams = (sortType, sortValue) => {
-    setFilterSortType(sortType);
-    setFilterSortValue(sortValue);
-  };
-
+const { t } = useTranslation();
   useEffect(() => {
     //producApi로 productList 요청
     let sortedProducts = getSortedProducts(products, sortType, sortValue);
@@ -52,8 +36,9 @@ const AdminProduct = () => {
     setSortedProducts(sortedProducts);
     setCurrentData(sortedProducts.slice(offset, offset + pageLimit));
   }, [offset, products, sortType, sortValue, filterSortType, filterSortValue]);
-
-
+  const {
+    deleteFromAdminProductHandler
+  } = useContext(ShopGlobalCommonContext);
   return (
     <Fragment>
       <SEO titleTemplate={t('cart.title')} description={t('cart.description')} />
@@ -73,17 +58,17 @@ const AdminProduct = () => {
                       <table>
                         <thead>
                           <tr>
-                            <th>{t('admin.ptoduct_table.id')}</th>
-                            <th>{t('admin.ptoduct_table.name')}</th>
-                            <th>{t('admin.ptoduct_table.price')}</th>
-                            <th>{t('admin.ptoduct_table.discount')}</th>
-                            <th>{t('admin.ptoduct_table.rating')}</th>
-                            <th>{t('admin.ptoduct_table.saleCount')}</th>
-                            <th>{t('admin.ptoduct_table.new')}</th>
-                            <th>{t('admin.ptoduct_table.sku')}</th>
-                            <th>{t('admin.ptoduct_table.category')}</th>
-                            <th>{t('admin.ptoduct_table.ratitagng')}</th>
-                            <th>{t('admin.ptoduct_table.offerEnd')}</th>
+                            <th>{t('admin.product_table.id')}</th>
+                            <th>{t('admin.product_table.name')}</th>
+                            <th>{t('admin.product_table.price')}</th>
+                            <th>{t('admin.product_table.discount')}</th>
+                            <th>{t('admin.product_table.rating')}</th>
+                            <th>{t('admin.product_table.saleCount')}</th>
+                            <th>{t('admin.product_table.new')}</th>
+                            <th>{t('admin.product_table.sku')}</th>
+                            <th>{t('admin.product_table.category')}</th>
+                            <th>{t('admin.product_table.rating')}</th>
+                            <th>{t('admin.product_table.offerEnd')}</th>
                             <th>{t('admin.delete')}</th>
                           </tr>
                         </thead>
@@ -127,7 +112,7 @@ const AdminProduct = () => {
                                 </td>
 
                                 <td className="product-remove">
-                                  {product.isNew}
+                                  {product.new}안녀ㅑㅇ
                                 </td>
 
                                 <td className="product-remove">
@@ -139,7 +124,7 @@ const AdminProduct = () => {
                                 </td>
 
                                 <td className="product-remove">
-                                  {product.ratitagng}
+                                  {product.rating}
                                 </td>
 
                                 <td className="product-remove">
@@ -148,7 +133,7 @@ const AdminProduct = () => {
 
                                 <td className="product-remove">
                                   <button
-                                    onClick={() => alert("야이디로 삭제")}
+                                    onClick={() => deleteFromAdminProductHandler(product.id)}
                                   >
                                     <i className="fa fa-times"></i>
                                   </button>
@@ -168,11 +153,11 @@ const AdminProduct = () => {
                     <div className="cart-shiping-update-wrapper">
                       <div className="cart-shiping-update">
                         <Link to={process.env.PUBLIC_URL + '/shop-grid-standard'}>
-                          {t('cart.continue_shopping')}
+                          {t('admin.product_regist')}
                         </Link>
                       </div>
                       <div className="cart-clear">
-                        <button onClick={alert("아이템 다지우기")}>{t('cart.clear_cart')}</button>
+                        <button onClick="">{t('admin.product_deleteAll')}</button>
                       </div>
                     </div>
                   </div>
