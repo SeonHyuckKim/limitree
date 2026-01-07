@@ -15,6 +15,10 @@ import { useOrders } from './hooks/useOrders';
 
 import { useProducts } from './hooks/useProducts';
 
+import UserListPage from "./pages/admin/users/UserListPage";
+import AdminLayout from "./layouts/AdminLayout";
+import UserDetailPage from "./pages/admin/users/UserDetailPage";
+
 
 
 
@@ -156,6 +160,11 @@ const App = () => {
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/order-complete" element={<OrderComplete />} />
 
+              <Route path="/admin" element={<AdminLayout />}>
+              <Route path="/admin/users" element={<UserListPage />} />
+              <Route path="/admin/users/:id" element={<UserDetailPage />} />
+              </Route>
+              
               <Route path="/admin-product" element={<AdminProduct />} />
 
               <Route path="*" element={<NotFound />} />
