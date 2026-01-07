@@ -31,8 +31,11 @@ const LayoutOne = ({
 };
 
 LayoutOne.propTypes = {
-  children: PropTypes.node
- 
+  children: PropTypes.node,
+  headerContainerClass: PropTypes.string,
+  headerPaddingClass: PropTypes.string,
+  headerPositionClass: PropTypes.string,
+  headerTop: PropTypes.string
 };
 
 export default LayoutOne;

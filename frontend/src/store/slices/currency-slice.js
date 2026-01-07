@@ -3,9 +3,9 @@ const { createSlice } = require('@reduxjs/toolkit');
 const currencySlice = createSlice({
     name: "currency",
     initialState: {
-        currencySymbol: " 원",
-        currencyName: "KRW",
-        currencyRate: 1350
+        currencySymbol: "€",
+        currencyName: "EUR",
+        currencyRate: 1
     },
     reducers: {
         setCurrency(state, action) {
@@ -31,15 +31,6 @@ const currencySlice = createSlice({
                     currencyRate: 1,
                     currencyName
                 };
-                
-            }
-             if (currencyName === "KRW") {
-                return state = {
-                    currencySymbol: " 원",
-                    currencyRate: 1470,
-                    currencyName
-                };
-                
             }
         }
     },

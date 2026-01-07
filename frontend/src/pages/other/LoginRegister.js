@@ -1,121 +1,64 @@
-import React, { Fragment, useContext, useRef, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom"; 
+import React, { Fragment, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import Tab from "react-bootstrap/Tab";
 import Nav from "react-bootstrap/Nav";
 import SEO from "../../components/seo";
 import LayoutOne from "../../layouts/LayoutOne";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
-import { useTranslation } from "react-i18next";
-import * as userApi from "../../api/userApi";
-import * as ResponseStatusCode from "../../api/ResponseStatusCode";
-import * as ResponseMessage from "../../api/ResponseMessage";
-import { setCookie } from "../../util/cookieUtil";
-import { UserContext } from "../../App";
-import KakaoLoginComponent from "../../components/KakaoLoginComponent";
+import { useUserContext } from "../../context/UserContext";
+import { useTranslation } from "react-i18next"; // ★ 추가
 
 const LoginRegister = () => {
-  const { t } = useTranslation();
   let { pathname } = useLocation();
-    const { loginStatus, setLoginStatus } = useContext(UserContext);
-  const loginFormRef = useRef();
   const navigate = useNavigate();
-  const [user, setUser] = useState({
-    userId: "",
-    password: "",
-    name: "",
-    email: ""
-  });
-  const [message, setMessage] = useState({
-    id: "",
-    password: ""
-  });
-  const handleChangeLoginForm = (e) => {
-    setUser({
-      ...user,
-      [e.target.name]: e.target.value
-    });
-  };
-  const userLoginAction = async () => {
-    const f = loginFormRef.current;
-    if (f.userId.value === "") {
-      alert("사용자아이디를 입력하세요");
-      f.userId.focus();
-      return;
-    }
-    if (f.password.value === "") {
-      alert("비밀번호를 입력하세요"); 
-      f.password.focus();
-      return;
-    }
-    const responseJsonObject = await userApi.userLoginAction(user);
-    console.log("UserLoginFormPage response:", responseJsonObject);
-    switch (responseJsonObject.status) {
-      case ResponseStatusCode.LOGIN_SUCCESS:
-        setCookie("member", JSON.stringify(responseJsonObject.data), 1);
-        
-        setLoginStatus({
-          isLogin: true,
-          loginUser: responseJsonObject.data
-        });
-        navigate("/");
-        break;
-      case ResponseStatusCode.LOGIN_FAIL_NOT_FOUND_USER:
-        setMessage({
-          id: ResponseMessage.LOGIN_FAIL_NOT_FOUND_USER
-        });
-        break;
-      case ResponseStatusCode.LOGIN_FAIL_PASSWORD_MISMATCH_USER:
-        setMessage({
-          password: ResponseMessage.LOGIN_FAIL_PASSWORD_MISMATCH_USER
-        });
-        break;
-          default:
-         alert("알 수 없는 로그인 오류가 발생했습니다.");
-    }
-  }
-  const userWriteAction = async () => {
-    const f = loginFormRef.current;
-    if (f.userId.value === "") {
-      alert("사용자 아이디를 입력하세요");
-      f.userId.focus();
-      return;
-    }
-    if (f.password.value === "") {
-      alert("비밀번호를 입력하십시요.");
-      f.password.focus();
-      return;
-    }
-    if (f.email.value === "") {
-      alert("이메일 주소를 입력하십시요.");
-      f.email.focus();
-      return;
-    }
-    const responseJsonObject = await userApi.userWriteAction(user);
-    console.log(">>> UserWriteFormPage response:", responseJsonObject);
-    switch (responseJsonObject.status) {
-      case ResponseStatusCode.CREATED_USER:
-        navigate(`/`) 
-        break;
-      case ResponseStatusCode.CREATE_FAIL_EXISTED_USER:
-        setMessage(ResponseMessage.CREATE_FAIL_EXISTED_USER);
-        break; 
-    }
+  const { login, loading, userWriteAtion } = useUserContext();
+  const { t } = useTranslation(); // ★ 추가
 
-  }
+  const [userId, setUserId] = useState("");
+  const [password, setPassword] = useState("");
+  const [password2, setPassword2] = useState("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    const success = await login({ userId, password });
+    if (success) {
+      navigate("/");
+    }
+  };
+
+  const handleWriteAction = async (e) => {
+    e.preventDefault();
+    const success = await userWriteAtion({
+      userId,
+      password,
+      password2,
+      name,
+      email
+    });
+    if (success) {
+      navigate("/");
+    }
+  };
+
   return (
     <Fragment>
       <SEO
-        titleTemplate="Login"
-        description="Login page of flone react minimalist eCommerce template."
+        titleTemplate={t("auth.login")}
+        description={t("auth.loginDescription")}
       />
       <LayoutOne headerTop="visible">
-        {/* breadcrumb */}
-        <Breadcrumb 
+        <Breadcrumb
           pages={[
-            {label: t("home"), path: process.env.PUBLIC_URL + "/" },
-            {label: t("Login Register"), path: process.env.PUBLIC_URL + pathname }
-          ]} 
+            { label: t("common.home"), path: process.env.PUBLIC_URL + "/" },
+            {
+              label: t("auth.loginRegister"),
+              path: process.env.PUBLIC_URL + pathname
+            }
+          ]}
         />
+
         <div className="login-register-area pt-100 pb-100">
           <div className="container">
             <div className="row">
@@ -125,91 +68,92 @@ const LoginRegister = () => {
                     <Nav variant="pills" className="login-register-tab-list">
                       <Nav.Item>
                         <Nav.Link eventKey="login">
-                          <h4>{t("Login")}</h4>
+                          <h4>{t("auth.login")}</h4>
                         </Nav.Link>
                       </Nav.Item>
                       <Nav.Item>
                         <Nav.Link eventKey="register">
-                          <h4>{t("Register")}</h4>
+                          <h4>{t("auth.register")}</h4>
                         </Nav.Link>
                       </Nav.Item>
                     </Nav>
+
                     <Tab.Content>
+                      {/* LOGIN */}
                       <Tab.Pane eventKey="login">
                         <div className="login-form-container">
                           <div className="login-register-form">
-                            <form ref={loginFormRef}  >
+                            <form onSubmit={handleLogin}>
                               <input
                                 type="text"
-                                name="userId"
-                                placeholder={t("Username")}
-                                value={user.userId}
-                                onChange={handleChangeLoginForm}
+                                placeholder={t("auth.id")}
+                                value={userId}
+                                onChange={(e) => setUserId(e.target.value)}
                               />
-                              <font color="red" id="idMessage">
-                              {message.id}
-                              </font>
                               <input
                                 type="password"
-                                name="password"
-                                placeholder={t("Password")}
-                                 value={user.password}
-                                 onChange={handleChangeLoginForm}
+                                placeholder={t("auth.password")}
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
                               />
-                              <font color="red" id="passwordMessage">
-                              {message.password}
-                              </font>
                               <div className="button-box">
                                 <div className="login-toggle-btn">
                                   <input type="checkbox" />
-                                  <label className="ml-10">{t("Remember me")}</label>
+                                  <label className="ml-10">
+                                    {t("auth.rememberMe")}
+                                  </label>
                                   <Link to={process.env.PUBLIC_URL + "/"}>
-                                    {t("Forgot Password?")}
+                                    {t("auth.forgotPassword")}
                                   </Link>
                                 </div>
-                                <button type="button"  onClick={userLoginAction}>
-                                  <span>{t("Login")}</span>
-                                </button>
-                                <button type="button" className="kakao-button-box">
-                                 <KakaoLoginComponent />
+                                <button type="submit" disabled={loading}>
+                                  <span>
+                                    {loading
+                                      ? t("auth.loggingIn")
+                                      : t("auth.login")}
+                                  </span>
                                 </button>
                               </div>
-                              
                             </form>
                           </div>
                         </div>
                       </Tab.Pane>
+
+                      {/* REGISTER */}
                       <Tab.Pane eventKey="register">
                         <div className="login-form-container">
                           <div className="login-register-form">
-                            <form ref={loginFormRef}>
+                            <form onSubmit={handleWriteAction}>
                               <input
                                 type="text"
-                                name="userId"
-                                placeholder={t("Username")}
-                                value={user.userId}
-                                onChange={handleChangeLoginForm}
+                                placeholder={t("auth.id")}
+                                onChange={(e) => setUserId(e.target.value)}
                               />
                               <input
                                 type="password"
-                                name="password"
-                                placeholder={t("Password")}
-                                 value={user.password}
-                                 onChange={handleChangeLoginForm}
+                                placeholder={t("auth.password")}
+                                onChange={(e) => setPassword(e.target.value)}
+                              />
+                              <input
+                                type="password"
+                                placeholder={t("auth.passwordConfirm")}
+                                onChange={(e) => setPassword2(e.target.value)}
+                              />
+                              <input
+                                type="text"
+                                placeholder={t("auth.name")}
+                                onChange={(e) => setName(e.target.value)}
                               />
                               <input
                                 type="email"
-                                 name="email"
-                                placeholder={t("Email")}
-                                 value={user.email}
-                                 onChange={handleChangeLoginForm}
+                                placeholder={t("auth.email")}
+                                onChange={(e) => setEmail(e.target.value)}
                               />
                               <div className="button-box">
-                                <button type="button"  onClick={userWriteAction}>
-                                  <span>{t("Register")}</span>
+                                <button type="submit" disabled={loading}>
+                                  <span>{t("auth.register")}</span>
                                 </button>
-                              </div>               
-
+                              </div>
                             </form>
                           </div>
                         </div>
@@ -226,4 +170,4 @@ const LoginRegister = () => {
   );
 };
 
- export default LoginRegister;
+export default LoginRegister;

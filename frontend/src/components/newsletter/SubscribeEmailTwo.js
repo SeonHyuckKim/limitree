@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import clsx from "clsx";
 import MailchimpSubscribe from "react-mailchimp-subscribe";
-import { useTranslation } from "react-i18next";
+
 const CustomForm = ({
   status,
   message,
@@ -19,7 +19,7 @@ const CustomForm = ({
 
     email.value = "";
   };
-const { t } = useTranslation();
+
   return (
     <div className={clsx("subscribe-form-3", spaceTopClass)}>
       <div className="mc-form">
@@ -28,7 +28,7 @@ const { t } = useTranslation();
             className="email"
             ref={node => (email = node)}
             type="email"
-            placeholder= {t("Your Email Address")}
+            placeholder="Your Email Address"
             required
           />
         </div>
@@ -51,7 +51,7 @@ const { t } = useTranslation();
           className={`clear-3 ${subscribeBtnClass ? subscribeBtnClass : ""}`}
         >
           <button className="button" onClick={submit}>
-            {t("SUBSCRIBE")}
+            SUBSCRIBE
           </button>
         </div>
       </div>

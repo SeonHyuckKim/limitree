@@ -1,19 +1,26 @@
-import { Fragment } from "react"; 
-import { useSelector } from "react-redux";
-import { useParams, useLocation } from "react-router-dom";
-import SEO from "../../components/seo";
-import LayoutOne from "../../layouts/LayoutOne";
-import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
-import RelatedProductSlider from "../../wrappers/product/RelatedProductSlider";
-import ProductDescriptionTab from "../../wrappers/product/ProductDescriptionTab";
-import ProductImageDescription from "../../wrappers/product/ProductImageDescription";
+import { Fragment, useContext } from 'react';
+import { useParams, useLocation } from 'react-router-dom';
+import SEO from '../../components/seo';
+import LayoutOne from '../../layouts/LayoutOne';
+import Breadcrumb from '../../wrappers/breadcrumb/Breadcrumb';
+import RelatedProductSlider from '../../wrappers/product/RelatedProductSlider';
+import ProductDescriptionTab from '../../wrappers/product/ProductDescriptionTab';
+import ProductImageDescription from '../../wrappers/product/ProductImageDescription';
+
+// ✅ Redux 제거 → Context 사용
+import { ShopGlobalCommonContext } from '../../App';
 
 const ProductFixedImage = () => {
   let { pathname } = useLocation();
   let { id } = useParams();
-  const { products } = useSelector((state) => state.product);
-  const product = products.find(product => product.id === id);
 
+  // ✅ 기존 Redux → Context products 사용
+  const { products } = useContext(ShopGlobalCommonContext);
+
+  // ⚠️ id 타입 주의 (보통 params는 string)
+  const product = products.find((product) => String(product.id) === id);
+
+  if (!product) return null;
 
   return (
     <Fragment>
@@ -24,11 +31,11 @@ const ProductFixedImage = () => {
 
       <LayoutOne headerTop="visible">
         {/* breadcrumb */}
-        <Breadcrumb 
+        <Breadcrumb
           pages={[
-            {label: "Home", path: process.env.PUBLIC_URL + "/" },
-            {label: "Shop Product", path: process.env.PUBLIC_URL + pathname }
-          ]} 
+            { label: 'Home', path: process.env.PUBLIC_URL + '/' },
+            { label: 'Shop Product', path: process.env.PUBLIC_URL + pathname },
+          ]}
         />
 
         {/* product description with image */}
@@ -40,20 +47,13 @@ const ProductFixedImage = () => {
         />
 
         {/* product description tab */}
-        <ProductDescriptionTab
-          spaceBottomClass="pb-90"
-          productFullDesc={product.fullDescription}
-        />
+        <ProductDescriptionTab spaceBottomClass="pb-90" productFullDesc={product.fullDescription}product={product} />
 
         {/* related product slider */}
-        <RelatedProductSlider
-          spaceBottomClass="pb-95"
-          category={product.category[0]}
-        />
+        <RelatedProductSlider spaceBottomClass="pb-95" category={product.category[0]}   />
       </LayoutOne>
     </Fragment>
   );
 };
-
 
 export default ProductFixedImage;

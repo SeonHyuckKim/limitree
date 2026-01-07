@@ -1,21 +1,27 @@
-import { Fragment } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
-import { getDiscountPrice } from "../../helpers/product";
-import SEO from "../../components/seo";
-import LayoutOne from "../../layouts/LayoutOne";
-import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
-import Rating from "../../components/product/sub-components/ProductRating";
-import { addToCart } from "../../store/slices/cart-slice";
-import { deleteFromCompare } from "../../store/slices/compare-slice";
+import { Fragment, useContext } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { getDiscountPrice } from '../../helpers/product';
+import SEO from '../../components/seo';
+import LayoutOne from '../../layouts/LayoutOne';
+import Breadcrumb from '../../wrappers/breadcrumb/Breadcrumb';
+import Rating from '../../components/product/sub-components/ProductRating';
+import { ShopGlobalCommonContext } from '../../App';
+import cogoToast from 'cogo-toast';
 
 const Compare = () => {
-  const dispatch = useDispatch();
   let { pathname } = useLocation();
 
-  const currency = useSelector((state) => state.currency);
-  const { compareItems } = useSelector((state) => state.compare);
-  const { cartItems } = useSelector((state) => state.cart);
+  /* ===============================
+     ✅ Context (핵심)
+  =============================== */
+  const {
+    compareItems,
+    cartItems,
+    currency,
+    addToCartHandler,
+    deleteFromCompareHandler,
+    deleteAllFromCompareHandler,
+  } = useContext(ShopGlobalCommonContext);
 
   return (
     <Fragment>
@@ -23,14 +29,16 @@ const Compare = () => {
         titleTemplate="Compare"
         description="Compare page of flone react minimalist eCommerce template."
       />
+
       <LayoutOne headerTop="visible">
         {/* breadcrumb */}
-        <Breadcrumb 
+        <Breadcrumb
           pages={[
-            {label: "Home", path: process.env.PUBLIC_URL + "/" },
-            {label: "Compare", path: process.env.PUBLIC_URL + pathname }
-          ]} 
+            { label: 'Home', path: process.env.PUBLIC_URL + '/' },
+            { label: 'Compare', path: process.env.PUBLIC_URL + pathname },
+          ]}
         />
+
         <div className="compare-main-area pt-90 pb-100">
           <div className="container">
             {compareItems && compareItems.length >= 1 ? (
@@ -40,51 +48,47 @@ const Compare = () => {
                     <div className="compare-table table-responsive">
                       <table className="table table-bordered mb-0">
                         <tbody>
+                          {/* ================= PRODUCT INFO ================= */}
                           <tr>
                             <th className="title-column">Product Info</th>
+
                             {compareItems.map((compareItem, key) => {
-                              const cartItem = cartItems.find(
-                                item => item.id === compareItem.id
-                              );
+                              const cartItem = cartItems.find((item) => item.id === compareItem.id);
+
                               return (
                                 <td className="product-image-title" key={key}>
                                   <div className="compare-remove">
                                     <button
-                                      onClick={() =>
-                                        dispatch(deleteFromCompare(compareItem.id))
-                                      }
+                                      onClick={() => {
+                                        deleteFromCompareHandler(compareItem);
+                                        cogoToast.success('Removed from compare', {
+                                          position: 'bottom-left',
+                                        });
+                                      }}
                                     >
                                       <i className="pe-7s-trash" />
                                     </button>
                                   </div>
+
                                   <Link
-                                    to={
-                                      process.env.PUBLIC_URL +
-                                      "/product/" +
-                                      compareItem.id
-                                    }
+                                    to={process.env.PUBLIC_URL + '/product/' + compareItem.id}
                                     className="image"
                                   >
                                     <img
                                       className="img-fluid"
-                                      src={
-                                        process.env.PUBLIC_URL +
-                                        compareItem.image[0]
-                                      }
+                                      src={process.env.PUBLIC_URL + compareItem.image[0]}
                                       alt=""
                                     />
                                   </Link>
+
                                   <div className="product-title">
                                     <Link
-                                      to={
-                                        process.env.PUBLIC_URL +
-                                        "/product/" +
-                                        compareItem.id
-                                      }
+                                      to={process.env.PUBLIC_URL + '/product/' + compareItem.id}
                                     >
                                       {compareItem.name}
                                     </Link>
                                   </div>
+
                                   <div className="compare-btn">
                                     {compareItem.affiliateLink ? (
                                       <a
@@ -92,8 +96,7 @@ const Compare = () => {
                                         rel="noopener noreferrer"
                                         target="_blank"
                                       >
-                                        {" "}
-                                        Buy now{" "}
+                                        Buy now
                                       </a>
                                     ) : compareItem.variation &&
                                       compareItem.variation.length >= 1 ? (
@@ -102,32 +105,18 @@ const Compare = () => {
                                       >
                                         Select Option
                                       </Link>
-                                    ) : compareItem.stock &&
-                                      compareItem.stock > 0 ? (
+                                    ) : compareItem.stock && compareItem.stock > 0 ? (
                                       <button
-                                        onClick={() =>
-                                          dispatch(addToCart(compareItem))
-                                        }
-                                        className={
-                                          cartItem !== undefined &&
-                                          cartItem.quantity > 0
-                                            ? "active"
-                                            : ""
-                                        }
-                                        disabled={
-                                          cartItem !== undefined &&
-                                          cartItem.quantity > 0
-                                        }
-                                        title={
-                                          compareItem !== undefined
-                                            ? "Added to cart"
-                                            : "Add to cart"
-                                        }
+                                        onClick={() => {
+                                          addToCartHandler(compareItem);
+                                          cogoToast.success('Added to cart', {
+                                            position: 'bottom-left',
+                                          });
+                                        }}
+                                        className={cartItem ? 'active' : ''}
+                                        disabled={!!cartItem}
                                       >
-                                        {cartItem !== undefined &&
-                                        cartItem.quantity > 0
-                                          ? "Added"
-                                          : "Add to cart"}
+                                        {cartItem ? 'Added' : 'Add to cart'}
                                       </button>
                                     ) : (
                                       <button disabled className="active">
@@ -139,6 +128,8 @@ const Compare = () => {
                               );
                             })}
                           </tr>
+
+                          {/* ================= PRICE ================= */}
                           <tr>
                             <th className="title-column">Price</th>
                             {compareItems.map((compareItem, key) => {
@@ -146,29 +137,29 @@ const Compare = () => {
                                 compareItem.price,
                                 compareItem.discount
                               );
+
                               const finalProductPrice = (
                                 compareItem.price * currency.currencyRate
                               ).toFixed(2);
-                              const finalDiscountedPrice = (
-                                discountedPrice * currency.currencyRate
-                              ).toFixed(2);
+
+                              const finalDiscountedPrice = discountedPrice
+                                ? (discountedPrice * currency.currencyRate).toFixed(2)
+                                : null;
+
                               return (
                                 <td className="product-price" key={key}>
                                   {discountedPrice !== null ? (
                                     <Fragment>
                                       <span className="amount old">
-                                        {currency.currencySymbol +
-                                          finalProductPrice}
+                                        {currency.currencySymbol + finalProductPrice}
                                       </span>
                                       <span className="amount">
-                                        {currency.currencySymbol +
-                                          finalDiscountedPrice}
+                                        {currency.currencySymbol + finalDiscountedPrice}
                                       </span>
                                     </Fragment>
                                   ) : (
                                     <span className="amount">
-                                      {currency.currencySymbol +
-                                        finalProductPrice}
+                                      {currency.currencySymbol + finalProductPrice}
                                     </span>
                                   )}
                                 </td>
@@ -176,33 +167,47 @@ const Compare = () => {
                             })}
                           </tr>
 
+                          {/* ================= DESCRIPTION ================= */}
                           <tr>
                             <th className="title-column">Description</th>
-                            {compareItems.map((compareItem, key) => {
-                              return (
-                                <td className="product-desc" key={key}>
-                                  <p>
-                                    {compareItem.shortDescription
-                                      ? compareItem.shortDescription
-                                      : "N/A"}
-                                  </p>
-                                </td>
-                              );
-                            })}
+                            {compareItems.map((compareItem, key) => (
+                              <td className="product-desc" key={key}>
+                                <p>
+                                  {compareItem.shortDescription
+                                    ? compareItem.shortDescription
+                                    : 'N/A'}
+                                </p>
+                              </td>
+                            ))}
                           </tr>
 
+                          {/* ================= RATING ================= */}
                           <tr>
                             <th className="title-column">Rating</th>
-                            {compareItems.map((compareItem, key) => {
-                              return (
-                                <td className="product-rating" key={key}>
-                                  <Rating ratingValue={compareItem.rating} />
-                                </td>
-                              );
-                            })}
+                            {compareItems.map((compareItem, key) => (
+                              <td className="product-rating" key={key}>
+                                <Rating ratingValue={compareItem.rating} />
+                              </td>
+                            ))}
                           </tr>
                         </tbody>
                       </table>
+                    </div>
+
+                    {/* ================= CLEAR ================= */}
+                    <div className="cart-shiping-update-wrapper">
+                      <div className="cart-clear">
+                        <button
+                          onClick={() => {
+                            deleteAllFromCompareHandler();
+                            cogoToast.success('Compare cleared', {
+                              position: 'bottom-left',
+                            });
+                          }}
+                        >
+                          Clear Compare
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -215,10 +220,8 @@ const Compare = () => {
                       <i className="pe-7s-shuffle"></i>
                     </div>
                     <div className="item-empty-area__text">
-                      No items found in compare <br />{" "}
-                      <Link to={process.env.PUBLIC_URL + "/shop-grid-standard"}>
-                        Add Items
-                      </Link>
+                      No items found in compare <br />
+                      <Link to={process.env.PUBLIC_URL + '/shop-grid-standard'}>Add Items</Link>
                     </div>
                   </div>
                 </div>
@@ -232,4 +235,3 @@ const Compare = () => {
 };
 
 export default Compare;
-

@@ -1,13 +1,9 @@
-import PropTypes from "prop-types";
-import React, { Fragment, useState } from "react";
-import { Link } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import { getProductCartQuantity } from "../../helpers/product";
-import Rating from "./sub-components/ProductRating";
-import { addToCart } from "../../store/slices/cart-slice";
-import { addToWishlist } from "../../store/slices/wishlist-slice";
-import { addToCompare } from "../../store/slices/compare-slice";
-import { formatPrice } from "../../helpers/price";
+import PropTypes from 'prop-types';
+import React, { Fragment, useState, useContext } from 'react';
+import { Link } from 'react-router-dom';
+import { getProductCartQuantity } from '../../helpers/product';
+import Rating from './sub-components/ProductRating';
+import { ShopGlobalCommonContext } from '../../App'; // 1️⃣ Redux 대신 Context 사용
 
 const ProductDescriptionInfo = ({
   product,
@@ -15,22 +11,29 @@ const ProductDescriptionInfo = ({
   currency,
   finalDiscountedPrice,
   finalProductPrice,
-  cartItems,
-  wishlistItem,
-  compareItem,
 }) => {
-  const dispatch = useDispatch();
+  // 2️⃣ Context에서 상태와 핸들러 가져오기
+  const {
+    cartItems,
+    wishlistItems,
+    compareItems,
+    addToCartHandler,
+    addToWishlistHandler,
+    addToCompareHandler,
+  } = useContext(ShopGlobalCommonContext);
+
   const [selectedProductColor, setSelectedProductColor] = useState(
-    product.variation ? product.variation[0].color : ""
+    product.variation ? product.variation[0].color : ''
   );
   const [selectedProductSize, setSelectedProductSize] = useState(
-    product.variation ? product.variation[0].size[0].name : ""
+    product.variation ? product.variation[0].size[0].name : ''
   );
   const [productStock, setProductStock] = useState(
     product.variation ? product.variation[0].size[0].stock : product.stock
   );
   const [quantityCount, setQuantityCount] = useState(1);
 
+  // 3️⃣ 현재 제품의 장바구니 수량 계산
   const productCartQty = getProductCartQuantity(
     cartItems,
     product,
@@ -38,111 +41,95 @@ const ProductDescriptionInfo = ({
     selectedProductSize
   );
 
+  // 4️⃣ wishlist, compare 상태 조회
+  const wishlistItem = wishlistItems.find((item) => item.id === product.id);
+  const compareItem = compareItems.find((item) => item.id === product.id);
+
   return (
     <div className="product-details-content ml-70">
       <h2>{product.name}</h2>
       <div className="product-details-price">
         {discountedPrice !== null ? (
           <Fragment>
-            <span>{ formatPrice(finalDiscountedPrice, currency) + currency.currencySymbol}</span>{" "}
-            <span className="old">
-              { formatPrice(finalDiscountedPrice, currency) + currency.currencySymbol}
-            </span>
+            <span>{currency.currencySymbol + finalDiscountedPrice}</span>{' '}
+            <span className="old">{currency.currencySymbol + finalProductPrice}</span>
           </Fragment>
         ) : (
-          <span>{ formatPrice(finalDiscountedPrice, currency) + currency.currencySymbol} </span>
+          <span>{currency.currencySymbol + finalProductPrice} </span>
         )}
       </div>
-      {product.rating && product.rating > 0 ? (
+
+      {product.rating && product.rating > 0 && (
         <div className="pro-details-rating-wrap">
           <div className="pro-details-rating">
             <Rating ratingValue={product.rating} />
           </div>
         </div>
-      ) : (
-        ""
       )}
+
       <div className="pro-details-list">
         <p>{product.shortDescription}</p>
       </div>
 
-      {product.variation ? (
+      {product.variation && (
         <div className="pro-details-size-color">
+          {/* 색상 선택 */}
           <div className="pro-details-color-wrap">
-            <span>컬러</span>
+            <span>Color</span>
             <div className="pro-details-color-content">
-              {product.variation.map((single, key) => {
-                return (
-                  <label
-                    className={`pro-details-color-content--single ${single.color}`}
-                    key={key}
-                  >
-                    <input
-                      type="radio"
-                      value={single.color}
-                      name="product-color"
-                      checked={
-                        single.color === selectedProductColor ? "checked" : ""
-                      }
-                      onChange={() => {
-                        setSelectedProductColor(single.color);
-                        setSelectedProductSize(single.size[0].name);
-                        setProductStock(single.size[0].stock);
-                        setQuantityCount(1);
-                      }}
-                    />
-                    <span className="checkmark"></span>
-                  </label>
-                );
-              })}
+              {product.variation.map((single, key) => (
+                <label className={`pro-details-color-content--single ${single.color}`} key={key}>
+                  <input
+                    type="radio"
+                    value={single.color}
+                    name="product-color"
+                    checked={single.color === selectedProductColor}
+                    onChange={() => {
+                      setSelectedProductColor(single.color);
+                      setSelectedProductSize(single.size[0].name);
+                      setProductStock(single.size[0].stock);
+                      setQuantityCount(1);
+                    }}
+                  />
+                  <span className="checkmark"></span>
+                </label>
+              ))}
             </div>
           </div>
+
+          {/* 사이즈 선택 */}
           <div className="pro-details-size">
-            <span>사이즈</span>
+            <span>Size</span>
             <div className="pro-details-size-content">
-              {product.variation &&
-                product.variation.map(single => {
-                  return single.color === selectedProductColor
-                    ? single.size.map((singleSize, key) => {
-                        return (
-                          <label
-                            className={`pro-details-size-content--single`}
-                            key={key}
-                          >
-                            <input
-                              type="radio"
-                              value={singleSize.name}
-                              checked={
-                                singleSize.name === selectedProductSize
-                                  ? "checked"
-                                  : ""
-                              }
-                              onChange={() => {
-                                setSelectedProductSize(singleSize.name);
-                                setProductStock(singleSize.stock);
-                                setQuantityCount(1);
-                              }}
-                            />
-                            <span className="size-name">{singleSize.name}</span>
-                          </label>
-                        );
-                      })
-                    : "";
-                })}
+              {product.variation
+                .filter((single) => single.color === selectedProductColor)
+                .map((single) =>
+                  single.size.map((singleSize, key) => (
+                    <label className="pro-details-size-content--single" key={key}>
+                      <input
+                        type="radio"
+                        value={singleSize.name}
+                        checked={singleSize.name === selectedProductSize}
+                        onChange={() => {
+                          setSelectedProductSize(singleSize.name);
+                          setProductStock(singleSize.stock);
+                          setQuantityCount(1);
+                        }}
+                      />
+                      <span className="size-name">{singleSize.name}</span>
+                    </label>
+                  ))
+                )}
             </div>
           </div>
         </div>
-      ) : (
-        ""
       )}
+
+      {/* 구매 버튼 */}
       {product.affiliateLink ? (
         <div className="pro-details-quality">
           <div className="pro-details-cart btn-hover ml-0">
-            <a
-              href={product.affiliateLink}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
+            <a href={product.affiliateLink} rel="noopener noreferrer" target="_blank">
               Buy Now
             </a>
           </div>
@@ -151,25 +138,16 @@ const ProductDescriptionInfo = ({
         <div className="pro-details-quality">
           <div className="cart-plus-minus">
             <button
-              onClick={() =>
-                setQuantityCount(quantityCount > 1 ? quantityCount - 1 : 1)
-              }
+              onClick={() => setQuantityCount(quantityCount > 1 ? quantityCount - 1 : 1)}
               className="dec qtybutton"
             >
               -
             </button>
-            <input
-              className="cart-plus-minus-box"
-              type="text"
-              value={quantityCount}
-              readOnly
-            />
+            <input className="cart-plus-minus-box" type="text" value={quantityCount} readOnly />
             <button
               onClick={() =>
                 setQuantityCount(
-                  quantityCount < productStock - productCartQty
-                    ? quantityCount + 1
-                    : quantityCount
+                  quantityCount < productStock - productCartQty ? quantityCount + 1 : quantityCount
                 )
               }
               className="inc qtybutton"
@@ -177,93 +155,82 @@ const ProductDescriptionInfo = ({
               +
             </button>
           </div>
+
+          {/* 5️⃣ 장바구니 버튼 - Context 핸들러 사용 */}
           <div className="pro-details-cart btn-hover">
             {productStock && productStock > 0 ? (
               <button
                 onClick={() =>
-                  dispatch(addToCart({
+                  addToCartHandler({
                     ...product,
                     quantity: quantityCount,
-                    selectedProductColor: selectedProductColor ? selectedProductColor : product.selectedProductColor ? product.selectedProductColor : null,
-                    selectedProductSize: selectedProductSize ? selectedProductSize : product.selectedProductSize ? product.selectedProductSize : null
-                  }))
+                    selectedProductColor: selectedProductColor,
+                    selectedProductSize: selectedProductSize,
+                  })
                 }
                 disabled={productCartQty >= productStock}
               >
-                {" "}
-                장바구니 담기{" "}
+                Add To Cart
               </button>
             ) : (
               <button disabled>Out of Stock</button>
             )}
           </div>
+
+          {/* 6️⃣ 위시리스트 버튼 - Context 핸들러 사용 */}
           <div className="pro-details-wishlist">
             <button
-              className={wishlistItem !== undefined ? "active" : ""}
-              disabled={wishlistItem !== undefined}
-              title={
-                wishlistItem !== undefined
-                  ? "Added to wishlist"
-                  : "Add to wishlist"
-              }
-              onClick={() => dispatch(addToWishlist(product))}
+              className={wishlistItem ? 'active' : ''}
+              disabled={!!wishlistItem}
+              title={wishlistItem ? 'Added to wishlist' : 'Add to wishlist'}
+              onClick={() => addToWishlistHandler(product)}
             >
               <i className="pe-7s-like" />
             </button>
           </div>
+
+          {/* 7️⃣ 비교 버튼 - Context 핸들러 사용 */}
           <div className="pro-details-compare">
             <button
-              className={compareItem !== undefined ? "active" : ""}
-              disabled={compareItem !== undefined}
-              title={
-                compareItem !== undefined
-                  ? "Added to compare"
-                  : "Add to compare"
-              }
-              onClick={() => dispatch(addToCompare(product))}
+              className={compareItem ? 'active' : ''}
+              disabled={!!compareItem}
+              title={compareItem ? 'Added to compare' : 'Add to compare'}
+              onClick={() => addToCompareHandler(product)}
             >
               <i className="pe-7s-shuffle" />
             </button>
           </div>
         </div>
       )}
-      {product.category ? (
+
+      {/* 카테고리 및 태그 */}
+      {product.category && (
         <div className="pro-details-meta">
-          <span>카테고리 :</span>
+          <span>Categories :</span>
           <ul>
-            {product.category.map((single, key) => {
-              return (
-                <li key={key}>
-                  <Link to={process.env.PUBLIC_URL + "/shop-grid-standard"}>
-                    {single}
-                  </Link>
-                </li>
-              );
-            })}
+            {product.category.map((single, key) => (
+              <li key={key}>
+                <Link to={process.env.PUBLIC_URL + '/shop-grid-standard'}>{single}</Link>
+              </li>
+            ))}
           </ul>
         </div>
-      ) : (
-        ""
-      )}
-      {product.tag ? (
-        <div className="pro-details-meta">
-          <span>태그 :</span>
-          <ul>
-            {product.tag.map((single, key) => {
-              return (
-                <li key={key}>
-                  <Link to={process.env.PUBLIC_URL + "/shop-grid-standard"}>
-                    {single}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ) : (
-        ""
       )}
 
+      {product.tag && (
+        <div className="pro-details-meta">
+          <span>Tags :</span>
+          <ul>
+            {product.tag.map((single, key) => (
+              <li key={key}>
+                <Link to={process.env.PUBLIC_URL + '/shop-grid-standard'}>{single}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* 소셜 공유 */}
       <div className="pro-details-social">
         <ul>
           <li>
@@ -298,14 +265,11 @@ const ProductDescriptionInfo = ({
 };
 
 ProductDescriptionInfo.propTypes = {
-  cartItems: PropTypes.array,
-  compareItem: PropTypes.shape({}),
-  currency: PropTypes.shape({}),
+  product: PropTypes.object.isRequired,
   discountedPrice: PropTypes.number,
   finalDiscountedPrice: PropTypes.number,
   finalProductPrice: PropTypes.number,
-  product: PropTypes.shape({}),
-  wishlistItem: PropTypes.shape({})
+  currency: PropTypes.shape({}),
 };
 
 export default ProductDescriptionInfo;

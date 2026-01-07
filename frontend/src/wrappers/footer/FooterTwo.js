@@ -1,7 +1,6 @@
 import PropTypes from "prop-types";
 import clsx from "clsx";
 import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 
 const FooterTwo = ({
   backgroundColorClass,
@@ -14,8 +13,6 @@ const FooterTwo = ({
   footerLogo,
   backgroundImage
 }) => {
-
-  const { t } = useTranslation();
   return (
     <footer
       className={clsx("footer-area", backgroundColorClass, spaceLeftClass, spaceRightClass, backgroundImage && "bg-img")}
@@ -32,12 +29,20 @@ const FooterTwo = ({
       >
         <div className="container">
           <div className="footer-logo">
-            <Link to={process.env.PUBLIC_URL+ "/"} className="shadows-into-light-regular">
-             LIMITRRE
+            <Link to={process.env.PUBLIC_URL}>
+              <img
+                alt=""
+                src={
+                  process.env.PUBLIC_URL +
+                  `${footerLogo ? footerLogo : "/assets/img/logo/logo.png"}`
+                }
+              />
             </Link>
           </div>
           <p>
-            {t("LIMITRRE is a premium furniture brand dedicated to creating spaces that feel both comfortable and beautiful.Going beyond simple functionality, we design furniture that enriches everyday lifestyles while embracing sustainability and refined, stylish living.")}
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
+            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
+            ad minim
           </p>
           <div className="footer-social">
             <ul>
@@ -80,7 +85,7 @@ const FooterTwo = ({
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                LIMITRRE
+                Flone
               </a>
               . All Rights Reserved.
             </p>

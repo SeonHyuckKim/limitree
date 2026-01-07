@@ -1,110 +1,85 @@
-import { Fragment, useState } from "react";
-import PropTypes from "prop-types";
-import clsx from "clsx";
-import { Link } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import Rating from "./sub-components/ProductRating";
-import { getDiscountPrice } from "../../helpers/product";
-import ProductModal from "./ProductModal";
-import { addToCart } from "../../store/slices/cart-slice";
-import { addToWishlist } from "../../store/slices/wishlist-slice";
+import { Fragment, useContext, useState } from 'react';
+import PropTypes from 'prop-types';
+import clsx from 'clsx';
+import { Link } from 'react-router-dom';
+import Rating from './sub-components/ProductRating';
+import { getDiscountPrice } from '../../helpers/product';
+import ProductModal from './ProductModal';
+import { ShopGlobalCommonContext } from '../../App';
 
-const ProductGridSingle = ({
-  product,
-  currency,
-  cartItem,
-  wishlistItem,
-  compareItem,
-  spaceBottomClass
-}) => {
+const ProductGridSingle = ({ product, spaceBottomClass }) => {
+  const {
+    currency,
+    cartItems,
+    wishlistItems,
+    compareItems,
+    addToCartHandler,
+    addToWishlistHandler,
+  } = useContext(ShopGlobalCommonContext);
+
   const [modalShow, setModalShow] = useState(false);
+
   const discountedPrice = getDiscountPrice(product.price, product.discount);
   const finalProductPrice = +(product.price * currency.currencyRate).toFixed(2);
-  const finalDiscountedPrice = +(
-    discountedPrice * currency.currencyRate
-  ).toFixed(2);
-  const dispatch = useDispatch();
+  const finalDiscountedPrice = +(discountedPrice * currency.currencyRate).toFixed(2);
+
+  const cartItem = cartItems.find(
+    (item) =>
+      item.id === product.id &&
+      item.selectedProductColor === product.selectedProductColor &&
+      item.selectedProductSize === product.selectedProductSize
+  );
+
+  const wishlistItem = wishlistItems.find((item) => item.id === product.id);
+  const compareItem = compareItems.find((item) => item.id === product.id);
 
   return (
     <Fragment>
-      <div className={clsx("product-wrap", spaceBottomClass)}>
+      <div className={clsx('product-wrap', spaceBottomClass)}>
         <div className="product-img">
-          <Link to={process.env.PUBLIC_URL + "/product/" + product.id}>
-            <img
-              className="default-img"
-              src={process.env.PUBLIC_URL + product.image[0]}
-              alt=""
-            />
-            {product.image.length > 1 ? (
-              <img
-                className="hover-img"
-                src={process.env.PUBLIC_URL + product.image[1]}
-                alt=""
-              />
-            ) : (
-              ""
+          <Link to={`/product/${product.id}`}>
+            <img className="default-img" src={product.image[0]} alt={product.name} />
+            {product.image.length > 1 && (
+              <img className="hover-img" src={product.image[1]} alt={product.name} />
             )}
           </Link>
-          {product.discount || product.new ? (
+
+          {(product.discount || product.new) && (
             <div className="product-img-badges">
-              {product.discount ? (
-                <span className="pink">-{product.discount}%</span>
-              ) : (
-                ""
-              )}
-              {product.new ? <span className="purple">New</span> : ""}
+              {product.discount && <span className="pink">-{product.discount}%</span>}
+              {product.new && <span className="purple">New</span>}
             </div>
-          ) : (
-            ""
           )}
 
           <div className="product-action">
+            {/* Wishlist */}
             <div className="pro-same-action pro-wishlist">
               <button
-                className={wishlistItem !== undefined ? "active" : ""}
-                disabled={wishlistItem !== undefined}
-                title={
-                  wishlistItem !== undefined
-                    ? "Added to wishlist"
-                    : "Add to wishlist"
-                }
-                onClick={() => dispatch(addToWishlist(product))}
+                className={wishlistItem ? 'active' : ''}
+                disabled={!!wishlistItem}
+                title={wishlistItem ? 'Added to wishlist' : 'Add to wishlist'}
+                onClick={() => addToWishlistHandler(product)}
               >
                 <i className="pe-7s-like" />
               </button>
             </div>
+
+            {/* Cart */}
             <div className="pro-same-action pro-cart">
               {product.affiliateLink ? (
-                <a
-                  href={product.affiliateLink}
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  {" "}
-                  Buy now{" "}
+                <a href={product.affiliateLink} target="_blank" rel="noopener noreferrer">
+                  Buy now
                 </a>
-              ) : product.variation && product.variation.length >= 1 ? (
-                <Link to={`${process.env.PUBLIC_URL}/product/${product.id}`}>
-                  Select Option
-                </Link>
-              ) : product.stock && product.stock > 0 ? (
+              ) : product.variation?.length > 0 ? (
+                <Link to={`/product/${product.id}`}>Select Option</Link>
+              ) : product.stock > 0 ? (
                 <button
-                  onClick={() => dispatch(addToCart(product))}
-                  className={
-                    cartItem !== undefined && cartItem.quantity > 0
-                      ? "active"
-                      : ""
-                  }
-                  disabled={cartItem !== undefined && cartItem.quantity > 0}
-                  title={
-                    cartItem !== undefined ? "Added to cart" : "Add to cart"
-                  }
+                  className={cartItem ? 'active' : ''}
+                  disabled={!!cartItem}
+                  title={cartItem ? 'Added to cart' : 'Add to cart'}
+                  onClick={() => addToCartHandler(product)}
                 >
-                  {" "}
-                  <i className="pe-7s-cart"></i>{" "}
-                  {cartItem !== undefined && cartItem.quantity > 0
-                    ? "Added"
-                    : "Add to cart"}
+                  <i className="pe-7s-cart" /> {cartItem ? 'Added' : 'Add to cart'}
                 </button>
               ) : (
                 <button disabled className="active">
@@ -112,6 +87,8 @@ const ProductGridSingle = ({
                 </button>
               )}
             </div>
+
+            {/* Quick View */}
             <div className="pro-same-action pro-quickview">
               <button title="Quick View" onClick={() => setModalShow(true)}>
                 <i className="pe-7s-look" />
@@ -119,34 +96,32 @@ const ProductGridSingle = ({
             </div>
           </div>
         </div>
+
         <div className="product-content text-center">
           <h3>
-            <Link to={process.env.PUBLIC_URL + "/product/" + product.id}>
-              {product.name}
-            </Link>
+            <Link to={`/product/${product.id}`}>{product.name}</Link>
           </h3>
-          {product.rating && product.rating > 0 ? (
+
+          {product.rating > 0 && (
             <div className="product-rating">
               <Rating ratingValue={product.rating} />
             </div>
-          ) : (
-            ""
           )}
+
           <div className="product-price">
-            {discountedPrice !== null ? (
+            {discountedPrice ? (
               <Fragment>
-                <span>{finalDiscountedPrice+ currency.currencySymbol }</span>{" "}
-                <span className="old">
-                  {finalProductPrice+ currency.currencySymbol  }
-                </span>
+                <span>{currency.currencySymbol + finalDiscountedPrice}</span>{' '}
+                <span className="old">{currency.currencySymbol + finalProductPrice}</span>
               </Fragment>
             ) : (
-              <span>{finalProductPrice+ currency.currencySymbol  } </span>
+              <span>{currency.currencySymbol + finalProductPrice}</span>
             )}
           </div>
         </div>
       </div>
-      {/* product modal */}
+
+      {/* Product Modal */}
       <ProductModal
         show={modalShow}
         onHide={() => setModalShow(false)}
@@ -163,12 +138,7 @@ const ProductGridSingle = ({
 };
 
 ProductGridSingle.propTypes = {
-  cartItem: PropTypes.shape({}),
-  compareItem: PropTypes.shape({}),
-  wishlistItem: PropTypes.shape({}),
-  currency: PropTypes.shape({}),
-  product: PropTypes.shape({}),
-  sliderClassName: PropTypes.string,
+  product: PropTypes.object.isRequired,
   spaceBottomClass: PropTypes.string,
 };
 

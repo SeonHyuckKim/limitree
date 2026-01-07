@@ -8,421 +8,132 @@ const MobileNavMenu = () => {
     <nav className="offcanvas-navigation" id="offcanvas-navigation">
       <ul>
         <li className="menu-item-has-children">
-          <Link to={process.env.PUBLIC_URL + "/"}>{t("home")}</Link>
+          <Link to={process.env.PUBLIC_URL + "/"}>{t("nav.home")}</Link>
           <ul className="sub-menu">
             <li className="menu-item-has-children">
               <Link to={process.env.PUBLIC_URL + "/"}>
-                {t("home_group_one")}
+                {t("home.groupOne")}
               </Link>
               <ul className="sub-menu">
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-fashion"}>
-                    {t("home_fashion")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-fashion-two"}>
-                    {t("home_fashion_two")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-fashion-three"}>
-                    {t("home_fashion_three")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-fashion-four"}>
-                    {t("home_fashion_four")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-fashion-five"}>
-                    {t("home_fashion_five")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-fashion-six"}>
-                    {t("home_fashion_six")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-fashion-seven"}>
-                    {t("home_fashion_seven")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-fashion-eight"}>
-                    {t("home_fashion_eight")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-kids-fashion"}>
-                    {t("home_kids_fashion")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-cosmetics"}>
-                    {t("home_cosmetics")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-furniture"}>
-                    {t("home_furniture")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-furniture-two"}>
-                    {t("home_furniture_two")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-furniture-three"}>
-                    {t("home_furniture_three")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-furniture-four"}>
-                    {t("home_furniture_four")}
-                  </Link>
-                </li>
+                <li><Link to="/home-fashion">{t("home.fashion")}</Link></li>
+                <li><Link to="/home-fashion-two">{t("home.fashionTwo")}</Link></li>
+                <li><Link to="/home-fashion-three">{t("home.fashionThree")}</Link></li>
+                <li><Link to="/home-fashion-four">{t("home.fashionFour")}</Link></li>
+                <li><Link to="/home-fashion-five">{t("home.fashionFive")}</Link></li>
+                <li><Link to="/home-fashion-six">{t("home.fashionSix")}</Link></li>
+                <li><Link to="/home-fashion-seven">{t("home.fashionSeven")}</Link></li>
+                <li><Link to="/home-fashion-eight">{t("home.fashionEight")}</Link></li>
+                <li><Link to="/home-kids-fashion">{t("home.kidsFashion")}</Link></li>
+                <li><Link to="/home-cosmetics">{t("home.cosmetics")}</Link></li>
+                <li><Link to="/home-furniture">{t("home.furniture")}</Link></li>
+                <li><Link to="/home-furniture-two">{t("home.furnitureTwo")}</Link></li>
+                <li><Link to="/home-furniture-three">{t("home.furnitureThree")}</Link></li>
+                <li><Link to="/home-furniture-four">{t("home.furnitureFour")}</Link></li>
               </ul>
             </li>
+
             <li className="menu-item-has-children">
-              <Link to={process.env.PUBLIC_URL + "/"}>
-                {t("home_group_two")}
-              </Link>
+              <Link to="/">{t("home.groupTwo")}</Link>
               <ul className="sub-menu">
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-furniture-five"}>
-                    {t("home_furniture_five")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-furniture-six"}>
-                    {t("home_furniture_six")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-furniture-seven"}>
-                    {t("home_furniture_seven")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-electronics"}>
-                    {t("home_electronics")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-electronics-two"}>
-                    {t("home_electronics_two")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-electronics-three"}>
-                    {t("home_electronics_three")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-book-store"}>
-                    {t("home_book_store")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-book-store-two"}>
-                    {t("home_book_store_two")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-plants"}>
-                    {t("home_plants")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-flower-shop"}>
-                    {t("home_flower_shop")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-flower-shop-two"}>
-                    {t("home_flower_shop_two")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-organic-food"}>
-                    {t("home_organic_food")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-organic-food-two"}>
-                    {t("home_organic_food_two")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-onepage-scroll"}>
-                    {t("home_onepage_scroll")}
-                  </Link>
-                </li>
+                <li><Link to="/home-furniture-five">{t("home.furnitureFive")}</Link></li>
+                <li><Link to="/home-furniture-six">{t("home.furnitureSix")}</Link></li>
+                <li><Link to="/home-furniture-seven">{t("home.furnitureSeven")}</Link></li>
+                <li><Link to="/home-electronics">{t("home.electronics")}</Link></li>
+                <li><Link to="/home-electronics-two">{t("home.electronicsTwo")}</Link></li>
+                <li><Link to="/home-electronics-three">{t("home.electronicsThree")}</Link></li>
+                <li><Link to="/home-book-store">{t("home.bookStore")}</Link></li>
+                <li><Link to="/home-book-store-two">{t("home.bookStoreTwo")}</Link></li>
+                <li><Link to="/home-plants">{t("home.plants")}</Link></li>
+                <li><Link to="/home-flower-shop">{t("home.flowerShop")}</Link></li>
+                <li><Link to="/home-flower-shop-two">{t("home.flowerShopTwo")}</Link></li>
+                <li><Link to="/home-organic-food">{t("home.organicFood")}</Link></li>
+                <li><Link to="/home-organic-food-two">{t("home.organicFoodTwo")}</Link></li>
+                <li><Link to="/home-onepage-scroll">{t("home.onepageScroll")}</Link></li>
               </ul>
             </li>
+
             <li className="menu-item-has-children">
-              <Link to={process.env.PUBLIC_URL + "/"}>
-                {t("home_group_three")}
-              </Link>
+              <Link to="/">{t("home.groupThree")}</Link>
               <ul className="sub-menu">
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-grid-banner"}>
-                    {t("home_grid_banner")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-auto-parts"}>
-                    {t("home_auto_parts")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-cake-shop"}>
-                    {t("home_cake_shop")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-handmade"}>
-                    {t("home_handmade")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-pet-food"}>
-                    {t("home_pet_food")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-medical-equipment"}>
-                    {t("home_medical_equipment")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-christmas"}>
-                    {t("home_christmas")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-black-friday"}>
-                    {t("home_black_friday")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-black-friday-two"}>
-                    {t("home_black_friday_two")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/home-valentines-day"}>
-                    {t("home_valentines_day")}
-                  </Link>
-                </li>
+                <li><Link to="/home-grid-banner">{t("home.gridBanner")}</Link></li>
+                <li><Link to="/home-auto-parts">{t("home.autoParts")}</Link></li>
+                <li><Link to="/home-cake-shop">{t("home.cakeShop")}</Link></li>
+                <li><Link to="/home-handmade">{t("home.handmade")}</Link></li>
+                <li><Link to="/home-pet-food">{t("home.petFood")}</Link></li>
+                <li><Link to="/home-medical-equipment">{t("home.medicalEquipment")}</Link></li>
+                <li><Link to="/home-christmas">{t("home.christmas")}</Link></li>
+                <li><Link to="/home-black-friday">{t("home.blackFriday")}</Link></li>
+                <li><Link to="/home-black-friday-two">{t("home.blackFridayTwo")}</Link></li>
+                <li><Link to="/home-valentines-day">{t("home.valentinesDay")}</Link></li>
               </ul>
             </li>
           </ul>
         </li>
 
         <li className="menu-item-has-children">
-          <Link to={process.env.PUBLIC_URL + "/shop-grid-standard"}>
-            {t("shop")}
-          </Link>
+          <Link to="/shop-grid-standard">{t("nav.shop")}</Link>
           <ul className="sub-menu">
             <li className="menu-item-has-children">
-              <Link to={process.env.PUBLIC_URL + "/shop-grid-standard"}>
-                {t("shop_layout")}
-              </Link>
+              <Link to="/shop-grid-standard">{t("shop.layout")}</Link>
               <ul className="sub-menu">
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/shop-grid-standard"}>
-                    {t("shop_grid_standard")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/shop-grid-filter"}>
-                    {t("shop_grid_filter")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/shop-grid-two-column"}>
-                    {t("shop_grid_two_column")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/shop-grid-no-sidebar"}>
-                    {t("shop_grid_no_sidebar")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/shop-grid-full-width"}>
-                    {t("shop_grid_full_width")}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to={process.env.PUBLIC_URL + "/shop-grid-right-sidebar"}
-                  >
-                    {t("shop_grid_right_sidebar")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/shop-list-standard"}>
-                    {t("shop_list_standard")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/shop-list-full-width"}>
-                    {t("shop_list_full_width")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/shop-list-two-column"}>
-                    {t("shop_list_two_column")}
-                  </Link>
-                </li>
+                <li><Link to="/shop-grid-standard">{t("shop.gridStandard")}</Link></li>
+                <li><Link to="/shop-grid-filter">{t("shop.gridFilter")}</Link></li>
+                <li><Link to="/shop-grid-two-column">{t("shop.gridTwoColumn")}</Link></li>
+                <li><Link to="/shop-grid-no-sidebar">{t("shop.gridNoSidebar")}</Link></li>
+                <li><Link to="/shop-grid-full-width">{t("shop.gridFullWidth")}</Link></li>
+                <li><Link to="/shop-grid-right-sidebar">{t("shop.gridRightSidebar")}</Link></li>
+                <li><Link to="/shop-list-standard">{t("shop.listStandard")}</Link></li>
+                <li><Link to="/shop-list-full-width">{t("shop.listFullWidth")}</Link></li>
+                <li><Link to="/shop-list-two-column">{t("shop.listTwoColumn")}</Link></li>
               </ul>
             </li>
+
             <li className="menu-item-has-children">
-              <Link to={process.env.PUBLIC_URL + "/product/1"}>
-                {t("product_details")}
-              </Link>
+              <Link to="/product/1">{t("product.details")}</Link>
               <ul className="sub-menu">
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/product/1"}>
-                    {t("product_tab_bottom")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/product-tab-left/1"}>
-                    {t("product_tab_left")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/product-tab-right/1"}>
-                    {t("product_tab_right")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/product-sticky/1"}>
-                    {t("product_sticky")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/product-slider/1"}>
-                    {t("product_slider")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/product-fixed-image/1"}>
-                    {t("product_fixed_image")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/product/1"}>
-                    {t("product_simple")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/product/1"}>
-                    {t("product_variation")}
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/product/1"}>
-                    {t("product_affiliate")}
-                  </Link>
-                </li>
+                <li><Link to="/product/1">{t("product.tabBottom")}</Link></li>
+                <li><Link to="/product-tab-left/1">{t("product.tabLeft")}</Link></li>
+                <li><Link to="/product-tab-right/1">{t("product.tabRight")}</Link></li>
+                <li><Link to="/product-sticky/1">{t("product.sticky")}</Link></li>
+                <li><Link to="/product-slider/1">{t("product.slider")}</Link></li>
+                <li><Link to="/product-fixed-image/1">{t("product.fixedImage")}</Link></li>
+                <li><Link to="/product/1">{t("product.simple")}</Link></li>
+                <li><Link to="/product/1">{t("product.variation")}</Link></li>
+                <li><Link to="/product/1">{t("product.affiliate")}</Link></li>
               </ul>
             </li>
           </ul>
         </li>
-        <li>
-          <Link to={process.env.PUBLIC_URL + "/shop-grid-standard"}>
-            {t("collection")}
-          </Link>
-        </li>
+
+        <li><Link to="/shop-grid-standard">{t("nav.collection")}</Link></li>
+
         <li className="menu-item-has-children">
-          <Link to={process.env.PUBLIC_URL + "/"}>{t("pages")}</Link>
+          <Link to="/">{t("nav.pages")}</Link>
           <ul className="sub-menu">
-            <li>
-              <Link to={process.env.PUBLIC_URL + "/cart"}>
-                {t("cart")}
-              </Link>
-            </li>
-            <li>
-              <Link to={process.env.PUBLIC_URL + "/checkout"}>
-                {t("checkout")}
-              </Link>
-            </li>
-            <li>
-              <Link to={process.env.PUBLIC_URL + "/wishlist"}>
-                {t("wishlist")}
-              </Link>
-            </li>
-            <li>
-              <Link to={process.env.PUBLIC_URL + "/compare"}>
-                {t("compare")}
-              </Link>
-            </li>
-            <li>
-              <Link to={process.env.PUBLIC_URL + "/my-account"}>
-                {t("my account")}
-              </Link>
-            </li>
-            <li>
-              <Link to={process.env.PUBLIC_URL + "/login-register"}>
-                {t("login_register")}
-              </Link>
-            </li>
-            <li>
-              <Link to={process.env.PUBLIC_URL + "/about"}>
-                {t("about_us")}
-              </Link>
-            </li>
-            <li>
-              <Link to={process.env.PUBLIC_URL + "/contact"}>
-                {t("contact_us")}
-              </Link>
-            </li>
-            <li>
-              <Link to={process.env.PUBLIC_URL + "/not-found"}>
-                {t("404_page")}
-              </Link>
-            </li>
+            <li><Link to="/cart">{t("nav.cart")}</Link></li>
+            <li><Link to="/checkout">{t("nav.checkout")}</Link></li>
+            <li><Link to="/wishlist">{t("nav.wishlist")}</Link></li>
+            <li><Link to="/compare">{t("nav.compare")}</Link></li>
+            <li><Link to="/my-account">{t("nav.myAccount")}</Link></li>
+            <li><Link to="/login-register">{t("nav.loginRegister")}</Link></li>
+            <li><Link to="/about">{t("nav.aboutUs")}</Link></li>
+            <li><Link to="/contact">{t("nav.contact")}</Link></li>
+            <li><Link to="/not-found">{t("nav.notFound")}</Link></li>
           </ul>
         </li>
+
         <li className="menu-item-has-children">
-          <Link to={process.env.PUBLIC_URL + "/blog-standard"}>
-            {t("blog")}
-          </Link>
+          <Link to="/blog-standard">{t("nav.blog")}</Link>
           <ul className="sub-menu">
-            <li>
-              <Link to={process.env.PUBLIC_URL + "/blog-standard"}>
-                {t("blog_standard")}
-              </Link>
-            </li>
-            <li>
-              <Link to={process.env.PUBLIC_URL + "/blog-no-sidebar"}>
-                {t("blog_no_sidebar")}
-              </Link>
-            </li>
-            <li>
-              <Link to={process.env.PUBLIC_URL + "/blog-right-sidebar"}>
-                {t("blog_right_sidebar")}
-              </Link>
-            </li>
-            <li>
-              <Link to={process.env.PUBLIC_URL + "/blog-details-standard"}>
-                {t("blog_details_standard")}
-              </Link>
-            </li>
+            <li><Link to="/blog-standard">{t("nav.blogStandard")}</Link></li>
+            <li><Link to="/blog-no-sidebar">{t("nav.blogNoSidebar")}</Link></li>
+            <li><Link to="/blog-right-sidebar">{t("nav.blogRightSidebar")}</Link></li>
+            <li><Link to="/blog-details-standard">{t("nav.blogDetailsStandard")}</Link></li>
           </ul>
         </li>
+
         <li>
-          <Link to={process.env.PUBLIC_URL + "/contact"}>
-            {t("contact_us")}
-          </Link>
+          <Link to="/contact">{t("nav.contact")}</Link>
         </li>
       </ul>
     </nav>

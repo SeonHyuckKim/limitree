@@ -1,134 +1,165 @@
-import React, { Suspense, lazy, useEffect, useState } from "react";
-import ScrollToTop from "./helpers/scroll-top";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import KakaoRedirectPage from "./kakaopage/KakaoRedirectPage";
-import { userLoginCheck } from "./util/loginCheck";
+import { Suspense, createContext, lazy, useState } from 'react';
+import ScrollToTop from './helpers/scroll-top';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
+
+import wishlistData from './data/wishlist.json';
+import compareData from './data/compare.json';
+import ordersData from './data/orders.json';
+
+import './i18n';
+import { useCart } from './hooks/useCart';
+import { useWishlist } from './hooks/useWishlist';
+import { useCompare } from './hooks/useCompare';
+import { useOrders } from './hooks/useOrders';
+
+import { useProducts } from './hooks/useProducts';
+
+
+
+
+/* ======================
+   Lazy Pages
+====================== */
 // home pages
-const HomeGridBanner = lazy(() => import("./pages/home/HomeGridBanner"));
+const HomeGridBanner = lazy(() => import('./pages/home/HomeGridBanner'));
 // shop pages
-const ShopGridStandard = lazy(() => import("./pages/shop/ShopGridStandard"));
-const ShopGridFilter = lazy(() => import("./pages/shop/ShopGridFilter"));
-const ProductFixedImage = lazy(() =>
-  import("./pages/shop-product/ProductFixedImage")
-);
+const ShopGridStandard = lazy(() => import('./pages/shop/ShopGridStandard'));
+const ShopGridFilter = lazy(() => import('./pages/shop/ShopGridFilter'));
+// product pages
+const ProductFixedImage = lazy(() => import('./pages/shop-product/ProductFixedImage'));
+// blog pages
+const BlogStandard = lazy(() => import('./pages/blog/BlogStandard'));
+const BlogNoSidebar = lazy(() => import('./pages/blog/BlogNoSidebar'));
+const BlogRightSidebar = lazy(() => import('./pages/blog/BlogRightSidebar'));
+const BlogDetailsStandard = lazy(() => import('./pages/blog/BlogDetailsStandard'));
 // other pages
-const About = lazy(() => import("./pages/other/About"));
-const Contact = lazy(() => import("./pages/other/Contact"));
-const MyAccount = lazy(() => import("./pages/other/MyAccount"));
-const LoginRegister = lazy(() => import("./pages/other/LoginRegister"));
-const Cart = lazy(() => import("./pages/other/Cart"));
-const Wishlist = lazy(() => import("./pages/other/Wishlist"));
-const Compare = lazy(() => import("./pages/other/Compare"));
-const Checkout = lazy(() => import("./pages/other/Checkout"));
-const NotFound = lazy(() => import("./pages/other/NotFound"));
+const About = lazy(() => import('./pages/other/About'));
+const Contact = lazy(() => import('./pages/other/Contact'));
+const MyAccount = lazy(() => import('./pages/other/MyAccount'));
+const LoginRegister = lazy(() => import('./pages/other/LoginRegister'));
+const Cart = lazy(() => import('./pages/other/Cart'));
+const Wishlist = lazy(() => import('./pages/other/Wishlist'));
+const Compare = lazy(() => import('./pages/other/Compare'));
+const Checkout = lazy(() => import('./pages/other/Checkout'));
+const NotFound = lazy(() => import('./pages/other/NotFound'));
+const OrderComplete = lazy(() => import('./pages/other/OrderComplete'));
 
-export const UserContext = React.createContext(null);
-
+/* ======================
+   Context
+====================== */
+export const ShopGlobalCommonContext = createContext(null);
 
 const App = () => {
-   const [loginStatus, setLoginStatus] = useState({
-    isLogin: false,
-    loginUser: {}
+  /* ======================
+     Global StateNotFound
+  ====================== */
+
+
+  // 커스텀 훅으로 제품 데이터에 additionalInfoImage 자동 주입
+  /* const products = useProductsWithAdditionalInfo(productsData); */
+
+
+  const [currency, setCurrency] = useState({
+    currencyName: 'KRW',
+    currencySymbol: '₩',
+    currencyRate: 1,
+    decimal: 0,
   });
-   useEffect(() => {
-    (async () => {
-      const { isLogin, member } = userLoginCheck();
-      setLoginStatus({
-        isLogin,
-        loginUser: member
-      });
-    })();
-  }, []);
-  console.log(">>> App.jsx update")
-  console.log(">>> App.jsx loginStatus:", loginStatus);
+  const { cartItems, addToCart, decreaseCart, deleteFromCart, deleteAllFromCart } =
+    useCart([]);
+  const { wishlistItems, addToWishlist, deleteFromWishlist, deleteAllFromWishlist } =
+    useWishlist(wishlistData);
+  const { compareItems, addToCompare, deleteFromCompare, deleteAllFromCompare } =
+    useCompare(compareData);
+  const { orders, setOrders, addOrder, deleteOrder, deleteAllOrders } = useOrders(ordersData);
+  const { products} = useProducts([]);
+
+  
+  /* ======================
+     user
+    ====================== */
+
+
+
+  /* ======================
+     Provider
+  ====================== */
   return (
-    <UserContext.Provider value={{ loginStatus, setLoginStatus }}>
+    <ShopGlobalCommonContext.Provider
+      value={{
+        products,
+        currency,
+        
+        cartItems,
+        wishlistItems,
+        compareItems,
+        orders,
+
+        addToCartHandler: addToCart,
+        decreaseCartHandler: decreaseCart,
+        deleteFromCartHandler: deleteFromCart,
+        deleteAllFromCartHandler: deleteAllFromCart,
+
+        addToWishlistHandler: addToWishlist,
+        deleteFromWishlistHandler: deleteFromWishlist,
+        deleteAllFromWishlistHandler: deleteAllFromWishlist,
+
+        addToCompareHandler: addToCompare,
+        deleteFromCompareHandler: deleteFromCompare,
+        deleteAllFromCompareHandler: deleteAllFromCompare,
+
+
+        
+        setOrders,
+        setCurrency,
+        addOrder,
+        deleteOrder,
+        deleteAllOrders,
+
+       
+      }}
+    >
       <Router>
         <ScrollToTop>
           <Suspense
             fallback={
               <div className="flone-preloader-wrapper">
                 <div className="flone-preloader">
-                  <span></span>
-                  <span></span>
+                  <span />
+                  <span />
                 </div>
               </div>
             }
-          > 
+          >
             <Routes>
-              <Route
-                path={process.env.PUBLIC_URL + "/"}
-                element={<HomeGridBanner/>}
-              />
+              <Route path="/" element={<HomeGridBanner />} />
+              <Route path="/shop-grid-standard" element={<ShopGridStandard />} />
+              <Route path="/shop-grid-filter" element={<ShopGridFilter />} />
+              <Route path="/product/:id" element={<ProductFixedImage />} />
 
-              {/* Homepages */}
-              <Route
-                path={process.env.PUBLIC_URL + "/home-grid-banner"}
-                element={<HomeGridBanner/>}
-              />
-              {/* Shop pages */}
-              <Route
-                path={process.env.PUBLIC_URL + "/shop-grid-standard"}
-                element={<ShopGridStandard/>}
-              />
-              <Route
-                path={process.env.PUBLIC_URL + "/shop-grid-filter"}
-                element={<ShopGridFilter/>}
-              />
-              {/* Shop product pages */}
-   
-              <Route
-                path={process.env.PUBLIC_URL + "/product-fixed-image/:id"}
-                element={<ProductFixedImage/>}
-              /> 
-              {/* Other pages */}
-              <Route
-                path={process.env.PUBLIC_URL + "/about"}
-                element={<About/>}
-              />
-              <Route
-                path={process.env.PUBLIC_URL + "/contact"}
-                element={<Contact/>}
-              />
-              <Route
-                path={process.env.PUBLIC_URL + "/my-account"}
-                element={<MyAccount/>}
-              />
-              <Route
-                path={process.env.PUBLIC_URL + "/login-register"}
-                element={<LoginRegister/>}
-              />
-              <Route
-                path={process.env.PUBLIC_URL + "/cart"}
-                element={<Cart/>}
-              />
-              <Route
-                path={process.env.PUBLIC_URL + "/wishlist"}
-                element={<Wishlist/>}
-              />
-              <Route
-                path={process.env.PUBLIC_URL + "/compare"}
-                element={<Compare/>}
-              />
-              <Route
-                path={process.env.PUBLIC_URL + "/checkout"}
-                element={<Checkout/>}
-              /> 
-              <Route
-                path={process.env.PUBLIC_URL + "/member/kakao"}
-                element={<KakaoRedirectPage/>}
-              /> 
-              <Route
-                path={process.env.PUBLIC_URL + "/"}
-                element={<KakaoRedirectPage/>}
-              /> 
-              <Route path="*" element={<NotFound/>} />
+              <Route path="/blog-standard" element={<BlogStandard />} />
+              <Route path="/blog-no-sidebar" element={<BlogNoSidebar />} />
+              <Route path="/blog-right-sidebar" element={<BlogRightSidebar />} />
+              <Route path="/blog-details-standard" element={<BlogDetailsStandard />} />
+
+              <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/my-account" element={<MyAccount />} />
+              <Route path="/login-register" element={<LoginRegister />} />
+
+              <Route path="/cart" element={<Cart />} />
+              <Route path="/wishlist" element={<Wishlist />} />
+              <Route path="/compare" element={<Compare />} />
+              <Route path="/checkout" element={<Checkout />} />
+              <Route path="/order-complete" element={<OrderComplete />} />
+
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </ScrollToTop>
       </Router>
-      </UserContext.Provider>
+    </ShopGlobalCommonContext.Provider>
   );
 };
 
