@@ -1,4 +1,4 @@
-import { Fragment, useContext } from "react";
+import { Fragment, useContext, useState } from "react";
 import { useLocation } from "react-router-dom";
 import Accordion from "react-bootstrap/Accordion";
 import SEO from "../../components/seo";
@@ -6,28 +6,52 @@ import LayoutOne from "../../layouts/LayoutOne";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
 import { ShopGlobalCommonContext } from "../../App";
 import { formatPrice } from "../../helpers/price";
+import { useUserContext } from "../../context/UserContext";
+import { useTranslation } from "react-i18next";
+import cogoToast from "cogo-toast";
 
 const MyAccount = () => {
   const { pathname } = useLocation();
+  const { t } = useTranslation();
 
   // ========================================
   // Context에서 주문 목록 가져오기
   // ========================================
   const { orders, currency, deleteOrder } = useContext(ShopGlobalCommonContext);
+  const { loginUser,loading, userModifyAtion } = useUserContext();
+  const [password, setPassword] = useState("");
+  const [password2, setPassword2] = useState("");
+
+  const handleModifyAction = async (e)=>{
+    e.preventDefault();
+    const success =await userModifyAtion({
+      userId : loginUser.userId,
+      password,
+      password2,
+    });
+     if (success) {
+      setPassword("");
+      setPassword2("");
+      cogoToast.success("비밀번호 초기화");
+    }
+  }
 
   return (
     <Fragment>
       <SEO
-        titleTemplate="My Account"
-        description="My Account page of flone react minimalist eCommerce template."
+        titleTemplate={t("myAccount.seoTitle")}
+        description={t("myAccount.seoDescription")}
       />
 
       <LayoutOne headerTop="visible">
         {/* breadcrumb */}
         <Breadcrumb
           pages={[
-            { label: "Home", path: process.env.PUBLIC_URL + "/" },
-            { label: "My Account", path: process.env.PUBLIC_URL + pathname },
+            { label: t("breadcrumb.home"), path: process.env.PUBLIC_URL + "/" },
+            {
+              label: t("myAccount.breadcrumbTitle"),
+              path: process.env.PUBLIC_URL + pathname,
+            },
           ]}
         />
 
@@ -42,49 +66,56 @@ const MyAccount = () => {
                       className="single-my-account mb-20"
                     >
                       <Accordion.Header className="panel-heading">
-                        <span>1 .</span> Edit your account information{" "}
+                        <span>1 .</span> {t("myAccount.section1.title")}
                       </Accordion.Header>
                       <Accordion.Body>
                         <div className="myaccount-info-wrapper">
                           <div className="account-info-wrapper">
-                            <h4>My Account Information</h4>
-                            <h5>Your Personal Details</h5>
+                            <h4>{t("myAccount.section1.heading")}</h4>
+                            <h5>{t("myAccount.section1.subHeading")}</h5>
                           </div>
                           <div className="row">
                             <div className="col-lg-6 col-md-6">
                               <div className="billing-info">
-                                <label>First Name</label>
-                                <input type="text" />
+                                <label>{t("myAccount.section1.firstName")}</label>
+                                <input type="text" 
+                                placeholder="Name"
+                                value={loginUser?.name || ""}
+                                readOnly
+                                />
                               </div>
                             </div>
                             <div className="col-lg-6 col-md-6">
                               <div className="billing-info">
-                                <label>Last Name</label>
-                                <input type="text" />
-                              </div>
-                            </div>
-                            <div className="col-lg-12 col-md-12">
-                              <div className="billing-info">
-                                <label>Email Address</label>
-                                <input type="email" />
+                                <label>{t("myAccount.section1.email")}</label>
+                                <input type="email"
+                                  placeholder="Email"
+                                  value={loginUser?.email || ""} readOnly/>
                               </div>
                             </div>
                             <div className="col-lg-6 col-md-6">
                               <div className="billing-info">
-                                <label>Telephone</label>
-                                <input type="text" />
+                                <label>{t("myAccount.section1.telephone")}</label>
+                                <input type="text" 
+                                  value={orders[0]?.phoneNumber || ""}readOnly
+                                />
                               </div>
                             </div>
                             <div className="col-lg-6 col-md-6">
                               <div className="billing-info">
-                                <label>Fax</label>
-                                <input type="text" />
+                                <label>{t("myAccount.section1.address")}</label>
+                                <input type="text" 
+                                  value={orders[0]?.shippingAddress || ""}readOnly
+                                />
                               </div>
                             </div>
-                          </div>
-                          <div className="billing-back-btn">
-                            <div className="billing-btn">
-                              <button type="submit">Continue</button>
+                            <div className="col-lg-6 col-md-6">
+                              <div className="billing-info">
+                                <label>{t("myAccount.section1.lastorder")}</label>
+                                <input type="text" 
+                                  value={orders[0]?.orderDate || ""}readOnly
+                                />
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -96,77 +127,48 @@ const MyAccount = () => {
                       className="single-my-account mb-20"
                     >
                       <Accordion.Header className="panel-heading">
-                        <span>2 .</span> Change your password
+                        <span>2 .</span> {t("myAccount.section2.title")}
                       </Accordion.Header>
                       <Accordion.Body>
                         <div className="myaccount-info-wrapper">
                           <div className="account-info-wrapper">
-                            <h4>Change Password</h4>
-                            <h5>Your Password</h5>
+                            <h4>{t("myAccount.section2.heading")}</h4>
+                            <h5>{t("myAccount.section2.subHeading")}</h5>
                           </div>
-                          <div className="row">
+                          <form onSubmit={handleModifyAction}>
                             <div className="col-lg-12 col-md-12">
                               <div className="billing-info">
-                                <label>Password</label>
-                                <input type="password" />
+                                <label>{t("myAccount.section2.password")}</label>
+                                 <input
+                                type="password"
+                                placeholder={t("auth.password")}
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                              />
                               </div>
                             </div>
                             <div className="col-lg-12 col-md-12">
                               <div className="billing-info">
-                                <label>Password Confirm</label>
-                                <input type="password" />
+                                <label>{t("myAccount.section2.passwordConfirm")}</label>
+                                <input
+                                type="password"
+                                placeholder={t("auth.passwordConfirm")}
+                                value={password2}
+                                onChange={(e) => setPassword2(e.target.value)}
+                              />
                               </div>
                             </div>
-                          </div>
-                          <div className="billing-back-btn">
-                            <div className="billing-btn">
-                              <button type="submit">Continue</button>
-                            </div>
-                          </div>
+                              <div className="billing-back-btn">
+                                <div className="billing-btn">
+                                <button type="submit" disabled={loading}>
+                                  <span>{t("myAccount.section2.title")}</span>
+                                </button>
+                                </div>
+                              </div>
+                          </form>
                         </div>
                       </Accordion.Body>
                     </Accordion.Item>
-
-                    <Accordion.Item
-                      eventKey="2"
-                      className="single-my-account mb-20"
-                    >
-                      <Accordion.Header className="panel-heading">
-                        <span>3 .</span> Modify your address book entries
-                      </Accordion.Header>
-                      <Accordion.Body>
-                        <div className="myaccount-info-wrapper">
-                          <div className="account-info-wrapper">
-                            <h4>Address Book Entries</h4>
-                          </div>
-                          <div className="entries-wrapper">
-                            <div className="row">
-                              <div className="col-lg-6 col-md-6 d-flex align-items-center justify-content-center">
-                                <div className="entries-info text-center">
-                                  <p>John Doe</p>
-                                  <p>Paul Park </p>
-                                  <p>Lorem ipsum dolor set amet</p>
-                                  <p>NYC</p>
-                                  <p>New York</p>
-                                </div>
-                              </div>
-                              <div className="col-lg-6 col-md-6 d-flex align-items-center justify-content-center">
-                                <div className="entries-edit-delete text-center">
-                                  <button className="edit">Edit</button>
-                                  <button>Delete</button>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="billing-back-btn">
-                            <div className="billing-btn">
-                              <button type="submit">Continue</button>
-                            </div>
-                          </div>
-                        </div>
-                      </Accordion.Body>
-                    </Accordion.Item>
-
                     {/* ========================================
                         주문 내역 섹션
                         ======================================== */}
@@ -175,14 +177,14 @@ const MyAccount = () => {
                       className="single-my-account mb-20"
                     >
                       <Accordion.Header className="panel-heading">
-                        <span>4 .</span> View your order history
+                        <span>3 .</span> {t("myAccount.section4.title")}
                       </Accordion.Header>
 
                       <Accordion.Body>
                         <div className="myaccount-info-wrapper">
                           <div className="account-info-wrapper">
-                            <h4>Order History</h4>
-                            <h5>Your Past Orders</h5>
+                            <h4>{t("myAccount.section4.heading")}</h4>
+                            <h5>{t("myAccount.section4.subHeading")}</h5>
                           </div>
 
                           {/* ========================================
@@ -191,20 +193,15 @@ const MyAccount = () => {
                           {orders && orders.length > 0 ? (
                             <div className="order-list">
                               {orders.map((order, index) => {
-                                // ✅ cartItems(템플릿) / orderItems(백엔드) 모두 대응
                                 const items =
                                   order?.cartItems ?? order?.orderItems ?? [];
 
-                                // ✅ currency fallback
                                 const cur = order?.currency ?? currency;
                                 const rate = cur?.currencyRate ?? 1;
 
-                                // ✅ 주문 총액 계산 (reduce 안전)
                                 const orderTotal = items.reduce((total, item) => {
                                   const price = Number(item?.price ?? 0);
                                   const qty = Number(item?.quantity ?? 1);
-
-                                  // cartItems에는 discount가 있을 수 있음
                                   const finalPrice =
                                     item?.discount != null
                                       ? price * (1 - Number(item.discount) / 100)
@@ -213,7 +210,6 @@ const MyAccount = () => {
                                   return total + finalPrice * rate * qty;
                                 }, 0);
 
-                                // ✅ 주문번호/날짜 안전
                                 const orderIdText =
                                   order?.orderId != null
                                     ? String(order.orderId).substring(0, 8)
@@ -238,15 +234,21 @@ const MyAccount = () => {
                                     <div className="order-header bg-light p-3 mb-2">
                                       <div className="row">
                                         <div className="col-md-4">
-                                          <strong>주문 번호:</strong>{" "}
+                                          <strong>
+                                            {t("myAccount.section4.orderNumber")}:
+                                          </strong>{" "}
                                           {orderIdText}
                                         </div>
                                         <div className="col-md-4">
-                                          <strong>주문 날짜:</strong>{" "}
+                                          <strong>
+                                            {t("myAccount.section4.orderDate")}:
+                                          </strong>{" "}
                                           {orderDateText}
                                         </div>
                                         <div className="col-md-4">
-                                          <strong>총액:</strong>{" "}
+                                          <strong>
+                                            {t("myAccount.section4.total")}:
+                                          </strong>{" "}
                                           {formatPrice(orderTotal, cur)}
                                         </div>
                                       </div>
@@ -260,7 +262,7 @@ const MyAccount = () => {
                                             const itemName =
                                               item?.name ??
                                               item?.product?.name ??
-                                              `상품 #${
+                                              `${t("myAccount.section4.product")} #${
                                                 item?.productId ??
                                                 item?.product?.id ??
                                                 ""
@@ -279,8 +281,7 @@ const MyAccount = () => {
                                                 className="d-flex justify-content-between mb-1"
                                               >
                                                 <span>
-                                                  {itemName} ×{" "}
-                                                  {item?.quantity ?? 1}
+                                                  {itemName} × {item?.quantity ?? 1}
                                                 </span>
                                                 <span>
                                                   {formatPrice(
@@ -304,14 +305,14 @@ const MyAccount = () => {
                                         onClick={() => {
                                           if (
                                             window.confirm(
-                                              "이 주문을 취소하시겠습니까?"
+                                              t("myAccount.section4.cancelConfirm")
                                             )
                                           ) {
                                             deleteOrder(order.orderId);
                                           }
                                         }}
                                       >
-                                        주문 취소
+                                        {t("myAccount.section4.cancelOrder")}
                                       </button>
                                     </div>
                                   </div>
@@ -320,7 +321,7 @@ const MyAccount = () => {
                             </div>
                           ) : (
                             <div className="text-center py-4">
-                              <p>주문 내역이 없습니다.</p>
+                              <p>{t("myAccount.section4.empty")}</p>
                             </div>
                           )}
                         </div>

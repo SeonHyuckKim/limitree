@@ -48,6 +48,8 @@ const Compare = lazy(() => import('./pages/other/Compare'));
 const Checkout = lazy(() => import('./pages/other/Checkout'));
 const NotFound = lazy(() => import('./pages/other/NotFound'));
 const OrderComplete = lazy(() => import('./pages/other/OrderComplete'));
+//admin
+const AdminProduct = lazy(() => import('./pages/admin/AdminProduct'));
 
 /* ======================
    Context
@@ -163,6 +165,8 @@ const App = () => {
               <Route path="/admin/users/:id" element={<UserDetailPage />} />
               </Route>
               
+              <Route path="/admin-product" element={<AdminProduct />} />
+
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
