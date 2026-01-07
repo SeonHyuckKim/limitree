@@ -46,6 +46,7 @@ const NotFound = lazy(() => import('./pages/other/NotFound'));
 const OrderComplete = lazy(() => import('./pages/other/OrderComplete'));
 //admin
 const AdminProduct = lazy(() => import('./pages/admin/AdminProduct'));
+const AdminOrder = lazy(() => import('./pages/admin/AdminOrder'));
 
 /* ======================
    Context
@@ -157,6 +158,7 @@ const App = () => {
               <Route path="/order-complete" element={<OrderComplete />} />
 
               <Route path="/admin-product" element={<AdminProduct />} />
+              <Route path="/admin-order" element={<AdminOrder />} />
 
               <Route path="*" element={<NotFound />} />
             </Routes>
