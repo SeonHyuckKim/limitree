@@ -1,76 +1,47 @@
-import axios from "axios";
+import { userListAction } from "./userApi";
 
-/* ======================
-   axios 인스턴스
-   (세션 쿠키 포함)
-====================== */
-const api = axios.create({
-  baseURL: "http://localhost:8080",
-  withCredentials: true, // ⭐ 세션 로그인 필수
-});
+const USE_MOCK = false; // ✅ 이제 실데이터로!
 
-/* ======================
-   MOCK 전환 스위치
-====================== */
-const USE_MOCK = true;
-
-/* ======================
-   Dummy Data
-====================== */
-const DUMMY = Array.from({ length: 37 }).map((_, i) => ({
-  id: i + 1,
-  name: `사용자${i + 1}`,
-  email: `user${i + 1}@test.com`,
-  phone: `010-1234-${String(i + 1).padStart(4, "0")}`,
-  role: i % 10 === 0 ? "ADMIN" : "USER",
-  status: i % 7 === 0 ? "SUSPENDED" : "ACTIVE",
-  createdAt: "2026-01-01",
-}));
-
-/* ======================
-   회원 리스트 조회
-====================== */
 export async function fetchUsers({ page, size, keyword }) {
-  // 1️⃣ MOCK 모드
   if (USE_MOCK) {
-    const k = (keyword || "").trim().toLowerCase();
-
-    const filtered = !k
-      ? DUMMY
-      : DUMMY.filter(
-          (u) =>
-            u.name.toLowerCase().includes(k) ||
-            u.email.toLowerCase().includes(k)
-        );
-
-    const start = page * size; // page는 0-base
-    const content = filtered.slice(start, start + size);
-
-    return {
-      data: {
-        content,
-        totalElements: filtered.length,
-      },
-    };
+    // (기존 DUMMY 로직 있으면 그대로 둬도 됨)
   }
 
-  // 2️⃣ REAL API (현재 백엔드 기준)
-  // ⚠️ /user 는 page/size/keyword 지원 안 함
-  const res = await api.get("/user");
+  // ✅ 백엔드에서 전체 리스트 가져오기
+  const res = await userListAction();
 
-  /*
-    백엔드 응답 구조:
-    {
-      status: ...,
-      message: ...,
-      data: [UserDto, UserDto, ...]
-    }
-  */
+  // res.data 가 회원 리스트 배열
+  const all = Array.isArray(res.data) ? res.data : [];
 
+  // ✅ 프론트에서 검색 + 페이징(백엔드가 아직 page/keyword 미지원이므로)
+  const k = (keyword || "").trim().toLowerCase();
+  const filtered = !k
+    ? all
+    : all.filter(
+        (u) =>
+          (u.name || "").toLowerCase().includes(k) ||
+          (u.email || "").toLowerCase().includes(k) ||
+          (u.userId || "").toLowerCase().includes(k)
+      );
+
+  const start = page * size; // page는 0-base
+  const content = filtered.slice(start, start + size);
+
+  // ✅ UserListPage가 기대하는 형태로 반환
   return {
     data: {
-      content: res.data.data,        // 회원 리스트
-      totalElements: res.data.data.length,
+      content: content.map((u, idx) => ({
+        // 테이블에서 쓰는 키들에 맞춰 매핑
+        id: u.id ?? u.userNo ?? idx + 1,   // 백엔드 필드명에 따라 조정
+        name: u.name,
+        email: u.email,
+        phone: u.phone ?? u.mobile ?? "-", // 없으면 "-"
+        role: u.role ?? "USER",
+        status: u.status ?? "ACTIVE",
+        createdAt: u.createdAt ?? u.createDate ?? "-",
+        userId: u.userId, // 필요하면 유지
+      })),
+      totalElements: filtered.length,
     },
   };
 }
