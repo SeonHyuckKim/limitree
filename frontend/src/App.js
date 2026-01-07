@@ -18,7 +18,7 @@ import { useProducts } from './hooks/useProducts';
 import UserListPage from "./pages/admin/users/UserListPage";
 import AdminLayout from "./layouts/AdminLayout";
 import UserDetailPage from "./pages/admin/users/UserDetailPage";
-
+import AdminProductCreatePage from "./pages/admin/AdminProductCreatePage";
 
 
 
@@ -169,7 +169,7 @@ const App = () => {
               <Route path="/admin-product" element={<AdminProduct />} />
               <Route path="/admin-order" element={<AdminOrder />} />
               <Route path="/admin-product-regist" element={<AdminProductRegist />} />
-
+              <Route path="/admin-product-test" element={<AdminProductCreatePage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

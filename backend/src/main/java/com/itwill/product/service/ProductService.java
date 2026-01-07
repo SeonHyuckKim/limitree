@@ -8,7 +8,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.itwill.product.dto.ProductDto;
+import com.itwill.product.dto.Size;
+import com.itwill.product.dto.Variation;
 import com.itwill.product.entity.Product;
+import com.itwill.product.entity.ProductVariation;
+import com.itwill.product.entity.ProductVariationSize;
 import com.itwill.product.repository.ProductRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -23,15 +27,54 @@ public class ProductService {
         상품 등록
     */
    @Transactional
-   public ProductDto createProduct(ProductDto productDto){
-/********************검증 로직 **************************/
-   productValidation(productDto);
-/*********************************************************/
-    Product savedProduct = productDto.toEntity();
-    productRepository.save(savedProduct);
+public ProductDto createProduct(ProductDto productDto) {
+    /********************검증 로직 **************************/
+    productValidation(productDto);
+    /*********************************************************/
 
-    return savedProduct.toDto();
-   }
+    // 1) Product 엔티티 생성 + 저장
+    Product product = productDto.toEntity();
+    Product savedProduct = productRepository.save(product);
+
+    // 2) variation이 있으면 ProductVariation + Size까지 생성해서 연결
+    if (productDto.getVariation() != null && !productDto.getVariation().isEmpty()) {
+
+        List<ProductVariation> variationEntities = new ArrayList<>();
+
+        for (Variation vDto : productDto.getVariation()) {
+            // (1) Variation 엔티티 생성
+            ProductVariation pv = vDto.toEntity();
+            pv.setProduct(savedProduct); // ★ FK 연결
+
+            // (2) Size 엔티티 생성 + pv에 연결
+            List<ProductVariationSize> sizeEntities = new ArrayList<>();
+            if (vDto.getSize() != null && !vDto.getSize().isEmpty()) {
+                for (Size sDto : vDto.getSize()) {
+                    ProductVariationSize pvs = ProductVariationSize.builder()
+                            .productVariation(pv)  // ★ FK 연결
+                            .name(sDto.getName())
+                            .stock(sDto.getStock())
+                            .build();
+                    sizeEntities.add(pvs);
+                }
+            }
+
+            pv.setProductVariationSizes(sizeEntities); // ★ pv에 size 주입
+            variationEntities.add(pv);
+        }
+
+        savedProduct.setProductVariations(variationEntities); // ★ product에 variation 주입
+    }
+
+    /**
+     * ✅ 중요:
+     * cascade가 제대로 걸려 있으면 이 save로 variation/size까지 같이 저장됨.
+     * cascade가 없다면 아래에서 variationRepository.saveAll(...) 등 필요.
+     */
+    Product finalSaved = productRepository.save(savedProduct);
+
+    return finalSaved.toDto();
+}
    
    /*
        전체 상품 목록 조회
