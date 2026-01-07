@@ -1,12 +1,22 @@
 import axios from "axios";
 
+/* ======================
+   axios 인스턴스
+   (세션 쿠키 포함)
+====================== */
 const api = axios.create({
   baseURL: "http://localhost:8080",
+  withCredentials: true, // ⭐ 세션 로그인 필수
 });
 
-/** ✅ 백엔드 API 준비 전에는 true */
+/* ======================
+   MOCK 전환 스위치
+====================== */
 const USE_MOCK = true;
 
+/* ======================
+   Dummy Data
+====================== */
 const DUMMY = Array.from({ length: 37 }).map((_, i) => ({
   id: i + 1,
   name: `사용자${i + 1}`,
@@ -17,7 +27,11 @@ const DUMMY = Array.from({ length: 37 }).map((_, i) => ({
   createdAt: "2026-01-01",
 }));
 
+/* ======================
+   회원 리스트 조회
+====================== */
 export async function fetchUsers({ page, size, keyword }) {
+  // 1️⃣ MOCK 모드
   if (USE_MOCK) {
     const k = (keyword || "").trim().toLowerCase();
 
@@ -29,8 +43,7 @@ export async function fetchUsers({ page, size, keyword }) {
             u.email.toLowerCase().includes(k)
         );
 
-    // page는 0-base
-    const start = page * size;
+    const start = page * size; // page는 0-base
     const content = filtered.slice(start, start + size);
 
     return {
@@ -41,8 +54,23 @@ export async function fetchUsers({ page, size, keyword }) {
     };
   }
 
-  // ✅ 백엔드 API 생기면 이 라인이 동작
-  return api.get("/api/admin/users", {
-    params: { page, size, keyword },
-  });
+  // 2️⃣ REAL API (현재 백엔드 기준)
+  // ⚠️ /user 는 page/size/keyword 지원 안 함
+  const res = await api.get("/user");
+
+  /*
+    백엔드 응답 구조:
+    {
+      status: ...,
+      message: ...,
+      data: [UserDto, UserDto, ...]
+    }
+  */
+
+  return {
+    data: {
+      content: res.data.data,        // 회원 리스트
+      totalElements: res.data.data.length,
+    },
+  };
 }
