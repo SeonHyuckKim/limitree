@@ -259,6 +259,8 @@ const [product, setProduct] = useState({
   // ----------------------------
   const handleSubmit = async () => {
     console.log("여기까진 와?", payload);
+    console.log("전송되는 payload:", JSON.stringify(payload, null, 2));
+    console.log("variations 개수:", payload.variation?.length);
     await productApi.updateProduct(payload.id, payload);
     /*
     const msg = validate();
