@@ -8,8 +8,6 @@ import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
 import { useUserContext } from "../../context/UserContext";
 import { useTranslation } from "react-i18next";
 
-import { userLoginCheck } from "../../api/userApi";
-
 const LoginRegister = () => {
   let { pathname } = useLocation();
   const navigate = useNavigate();
@@ -29,13 +27,6 @@ const LoginRegister = () => {
     if (success) {
       navigate("/");
     }
-  };
-
-  // ✅ 2) 로그인 체크 테스트 함수 (handleLogin 밖!)
-  const testLoginCheck = async () => {
-    const result = await userLoginCheck();
-    console.log("🔥 로그인 체크 결과:", result);
-    alert("콘솔(Console)에서 결과를 확인하세요");
   };
 
   // ✅ 3) 회원가입 함수 (기존 그대로)
@@ -114,7 +105,6 @@ const LoginRegister = () => {
                                 <button type="submit" disabled={loading}>
                                   <span>{loading ? t("auth.loggingIn") : t("auth.login")}</span>
                                 </button>
-
                               </div>
                             </form>
                           </div>
