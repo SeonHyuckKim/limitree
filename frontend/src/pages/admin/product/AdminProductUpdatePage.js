@@ -71,8 +71,11 @@ setVariations(
 );
 
         console.log("어드민 업데이트  data ::::  ", data);
-      }
-    };
+      }else {
+      alert("상품을 찾을 수 없습니다.");
+      window.history.back(); // 선택사항
+    }
+  };
     fetchProduct();
   }, [id]);
 
@@ -331,8 +334,8 @@ const [variations, setVariations] = useState([emptyVariation]);
         <h3 style={title}>상품 기본정보(ProductDto)</h3>
 
         <div style={grid2}>
-          <Field label="SKU *">
-            <input name="sku" value={product.sku} onChange={onChangeProduct} style={input} />
+          <Field label="SKU * (읽기전용)">
+            <input name="sku" value={product.sku} onChange={onChangeProduct} style={input} readOnly disabled />
           </Field>
 
           <Field label="상품명 *">
@@ -372,7 +375,7 @@ const [variations, setVariations] = useState([emptyVariation]);
             </label>
           </Field>
 
-          <Field label="rating">
+          <Field label="rating (읽기전용)">
             <input
               name="rating"
               value={product.rating}
@@ -381,10 +384,11 @@ const [variations, setVariations] = useState([emptyVariation]);
               type="number"
               min="0"
               max="5"
+              readOnly disabled
             />
           </Field>
 
-          <Field label="saleCount">
+          <Field label="saleCount (읽기전용)">
             <input
               name="saleCount"
               value={product.saleCount}
@@ -392,6 +396,7 @@ const [variations, setVariations] = useState([emptyVariation]);
               style={input}
               type="number"
               min="0"
+              readOnly disabled
             />
           </Field>
 
