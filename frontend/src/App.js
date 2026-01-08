@@ -15,9 +15,6 @@ import { useOrders } from './hooks/useOrders';
 
 import { useProducts } from './hooks/useProducts';
 
-import UserListPage from "./pages/admin/users/UserListPage";
-import AdminLayout from "./layouts/AdminLayout";
-import UserDetailPage from "./pages/admin/users/UserDetailPage";
 
 
 
@@ -48,6 +45,10 @@ const Checkout = lazy(() => import('./pages/other/Checkout'));
 const NotFound = lazy(() => import('./pages/other/NotFound'));
 const OrderComplete = lazy(() => import('./pages/other/OrderComplete'));
 //admin
+
+const UserListPage = lazy(() => import('./pages/admin/users/UserListPage'));
+const UserDetailPage = lazy(() => import('./pages/admin/users/UserDetailPage'));
+const AdminLayout = lazy(() => import('./pages/admin/AdminMenuList'));
 const AdminOrder = lazy(() => import('./pages/admin/AdminOrder'));
 const AdminProduct = lazy(() => import('./pages/admin/product/AdminProduct'));
 const AdminProductCreatePage = lazy(() => import('./pages/admin/product/AdminProductCreatePage'));
@@ -166,10 +167,11 @@ const App = () => {
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/order-complete" element={<OrderComplete />} />
 
-              <Route path="/admin" element={<AdminLayout />}>
-              <Route path="/admin/users" element={<UserListPage />} />
+
+              <Route path="/admin" element={<AdminLayout />}/>
+              <Route path="/admin-users" element={<UserListPage />} />
               <Route path="/admin/users/:userId" element={<UserDetailPage />} />
-              </Route>
+              
               
               <Route path="/admin-product" element={<AdminProduct />} />
               <Route path="/admin-order" element={<AdminOrder />} />

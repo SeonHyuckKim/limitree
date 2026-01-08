@@ -1,11 +1,11 @@
-import { Fragment, useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Fragment } from 'react';
+import { Link, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import SEO from '../../components/seo';
 import LayoutOne from '../../layouts/LayoutOne';
 import Breadcrumb from '../../wrappers/breadcrumb/Breadcrumb';
-import { useUserContext } from "../../../context/UserContext";
+import { useUserContext } from "../../context/UserContext";
 
 const AdminMenuList = () => {
   const { t } = useTranslation();
@@ -21,10 +21,15 @@ const AdminMenuList = () => {
           pages={[
             { label: t('breadcrumb.home'), path: process.env.PUBLIC_URL + '/' },
             { label: '관리자', path: process.env.PUBLIC_URL + '/admin' },
-            { label: '주문 관리', path: process.env.PUBLIC_URL + pathname },
           ]}
         />
-
+        {loginUser?.userId === "admin" && (
+        <div>
+          <Link to={ process.env.PUBLIC_URL+"/admin-users"} className="btn-hover">
+            <button className="admin-list-btn">{t("admin.admin-list")}</button>
+          </Link>
+        </div>
+      )}
        {loginUser?.userId === "admin" && (
         <div>
           <Link to={ process.env.PUBLIC_URL+"/admin-product"} className="btn-hover">
@@ -46,7 +51,7 @@ const AdminMenuList = () => {
           </Link>
         </div>
       )}
-
+      <Outlet />
       </LayoutOne>
     </Fragment>
   );

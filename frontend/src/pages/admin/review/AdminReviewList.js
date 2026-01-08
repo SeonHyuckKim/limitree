@@ -1,14 +1,18 @@
+import { Fragment } from "react";
+import { Outlet } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+
+import SEO from "../../../components/seo";
+import LayoutOne from "../../../layouts/LayoutOne";
+import Breadcrumb from "../../../wrappers/breadcrumb/Breadcrumb";
+import { useUserContext } from "../../../context/UserContext";
 import { useEffect, useMemo, useState } from "react";
+import * as reviewApi from "../../../api/reviewApi";
 import cogoToast from "cogo-toast";
 
-// ✅ 지금은 로컬 json로 테스트 (나중에 백엔드 연결하면 이 import 제거)
-//import reviewsData from "../../../data/reviews.json";
-import * as reviewApi from "../../../api/reviewApi";
-
-// 나중에 백엔드 연결 시 사용
-// import * as reviewApi from "../../api/reviewApi";
-
 const AdminReviewPage = () => {
+  const { t } = useTranslation();
+  const { loginUser } = useUserContext();
   const [reviews, setReviews] = useState([]);
   const [keyword, setKeyword] = useState("");
   const [loading, setLoading] = useState(true);
@@ -20,11 +24,10 @@ const AdminReviewPage = () => {
         setLoading(true);
 
         // ✅ 백엔드 붙이면 여기만 교체하면 됨
-         const res = await reviewApi.reviewList();
-         //console.log("박성섭 es     " , res);
+        const res = await reviewApi.reviewList();
+        //console.log("박성섭 es     " , res);
         setReviews(res.data ?? res); // 응답 형태에 맞게
         //setReviews(reviewsData);
-
       } catch (e) {
         console.error(e);
         cogoToast.error("리뷰 목록 로딩 실패");
@@ -75,111 +78,131 @@ const AdminReviewPage = () => {
   };
 
   return (
-    <div style={{ padding: 24 }}>
-      <h2 style={{ marginBottom: 12 }}>리뷰 관리(Admin)</h2>
+    <Fragment>
+      <SEO titleTemplate="관리자 메뉴 모음" description="전체 메뉴" />
 
-      <div style={{ display: "flex", gap: 12, marginBottom: 12 }}>
-        <input
-          value={keyword}
-          onChange={(e) => setKeyword(e.target.value)}
-          placeholder="검색: userName, content, productId, userId..."
-          style={{
-            flex: 1,
-            padding: "10px 12px",
-            border: "1px solid #ddd",
-            borderRadius: 8,
-          }}
+      <LayoutOne headerTop="visible">
+        <Breadcrumb
+          pages={[
+            { label: t("breadcrumb.home"), path: process.env.PUBLIC_URL + "/" },
+            { label: "관리자", path: process.env.PUBLIC_URL + "/admin" },
+          ]}
         />
-        <div style={{ padding: "10px 12px", color: "#555" }}>
-          총 {filtered.length}개
-        </div>
-      </div>
+        {loginUser?.userId === "admin" && (
+          <div style={{ padding: 24 }}>
+            <h2 style={{ marginBottom: 12 }}>리뷰 관리(Admin)</h2>
 
-      {loading ? (
-        <p>불러오는 중...</p>
-      ) : (
-        <div style={{ overflowX: "auto" }}>
-          <table
-            style={{
-              width: "100%",
-              borderCollapse: "collapse",
-              minWidth: 900,
-              background: "#fff",
-              border: "1px solid #eee",
-            }}
-          >
-            <thead>
-              <tr style={{ background: "#f7f7f7" }}>
-                <Th>Review ID</Th>
-                <Th>Product ID</Th>
-                <Th>User ID</Th>
-                <Th>User Name</Th>
-                <Th>Rating</Th>
-                <Th>Content</Th>
-                <Th>Created At</Th>
-                <Th>Action</Th>
-              </tr>
-            </thead>
+            <div style={{ display: "flex", gap: 12, marginBottom: 12 }}>
+              <input
+                value={keyword}
+                onChange={(e) => setKeyword(e.target.value)}
+                placeholder="검색: userName, content, productId, userId..."
+                style={{
+                  flex: 1,
+                  padding: "10px 12px",
+                  border: "1px solid #ddd",
+                  borderRadius: 8,
+                }}
+              />
+              <div style={{ padding: "10px 12px", color: "#555" }}>
+                총 {filtered.length}개
+              </div>
+            </div>
 
-            <tbody>
-              {filtered.length === 0 ? (
-                <tr>
-                  <td colSpan={8} style={{ padding: 16, textAlign: "center" }}>
-                    데이터 없음
-                  </td>
-                </tr>
-              ) : (
-                filtered.map((r) => (
-                  <tr key={r.reviewId} style={{ borderTop: "1px solid #eee" }}>
-                    <Td>{r.reviewId}</Td>
-                    <Td>{r.productId}</Td>
-                    <Td>{r.userId}</Td>
-                    <Td>{r.userName}</Td>
-                    <Td>
-                      {"★".repeat(Number(r.rating || 0))}
-                      {"☆".repeat(5 - Number(r.rating || 0))}
-                      <span style={{ marginLeft: 8, color: "#666" }}>
-                        ({r.rating})
-                      </span>
-                    </Td>
-                    <Td style={{ maxWidth: 420 }}>
-                      <div
-                        title={r.content}
-                        style={{
-                          whiteSpace: "nowrap",
-                          overflow: "hidden",
-                          textOverflow: "ellipsis",
-                        }}
-                      >
-                        {r.content}
-                      </div>
-                    </Td>
-                    <Td>{r.createdAt}</Td>
-                    <Td>
-                      <button
-                        onClick={() => handleDelete(r.reviewId)}
-                        style={{
-                          padding: "8px 10px",
-                          borderRadius: 8,
-                          border: "1px solid #ffcccc",
-                          background: "#fff5f5",
-                          cursor: "pointer",
-                        }}
-                      >
-                        삭제
-                      </button>
-                    </Td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </div>
+            {loading ? (
+              <p>불러오는 중...</p>
+            ) : (
+              <div style={{ overflowX: "auto" }}>
+                <table
+                  style={{
+                    width: "100%",
+                    borderCollapse: "collapse",
+                    minWidth: 900,
+                    background: "#fff",
+                    border: "1px solid #eee",
+                  }}
+                >
+                  <thead>
+                    <tr style={{ background: "#f7f7f7" }}>
+                      <Th>Review ID</Th>
+                      <Th>Product ID</Th>
+                      <Th>User ID</Th>
+                      <Th>User Name</Th>
+                      <Th>Rating</Th>
+                      <Th>Content</Th>
+                      <Th>Created At</Th>
+                      <Th>Action</Th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {filtered.length === 0 ? (
+                      <tr>
+                        <td
+                          colSpan={8}
+                          style={{ padding: 16, textAlign: "center" }}
+                        >
+                          데이터 없음
+                        </td>
+                      </tr>
+                    ) : (
+                      filtered.map((r) => (
+                        <tr
+                          key={r.reviewId}
+                          style={{ borderTop: "1px solid #eee" }}
+                        >
+                          <Td>{r.reviewId}</Td>
+                          <Td>{r.productId}</Td>
+                          <Td>{r.userId}</Td>
+                          <Td>{r.userName}</Td>
+                          <Td>
+                            {"★".repeat(Number(r.rating || 0))}
+                            {"☆".repeat(5 - Number(r.rating || 0))}
+                            <span style={{ marginLeft: 8, color: "#666" }}>
+                              ({r.rating})
+                            </span>
+                          </Td>
+                          <Td style={{ maxWidth: 420 }}>
+                            <div
+                              title={r.content}
+                              style={{
+                                whiteSpace: "nowrap",
+                                overflow: "hidden",
+                                textOverflow: "ellipsis",
+                              }}
+                            >
+                              {r.content}
+                            </div>
+                          </Td>
+                          <Td>{r.createdAt}</Td>
+                          <Td>
+                            <button
+                              onClick={() => handleDelete(r.reviewId)}
+                              style={{
+                                padding: "8px 10px",
+                                borderRadius: 8,
+                                border: "1px solid #ffcccc",
+                                background: "#fff5f5",
+                                cursor: "pointer",
+                              }}
+                            >
+                              삭제
+                            </button>
+                          </Td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )}
+        <Outlet />
+      </LayoutOne>
+    </Fragment>
   );
 };
-
 const Th = ({ children }) => (
   <th
     style={{
