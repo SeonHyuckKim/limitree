@@ -55,5 +55,15 @@ export const deleteProductById=async(productId)=>{
     });
   return await response.json();
 
- } 
+ }
+ 
+ /*
+  상품 ID로 조회
+ */
+export const findProductById = async(productId)=>{
+  const response =  await fetch(`${BACKEND_SERVER}/product/${productId}`,{
+    method:"GET"
+  });
+  return await response.json();
+}
 

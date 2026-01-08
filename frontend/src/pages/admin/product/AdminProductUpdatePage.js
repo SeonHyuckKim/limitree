@@ -1,6 +1,6 @@
-import React, { useMemo, useContext, useState } from "react";
+import React, { useMemo, useEffect, useState } from "react";
 import * as productApi from "../../../api/productApi";
-
+import { useParams } from 'react-router-dom';
 /**
  * ✅ ProductDto / Variation / Size DTO에 100% 맞춘 "상품 등록" 완성형 페이지
  *
@@ -17,45 +17,95 @@ import * as productApi from "../../../api/productApi";
  *
  * ✅ 서버 저장: POST /api/products (원하는 엔드포인트로 변경)
  */
-const AdminProductCreatePage = () => {
+
+const AdminProductUpdatePage = () => {
+
+  const { id } = useParams();
+  
+
+  useEffect(() => {
+
+    const fetchProduct = async () => {
+      const responseJsonObject = await productApi.findProductById(id);
+      if (responseJsonObject.status === 1) {
+        const data = responseJsonObject.data;
+        setProduct({
+          ...emptyProduct,
+          ...data,
+          categoryText: Array.isArray(data.category)
+          ? data.category.join(",")
+          : "",
+          tagText: Array.isArray(data.tag)
+          ? data.tag.join(",")
+          : "", 
+          id: id
+        });        
+
+setVariations(
+  Array.isArray(data.variation) && data.variation.length > 0
+    ? data.variation.map(v => ({
+        id: v.id ?? null,
+        color: v.color ?? "",
+        image: v.image ?? "",
+        size: Array.isArray(v.size)
+          ? v.size.map(s => ({
+              name: s.name ?? "",
+              stock: s.stock ?? 0
+            }))
+          : []
+      }))
+    : [
+        {
+          id: null,
+          color: "",
+          image: "",
+          size: []
+        }
+      ]
+);
+
+        console.log("어드민 업데이트  data ::::  ", data);
+      }
+    };
+    fetchProduct();
+  }, []);
+
   // ----------------------------
   // Product 입력(화면 입력용)
   // ----------------------------
-  const [product, setProduct] = useState({
-    id: 1,
-    sku: "TSH-WH-001",
-    name: "클래식 화이트 티셔츠",
-    price: "29000", // BigDecimal 대응: 문자열로 입력 받고 전송 시 Number로
-    discount: "10",
-    offerEnd: "2025-12-31",
-    isNew: true,
-    rating: "5",
-    saleCount: "150",
-    categoryText: "의류,상의,티셔츠", // 입력은 콤마 문자열로
-    tagText: "베스트셀러,신상품,기본템", // 입력은 콤마 문자열로
-    stock: "500",
-    imageText: "/assets/img/product/fashion/1.jpg", // 입력은 하나 또는 콤마로 여러개도 가능
-    shortDescription: "편안한 착용감의 베이직 화이트 티셔츠",
-    fullDescription:
-      "100% 면 소재로 제작된 프리미엄 화이트 티셔츠입니다. 일상복으로 활용하기 좋으며 모든 스타일에 잘 어울립니다.",
-  });
-
+const emptyProduct = {
+  id: null,
+  sku: "",
+  name: "",
+  price: "",
+  discount: "",
+  offerEnd: "",
+  isNew: false,
+  rating: "",
+  saleCount: "",
+  categoryText: "",
+  tagText: "",
+  stock: "",
+  imageText: "",
+  shortDescription: "",
+  fullDescription: "",
+};
+const [product, setProduct] = useState(emptyProduct);
   // ----------------------------
   // Variation 입력(색상 단위) + Size
   // ----------------------------
-  const [variations, setVariations] = useState([
-    {
-      id: null,
-      color: "white",
-      image: "/assets/img/product/fashion/1.jpg",
-      size: [
-        { name: "S", stock: 100 },
-        { name: "M", stock: 150 },
-        { name: "L", stock: 150 },
-        { name: "XL", stock: 100 },
-      ],
-    },
-  ]);
+const emptyVariation = {
+  id: null,
+  color: "",
+  image: "",
+  size: [
+    { name: "", stock: "" }
+  ]
+};
+
+const [variations, setVariations] = useState([emptyVariation]);
+
+
 
   // 신규 Variation 입력 폼
   const [newVar, setNewVar] = useState({
@@ -69,6 +119,7 @@ const AdminProductCreatePage = () => {
     name: "",
     stock: "",
   });
+
 
   const [saving, setSaving] = useState(false);
 
@@ -227,6 +278,8 @@ const AdminProductCreatePage = () => {
   // ----------------------------
   const handleSubmit = async () => {
     console.log("여기까진 와?", payload);
+    console.log("전송되는 payload:", JSON.stringify(payload, null, 2));
+    console.log("variations 개수:", payload.variation?.length);
     await productApi.updateProduct(payload.id, payload);
     /*
     const msg = validate();
@@ -363,7 +416,7 @@ const AdminProductCreatePage = () => {
         </Field>
 
         <Field label="fullDescription">
-          <textarea
+          <input
             name="fullDescription"
             value={product.fullDescription}
             onChange={onChangeProduct}
@@ -605,4 +658,4 @@ const pillBtn = {
   lineHeight: 1,
 };
 
-export default AdminProductCreatePage;
+export default AdminProductUpdatePage;

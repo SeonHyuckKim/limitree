@@ -1,47 +1,60 @@
-import { userListAction } from "./userApi";
-
-const USE_MOCK = false; // ✅ 이제 실데이터로!
+import { userListAction, userView,  adminUserDeleteAction } from "./userApi";
 
 export async function fetchUsers({ page, size, keyword }) {
-  if (USE_MOCK) {
-    // (기존 DUMMY 로직 있으면 그대로 둬도 됨)
-  }
-
-  // ✅ 백엔드에서 전체 리스트 가져오기
   const res = await userListAction();
+  console.log("####",res);
+  const all = Array.isArray(res?.data) ? res.data : [];
 
-  // res.data 가 회원 리스트 배열
-  const all = Array.isArray(res.data) ? res.data : [];
-
-  // ✅ 프론트에서 검색 + 페이징(백엔드가 아직 page/keyword 미지원이므로)
   const k = (keyword || "").trim().toLowerCase();
   const filtered = !k
     ? all
-    : all.filter(
-        (u) =>
-          (u.name || "").toLowerCase().includes(k) ||
-          (u.email || "").toLowerCase().includes(k) ||
-          (u.userId || "").toLowerCase().includes(k)
-      );
+    : all.filter((u) => {
+        const name = String(u?.name || "").toLowerCase();
+        const email = String(u?.email || "").toLowerCase();
+        const userId = String(u?.userId || "").toLowerCase();
+        return name.includes(k) || email.includes(k) || userId.includes(k);
+      });
 
-  const start = page * size; // page는 0-base
+  const start = page * size;
   const content = filtered.slice(start, start + size);
 
-  // ✅ UserListPage가 기대하는 형태로 반환
   return {
     data: {
       content: content.map((u, idx) => ({
-        // 테이블에서 쓰는 키들에 맞춰 매핑
-        id: u.id ?? u.userNo ?? idx + 1,   // 백엔드 필드명에 따라 조정
+        id: start + idx + 1, 
+        userId: u.userId,
         name: u.name,
         email: u.email,
-        phone: u.phone ?? u.mobile ?? "-", // 없으면 "-"
-        role: u.role ?? "USER",
-        status: u.status ?? "ACTIVE",
-        createdAt: u.createdAt ?? u.createDate ?? "-",
-        userId: u.userId, // 필요하면 유지
+
+        phone: "-",
+        role: "USER",
+        status: "ACTIVE",
+        createdAt: "-",
       })),
       totalElements: filtered.length,
     },
   };
 }
+
+/**
+ * 2) 회원 상세(시도)
+ * userView(userId) -> { status, message, data:{...} }
+ * ⚠ 현재 백엔드 구조상 선택 유저 조회가 안 될 수 있음(세션 유저만 반환)
+ */
+export async function fetchUserDetail(userId) {
+  const res = await userView(userId);
+  return res; // 그대로 넘김 (status/message/data 포함)
+}
+
+/**
+ * 3) 회원 삭제(시도)
+ * userDeleteAction(userId) -> { status, message, data }
+ * ⚠ 현재 백엔드 구조상 선택 유저 삭제가 아니라 세션 유저 삭제일 수 있어 위험
+ */
+export async function deleteUser(userId) {
+  const res = await adminUserDeleteAction(userId);
+  return res;
+}
+
+
+

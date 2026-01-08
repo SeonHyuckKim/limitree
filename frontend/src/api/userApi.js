@@ -67,9 +67,17 @@ export const userLoginAction = async (sendJsonObject) => {
   return await response.json();
 };
 export const userListAction = async () => {
-  const response = await fetch(`${BACKEND_SERVER}/user`, {
+  const response = await fetch(`${BACKEND_SERVER}/admin/users`, {
     method: "GET",
     credentials: "include",
   });
+  return await response.json();
+};
+
+
+export const adminUserDeleteAction = async (userId) => {
+  const response = await fetch(`${BACKEND_SERVER}/admin/users/${userId}`, {
+    method: "DELETE",
+      });
   return await response.json();
 };

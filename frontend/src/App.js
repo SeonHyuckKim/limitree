@@ -168,14 +168,18 @@ const App = () => {
 
               <Route path="/admin" element={<AdminLayout />}>
               <Route path="/admin/users" element={<UserListPage />} />
-              <Route path="/admin/users/:id" element={<UserDetailPage />} />
+              <Route path="/admin/users/:userId" element={<UserDetailPage />} />
               </Route>
               
               <Route path="/admin-product" element={<AdminProduct />} />
               <Route path="/admin-order" element={<AdminOrder />} />
               <Route path="/admin-product-create" element={<AdminProductCreatePage />} />
+<<<<<<< HEAD
               <Route path="/admin-product-update" element={<AdminProductUpdatePage />} />
               <Route path="/admin-review-list" element={<AdminReviewList />} />
+=======
+              <Route path="/admin-product-update/:id" element={<AdminProductUpdatePage />} />
+>>>>>>> ce9db644dc4843e8361da3a2120d9694183579a0
               
               <Route path="*" element={<NotFound />} />
             </Routes>
