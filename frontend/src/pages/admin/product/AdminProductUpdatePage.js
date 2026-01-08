@@ -289,7 +289,18 @@ const [variations, setVariations] = useState([emptyVariation]);
     console.log("여기까진 와?", payload);
     console.log("전송되는 payload:", JSON.stringify(payload, null, 2));
     console.log("variations 개수:", payload.variation?.length);
-    await productApi.updateProduct(payload.id, payload);
+    try{
+    const response = await productApi.updateProduct(payload.id, payload);
+     if (response.status === 1) {
+      alert("상품이 성공적으로 수정되었습니다!");
+      // window.location.href = "/admin-product"; // 목록으로 이동 (선택사항)
+    } else {
+      alert(`상품 수정 실패: ${response.msg || '알 수 없는 오류'}`);
+    }
+  }catch (error) {
+    console.error("상품 수정 중 오류:", error);
+    alert("상품 수정 중 오류가 발생했습니다.");
+  }
     /*
     const msg = validate();
     if (msg) return alert(msg);
