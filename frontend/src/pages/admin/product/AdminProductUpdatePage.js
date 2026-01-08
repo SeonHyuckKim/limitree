@@ -26,6 +26,12 @@ const AdminProductUpdatePage = () => {
   useEffect(() => {
 
     const fetchProduct = async () => {
+       // ✅ id 유효성 검사 추가
+    if (!id || isNaN(id)) {
+      console.error("유효하지 않은 상품 ID:", id);
+      alert("유효하지 않은 상품 ID입니다.");
+      return;
+    }
       const responseJsonObject = await productApi.findProductById(id);
       if (responseJsonObject.status === 1) {
         const data = responseJsonObject.data;
@@ -37,7 +43,7 @@ const AdminProductUpdatePage = () => {
           : "",
           tagText: Array.isArray(data.tag)
           ? data.tag.join(",")
-          : "", 
+          : "",
           id: id
         });        
 
@@ -68,7 +74,7 @@ setVariations(
       }
     };
     fetchProduct();
-  }, []);
+  }, [id]);
 
   // ----------------------------
   // Product 입력(화면 입력용)

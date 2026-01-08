@@ -33,3 +33,12 @@ values (
         '김경호5',
         'guard5@korea.com'
     );
+
+insert into
+    userinfo (userid, password, name, email)
+values (
+        'admin',
+        'admin',
+        'admin',
+        'admin@admin'
+    );
