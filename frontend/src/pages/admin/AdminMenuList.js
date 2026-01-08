@@ -26,28 +26,28 @@ const AdminMenuList = () => {
         {loginUser?.userId === "admin" && (
         <div>
           <Link to={ process.env.PUBLIC_URL+"/admin-users"} className="btn-hover">
-            <button className="admin-list-btn">{t("admin.admin-list")}</button>
+            <button className="admin-list-btn">{t("admin.admin-user")}</button>
           </Link>
         </div>
       )}
        {loginUser?.userId === "admin" && (
         <div>
           <Link to={ process.env.PUBLIC_URL+"/admin-product"} className="btn-hover">
-            <button className="admin-list-btn">{t("admin.admin-list")}</button>
+            <button className="admin-list-btn">{t("admin.admin-product")}</button>
           </Link>
         </div>
       )}
        {loginUser?.userId === "admin" && (
         <div>
           <Link to={ process.env.PUBLIC_URL+"/admin-order"} className="btn-hover">
-            <button className="admin-list-btn">{t("admin.admin-list")}</button>
+            <button className="admin-list-btn">{t("admin.admin-order")}</button>
           </Link>
         </div>
       )}
        {loginUser?.userId === "admin" && (
         <div>
           <Link to={ process.env.PUBLIC_URL+"/admin-review-list"} className="btn-hover">
-            <button className="admin-list-btn">{t("admin.admin-list")}</button>
+            <button className="admin-list-btn">{t("admin.admin-review")}</button>
           </Link>
         </div>
       )}

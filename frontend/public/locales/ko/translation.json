@@ -378,6 +378,10 @@
 
   "admin": {
     "admin-list":"관리자 운영 메뉴",
+    "admin-user":"사용자 관리",
+    "admin-product":"제품 관리",
+    "admin-order":"주문 관리",
+    "admin-review":"리뷰 관리",
     "product_list": "어드민 프로덕트 리스트",
     "product_table": {
       "id": "제품 아이디",
