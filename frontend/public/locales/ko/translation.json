@@ -165,7 +165,12 @@
     "successMessage": "주문이 정상적으로 접수되었습니다.",
     "total": "주문 총액",
     "continueShopping": "쇼핑 계속하기",
-    "summary": "주문 요약"
+    "summary": "주문 요약",
+    "thank_you":"주문 감사합니다.",
+    "success_message":"주문 내역",
+    "continue_shopping":"쇼핑 계속하기",
+    "complete_title":"주문 완료",
+    "complete_description":"주문"
   },
 
  "cart": {
