@@ -52,6 +52,11 @@ const AdminOrder = lazy(() => import('./pages/admin/AdminOrder'));
 const AdminProduct = lazy(() => import('./pages/admin/product/AdminProduct'));
 const AdminProductCreatePage = lazy(() => import('./pages/admin/product/AdminProductCreatePage'));
 const AdminProductUpdatePage = lazy(() => import('./pages/admin/product/AdminProductUpdatePage'));
+const AdminReviewList = lazy(() => import('./pages/admin/review/AdminReviewList'));
+
+
+
+
 
 /* ======================
    Context
@@ -170,6 +175,7 @@ const App = () => {
               <Route path="/admin-order" element={<AdminOrder />} />
               <Route path="/admin-product-create" element={<AdminProductCreatePage />} />
               <Route path="/admin-product-update" element={<AdminProductUpdatePage />} />
+              <Route path="/admin-review-list" element={<AdminReviewList />} />
               
               <Route path="*" element={<NotFound />} />
             </Routes>
