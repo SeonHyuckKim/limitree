@@ -45,7 +45,6 @@ public class ProductController {
 
 		try{
 			List<ProductDto> productList = productService.getAllProducts();
-			System.out.println(">>>>>>>>>>>>>>"+productList);
 			status=1;
 			msg="상품 리스트 조회성공";
 			data=productList;
@@ -67,7 +66,7 @@ public class ProductController {
 	
 	@Operation(summary = "상품 ID로 조회")
 	@GetMapping("/{id}")
-	public ResponseEntity<Map<String,Object>> productDetail(@PathVariable Long id){
+	public ResponseEntity<Map<String,Object>> productDetail(@PathVariable("id") Long id){
 		Map<String, Object> resultMap = new HashMap<>();
 		int status ;
 		String msg ;
@@ -78,9 +77,10 @@ public class ProductController {
 			status = 1;
 			msg = "상품 조회성공!";
 		}catch(Exception e){
-			e.printStackTrace();
-            status = 2;
-            msg = "상품 조회실패";
+			System.err.println("========== 에러 발생! ID: " + id + " ==========");
+    e.printStackTrace();
+    status = 2;
+    msg = "상품 조회실패: " + e.getMessage(); // ← 에러 메시지 포함
 		}
 		resultMap.put("status", status);
 		resultMap.put("msg", msg);
@@ -121,7 +121,7 @@ public class ProductController {
 
 	@Operation(summary = "상품 삭제")
 	@DeleteMapping("/delete/{id}")
-	public ResponseEntity<Map<String,Object>> productDelete(@PathVariable Long id){
+	public ResponseEntity<Map<String,Object>> productDelete(@PathVariable("id") Long id){
 		Map<String, Object> resultMap = new HashMap<>();
         int status;
         String msg;
@@ -147,7 +147,7 @@ public class ProductController {
 
 	@Operation(summary = "상품 수정")
 	@PutMapping("/update/{id}")
-	public ResponseEntity<Map<String,Object>> productUpdate(@PathVariable Long id, @RequestBody ProductDto productDto){
+	public ResponseEntity<Map<String,Object>> productUpdate(@PathVariable("id") Long id, @RequestBody ProductDto productDto){
 		Map<String,Object> resultMap = new HashMap<>();
 		int status;
 		String msg;
