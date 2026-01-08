@@ -14,7 +14,21 @@ export const reviewListByProductAction = async (productId) => {
 
   return await response.json();
 };
+export const reviewList = async () => {
+  const productId = 1;
+  const response = await fetch(
+    `${BACKEND_SERVER}/products/${productId}/reviews/admin`,
+    {
+      method: "GET",
+    }
+  );
 
+  if (!response.ok) {
+    throw new Error("리뷰 목록 조회 실패");
+  }
+
+  return await response.json();
+};
 /*
   ⭐ 리뷰 작성
   POST /products/{productId}/reviews/write
@@ -43,4 +57,14 @@ export const createReviewAction = async (productId, sendJsonObject) => {
 
   // ✅ 변경 4: 백엔드가 내려준 reviewId(Long)만 리턴
   return resultJsonObject.data;
+};
+
+export const adminRemoveAction = async (reviewId) => {
+  const response = await fetch(`${BACKEND_SERVER}/reviews/admin/${reviewId}`, {
+    method: "DELETE",
+    credentials: "include",
+  });
+
+  if (!response.ok) throw new Error("리뷰 삭제 실패");
+  return await response.json();
 };

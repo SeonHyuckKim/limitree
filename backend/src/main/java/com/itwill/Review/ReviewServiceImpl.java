@@ -1,6 +1,4 @@
 package com.itwill.review;
-
-import com.itwill.cart.entity.Cart;
 import com.itwill.product.entity.Product;
 import com.itwill.product.repository.ProductRepository;
 import com.itwill.review.dto.ReviewDto;
@@ -40,4 +38,21 @@ public class ReviewServiceImpl implements ReviewService {
                 .map(ReviewDto::fromEntity)
                 .toList();
     }
+
+    @Override
+    public List<ReviewDto> getReviews() {
+        System.out.println("박성섭  ::::: " + reviewRepository.findAll().isEmpty());
+        // TODO Auto-generated method stub
+        return reviewRepository.findAll()
+                .stream()
+                .map(ReviewDto::fromEntity)
+                .toList();
+    }
+
+    @Override
+    public int remove(Long reviewId) throws Exception {
+        reviewRepository.deleteById(reviewId);
+        return 0;
+    }
+
 }
