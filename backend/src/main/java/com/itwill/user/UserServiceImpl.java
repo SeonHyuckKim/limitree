@@ -18,13 +18,14 @@ import com.itwill.user.repository.UserRepository;
 public class UserServiceImpl implements UserService {
 	@Autowired
 	private UserRepository userRepository;
+
 	/*
 	 * 회원가입
 	 */
 	@Override
 	public int create(UserDto userDto) throws ExistedUserException {
-		if(userRepository.existsById(userDto.getUserId())){
-			throw new ExistedUserException(userDto.getUserId()+" 는 이미존재하는 아이디입니다.");
+		if (userRepository.existsById(userDto.getUserId())) {
+			throw new ExistedUserException(userDto.getUserId() + " 는 이미존재하는 아이디입니다.");
 		}
 		User savedUserEntity = userRepository.save(User.toEntity(userDto));
 		return 0;
@@ -37,13 +38,13 @@ public class UserServiceImpl implements UserService {
 	 * 로그인성공(세션)
 	 */
 	@Override
-	public int login(String userId, String password)throws UserNotFoundException,PasswordMismatchException{
-		Optional<User> optionalUser =  userRepository.findById(userId);
-		if(optionalUser.isEmpty()){
-			throw new UserNotFoundException(userId+" 는 존재하지않는 아이디 입니다.");
+	public int login(String userId, String password) throws UserNotFoundException, PasswordMismatchException {
+		Optional<User> optionalUser = userRepository.findById(userId);
+		if (optionalUser.isEmpty()) {
+			throw new UserNotFoundException(userId + " 는 존재하지않는 아이디 입니다.");
 		}
 		User userEntity = optionalUser.get();
-		if(!userEntity.isMatchPassword(password)){
+		if (!userEntity.isMatchPassword(password)) {
 			throw new PasswordMismatchException("패쓰워드가 일치하지않습니다.");
 		}
 		return 0;
@@ -54,9 +55,9 @@ public class UserServiceImpl implements UserService {
 	 */
 	@Override
 	public UserDto findUser(String userId) throws Exception {
-		Optional<User> optionalUser=userRepository.findById(userId);
-		if(optionalUser.isEmpty()){
-			throw new UserNotFoundException(userId+" 는 존재하지않는 아이디 입니다.");
+		Optional<User> optionalUser = userRepository.findById(userId);
+		if (optionalUser.isEmpty()) {
+			throw new UserNotFoundException(userId + " 는 존재하지않는 아이디 입니다.");
 		}
 		return UserDto.toDto(optionalUser.get());
 	}
@@ -69,14 +70,16 @@ public class UserServiceImpl implements UserService {
 		userRepository.save(User.toEntity(userDto));
 		return 0;
 	}
+
 	/*
 	 * 회원탈퇴
 	 */
 	@Override
 	public int remove(String userId) throws Exception {
-		 userRepository.deleteById(userId);
-		 return 0;
+		userRepository.deleteById(userId);
+		return 0;
 	}
+
 	/*
 	 * 아이디중복체크
 	 */
@@ -87,8 +90,8 @@ public class UserServiceImpl implements UserService {
 
 	@Override
 	public List<UserDto> findUserList() throws Exception {
-		List<UserDto> userDtoList=new ArrayList<UserDto>();
-		List<User> userEntityList= userRepository.findAll();
+		List<UserDto> userDtoList = new ArrayList<UserDto>();
+		List<User> userEntityList = userRepository.findAll();
 		for (User userEntity : userEntityList) {
 			userDtoList.add(UserDto.toDto(userEntity));
 		}

@@ -60,7 +60,7 @@ export default function UserDetailPage() {
     run();
   }, [userId, state]);
 
-  // ✅ 삭제 가능 여부(내 계정 삭제 방지)
+   // ✅ 삭제 가능 여부(내 계정 삭제 방지)
   const isSelf = useMemo(() => {
     const myId = me?.userId;
     if (!myId) return false;
@@ -68,9 +68,11 @@ export default function UserDetailPage() {
   }, [me, userId]);
 
   // ✅ 백엔드 관리자 삭제 API 준비 여부 토글 (지금은 false 유지)
-  const ADMIN_DELETE_READY = false;
+  const ADMIN_DELETE_READY = true;
 
   const onDelete = async () => {
+
+    console.log("삭제 클릭 userId:", userId);
     // 1) 내 계정 삭제 방지
     if (isSelf) {
       alert("본인 계정은 관리자 화면에서 삭제할 수 없도록 막아두었습니다.");

@@ -37,20 +37,16 @@ PUT 	/user/{userId} 			- 회원수정
 GET 	/user/{userId} 			- 회원정보보기
 DELETE 	/user/{userId} 			- Delete the user with {userId} 
 */
-@CrossOrigin(
-    origins = "http://localhost:3000",
-    allowCredentials = "true"
-)
+@CrossOrigin(origins = "http://localhost:3000", allowCredentials = "true")
 
 @RestController
 @RequestMapping("/user")
 public class UserRestController {
 	private final UserService userService;
-	
-	public UserRestController(UserService userService){
-		this.userService=userService;
-	}
 
+	public UserRestController(UserService userService) {
+		this.userService = userService;
+	}
 
 	@Operation(summary = "회원가입")
 	@PostMapping
@@ -59,7 +55,7 @@ public class UserRestController {
 		userService.create(userDto);
 		Response response = new Response();
 		response.setStatus(ResponseStatusCode.CREATED_USER);
-		response.setMessage(ResponseMessage.CREATED_USER);	
+		response.setMessage(ResponseMessage.CREATED_USER);
 		response.setData(userDto);
 
 		return ResponseEntity.status(HttpStatus.CREATED).body(response);
@@ -68,15 +64,15 @@ public class UserRestController {
 	@Operation(summary = "회원로그인")
 	@PostMapping("/login")
 	public ResponseEntity<Response> user_login_action(
-			@RequestParam(name = "userId") String userId, 
+			@RequestParam(name = "userId") String userId,
 			@RequestParam(name = "password") String password,
 			HttpSession session)
-			throws UserNotFoundException,PasswordMismatchException,Exception {
-		
+			throws UserNotFoundException, PasswordMismatchException, Exception {
+
 		userService.login(userId, password);
 		session.setAttribute("sUserId", userId);
-		UserDto loginUser=userService.findUser(userId);
-				
+		UserDto loginUser = userService.findUser(userId);
+
 		Response response = new Response();
 		response.setStatus(ResponseStatusCode.LOGIN_SUCCESS);
 		response.setMessage(ResponseMessage.LOGIN_SUCCESS);
@@ -88,14 +84,13 @@ public class UserRestController {
 	@LoginCheck
 	@GetMapping("/logout")
 	public ResponseEntity<Response> user_logout_action(HttpSession session) throws Exception {
-		
+
 		session.invalidate();
 
 		Response response = new Response();
 		response.setStatus(ResponseStatusCode.LOGOUT_USER);
 		response.setMessage(ResponseMessage.LOGOUT_USER);
 
-		
 		return ResponseEntity.ok().body(response);
 	}
 
@@ -104,11 +99,11 @@ public class UserRestController {
 	@GetMapping("/{userId}")
 	public ResponseEntity<Response> user_view(@PathVariable("userId") String userId, HttpSession session)
 			throws Exception, UnauthorizedUserException {
-		/*********************세션아이디얻기******************/		
-		String sUserId = (String)session.getAttribute("sUserId");
-		/*****************************************************/			
-		UserDto loginUser=userService.findUser(sUserId);
-		
+		/********************* 세션아이디얻기 ******************/
+		String sUserId = (String) session.getAttribute("sUserId");
+		/*****************************************************/
+		UserDto loginUser = userService.findUser(sUserId);
+
 		Response response = new Response();
 		response.setStatus(ResponseStatusCode.READ_USER);
 		response.setMessage(ResponseMessage.READ_USER);
@@ -117,14 +112,15 @@ public class UserRestController {
 		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, HttpStatus.OK);
 		return responseEntity;
 	}
+
 	@Operation(summary = "회원리스트")
 	@LoginCheck
 	@GetMapping
-	public ResponseEntity<Response> user_list( HttpSession session)
+	public ResponseEntity<Response> user_list(HttpSession session)
 			throws Exception, UnauthorizedUserException {
-	
-		List<UserDto> userDtoList=userService.findUserList();
-		
+
+		List<UserDto> userDtoList = userService.findUserList();
+
 		Response response = new Response();
 		response.setStatus(ResponseStatusCode.READ_USER);
 		response.setMessage(ResponseMessage.READ_USER);
@@ -140,10 +136,10 @@ public class UserRestController {
 			@RequestBody UserDto userDto,
 			HttpSession session)
 			throws Exception {
-				
+
 		userDto.setUserId(userId);
 		userService.update(userDto);
-		
+
 		Response response = new Response();
 		response.setStatus(ResponseStatusCode.UPDATE_USER);
 		response.setMessage(ResponseMessage.UPDATE_USER);
@@ -154,15 +150,15 @@ public class UserRestController {
 	@Operation(summary = "회원탈퇴")
 	@LoginCheck
 	@DeleteMapping("/{userId}")
-	public ResponseEntity<Response> user_remove_action(@PathVariable("userId") String userId, 
-	        											HttpSession session)
+	public ResponseEntity<Response> user_remove_action(@PathVariable("userId") String userId,
+			HttpSession session)
 			throws Exception {
-		/*********************세션아이디얻기******************/		
-		String sUserId = (String)session.getAttribute("sUserId");
-		/*****************************************************/							
+		/********************* 세션아이디얻기 ******************/
+		String sUserId = (String) session.getAttribute("sUserId");
+		/*****************************************************/
 		userService.remove(sUserId);
 		session.invalidate();
-		
+
 		Response response = new Response();
 		response.setStatus(ResponseStatusCode.DELETE_USER);
 		response.setMessage(ResponseMessage.DELETE_USER);
@@ -174,22 +170,22 @@ public class UserRestController {
 	@GetMapping("/login")
 	public ResponseEntity<Response> user_login_check(HttpSession session)
 			throws Exception, UserNotFoundException {
-		String sUserId=(String)session.getAttribute("sUserId");
-		System.out.println(">>> 세션:"+sUserId);
+		String sUserId = (String) session.getAttribute("sUserId");
+		System.out.println(">>> 세션:" + sUserId);
 		Response response = new Response();
-		if(sUserId==null){
+		if (sUserId == null) {
 			response.setStatus(ResponseStatusCode.LOGIN_CHECK_FAIL_USER);
 			response.setMessage(ResponseMessage.LOGIN_CHECK_FAIL_USER);
-		}else{
-			UserDto loginUserDto=userService.findUser(sUserId);
+		} else {
+			UserDto loginUserDto = userService.findUser(sUserId);
 			response.setStatus(ResponseStatusCode.LOGIN_CHECK_SUCCESS_USER);
 			response.setMessage(ResponseMessage.LOGIN_CHECK_SUCCESS_USER);
 			response.setData(loginUserDto);
-		}		
+		}
 
-		ResponseEntity<Response> responseEntity = 
-			new ResponseEntity<Response>(response, HttpStatus.OK);
+		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, HttpStatus.OK);
 		return responseEntity;
 	}
+
 
 }

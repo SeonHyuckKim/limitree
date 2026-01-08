@@ -32,6 +32,7 @@ export default function UserListPage() {
           size,
           keyword,
         });
+        console.log(res);
         setUsers(res.data.content);
         setTotal(res.data.totalElements);
       } catch (e) {
