@@ -21,10 +21,13 @@
     "blogRightSidebar": "Blog Right Sidebar",
     "blogDetailsStandard": "Blog Details",
 
-    "clothes": "Clothes",
+    "bedroom": "Bedroom",
     "livingroom": "Livingroom",
     "kitchen": "Kitchen",
-    "bottoms": "Bottoms"
+    "bottoms": "Bottoms",
+
+    "wardrobe": "Wardrobe",
+    "drawer": "Drawer"
   },
 
   "sidebar": {
