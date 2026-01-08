@@ -45,7 +45,7 @@ public class Product {
     private Long id;
 
     @Column(unique = true, length = 50)
-    private String sku; // 상품 고유 식별 코드 (ex> 'asdf123')
+    private String sku; // 상품 고유 식별 코드 (ex> 'asdf123') 그렇기 때문에 수정x
 
     @Column(nullable = false, length = 200)
     private String name;
@@ -61,10 +61,10 @@ public class Product {
     @Column(name = "new")
     private Boolean isNew;
 
-    private Integer rating;
+    private Integer rating; // (별점 수정 x)
 
     @Column(name = "sale_count")
-    private Integer saleCount;
+    private Integer saleCount; // 판매 수량 (수정x)
 
     @Column(length = 500)
     private String category; // DB에는 "의류,티셔츠" 같이 문자열로 저장
@@ -83,7 +83,7 @@ public class Product {
     @Column(name = "full_description", length = 3500)
     private String fullDescription;
 
-    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL,orphanRemoval = true)
     private List<ProductVariation> productVariations = new ArrayList<>();
 
     // 카트와 조인 걸음
@@ -173,7 +173,7 @@ public class Product {
         if (dto.getOfferEnd() != null) this.offerEnd = dto.getOfferEnd();
         if (dto.getIsNew() != null) this.isNew = dto.getIsNew();
         if (dto.getStock() != null) this.stock = dto.getStock();
-
+        
         // 여기(update)는 “저장” 로직이야.
         // 1안 정석은 DB에도 키를 저장하는 거지만,
         // 지금은 "응답만 키"로 바꾸는 단계이므로 우선 그대로 둬도 됨.

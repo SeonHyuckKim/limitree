@@ -45,7 +45,7 @@ public class ProductVariation {
     private String image;
 
 
-    @OneToMany(mappedBy = "productVariation",cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "productVariation",cascade = CascadeType.ALL,orphanRemoval = true)
     private List<ProductVariationSize> productVariationSizes = new ArrayList<>();
 
 
