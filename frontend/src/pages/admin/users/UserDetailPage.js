@@ -23,6 +23,14 @@ export default function UserDetailPage() {
         else setMe(null);
       } catch {
         setMe(null);
+        const res = await deleteUser(userId);
+        alert(res?.message || "삭제 완료");
+        navigate("/admin-users");
+      } catch (e) {
+        console.error(e);
+        alert("삭제에 실패했습니다.");
+      } finally {
+        setDeleting(false);
       }
     };
     run();
