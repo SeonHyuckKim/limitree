@@ -1,4 +1,4 @@
-import React, { useMemo, useContext, useState } from "react";
+import React, { useMemo, useEffect, useState } from "react";
 import * as productApi from "../../../api/productApi";
 
 /**
@@ -18,6 +18,31 @@ import * as productApi from "../../../api/productApi";
  * ✅ 서버 저장: POST /api/products (원하는 엔드포인트로 변경)
  */
 const AdminProductCreatePage = () => {
+
+  useEffect(() => {
+
+    const fetchCart = async () => {
+      const responseJsonObject = await productApi.addProduct;
+      if (responseJsonObject.status === 1) {
+        const data = responseJsonObject.data;
+        console.log("어드민 업데이트  data ::::  ", data);
+        /*
+        const normalized = data.map(item => ({
+          cartItemId: item.cartItemId,
+          quantity: item.quantity,
+          id: item.product.id,
+          userId: item.userId,
+          image: item.product.image,
+          price: item.product.price,
+          name: item.product.name
+        }));
+        setCartItems(normalized);
+        */
+      }
+    };
+    //fetchCart();
+  }, []);
+
   // ----------------------------
   // Product 입력(화면 입력용)
   // ----------------------------
