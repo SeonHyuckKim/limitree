@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from "react";
-import * as productApi from "../../api/productApi";
+import React, { useMemo, useContext, useState } from "react";
+import * as productApi from "../../../api/productApi";
+import { ShopGlobalCommonContext } from '../../../App';
 
 /**
  * ✅ ProductDto / Variation / Size DTO에 100% 맞춘 "상품 등록" 완성형 페이지
@@ -18,6 +19,7 @@ import * as productApi from "../../api/productApi";
  * ✅ 서버 저장: POST /api/products (원하는 엔드포인트로 변경)
  */
 const AdminProductCreatePage = () => {
+  const { products } = useContext(ShopGlobalCommonContext);
   // ----------------------------
   // Product 입력(화면 입력용)
   // ----------------------------
