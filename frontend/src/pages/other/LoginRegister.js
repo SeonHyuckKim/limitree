@@ -115,15 +115,6 @@ const LoginRegister = () => {
                                   <span>{loading ? t("auth.loggingIn") : t("auth.login")}</span>
                                 </button>
 
-                                {/* ✅ 여기! 테스트 버튼 추가 */}
-                                <button
-                                  type="button"
-                                  onClick={testLoginCheck}
-                                  disabled={loading}
-                                  style={{ marginTop: 10 }}
-                                >
-                                  로그인 체크 테스트
-                                </button>
                               </div>
                             </form>
                           </div>
