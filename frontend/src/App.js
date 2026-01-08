@@ -168,6 +168,7 @@ const App = () => {
               <Route path="/admin-product" element={<AdminProduct />} />
               <Route path="/admin-order" element={<AdminOrder />} />
               <Route path="/admin-product-regist" element={<AdminProductCreatePage />} />
+              
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
