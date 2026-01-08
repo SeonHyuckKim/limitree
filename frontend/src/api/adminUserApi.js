@@ -1,7 +1,8 @@
-import { userListAction, userView, userDeleteAction } from "./userApi";
+import { userListAction, userView,  adminUserDeleteAction } from "./userApi";
 
 export async function fetchUsers({ page, size, keyword }) {
   const res = await userListAction();
+  console.log("####",res);
   const all = Array.isArray(res?.data) ? res.data : [];
 
   const k = (keyword || "").trim().toLowerCase();
@@ -51,6 +52,9 @@ export async function fetchUserDetail(userId) {
  * ⚠ 현재 백엔드 구조상 선택 유저 삭제가 아니라 세션 유저 삭제일 수 있어 위험
  */
 export async function deleteUser(userId) {
-  const res = await userDeleteAction(userId);
+  const res = await adminUserDeleteAction(userId);
   return res;
 }
+
+
+

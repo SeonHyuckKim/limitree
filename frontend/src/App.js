@@ -163,7 +163,7 @@ const App = () => {
 
               <Route path="/admin" element={<AdminLayout />}>
               <Route path="/admin/users" element={<UserListPage />} />
-              <Route path="/admin/users/:id" element={<UserDetailPage />} />
+              <Route path="/admin/users/:userId" element={<UserDetailPage />} />
               </Route>
               
               <Route path="/admin-product" element={<AdminProduct />} />
