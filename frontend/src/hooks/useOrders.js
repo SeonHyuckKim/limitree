@@ -1,130 +1,137 @@
-// ========================================
-// useOrders Hook
-// ========================================
-// 주문 상태를 관리하고 백엔드와 동기화하는 커스텀 훅
-// useCart 패턴과 동일하게 구현
+// hooks/useOrders.js
+import { useEffect, useMemo, useState } from "react";
+import cogoToast from "cogo-toast";
+import * as orderApi from "../api/orderApi";
 
-import { useEffect, useState } from 'react';
-import cogoToast from 'cogo-toast';
-import * as orderApi from '../api/orderApi';
-
-export const useOrders = (initialOrders = []) => {
-  // ========================================
-  // State: 주문 목록
-  // ========================================
+export const useOrders = (userId, initialOrders = []) => {
   const [orders, setOrders] = useState(initialOrders);
 
-  // ========================================
-  // Effect: 컴포넌트 마운트 시 주문 목록 불러오기
-  // ========================================
-  // useCart와 동일한 패턴으로 백엔드에서 데이터를 가져옵니다
+  // 주문 목록 불러오기
   useEffect(() => {
+    if (!userId) {
+      setOrders([]);
+      return;
+    }
+
     const fetchOrders = async () => {
       try {
-        // 백엔드에서 사용자의 주문 목록 조회
-        const responseJsonObject = await orderApi.orderList('guard1');
+        const responseJsonObject = await orderApi.orderList(userId);
 
-        // 응답 성공 시 상태 업데이트
         if (responseJsonObject.status === 1) {
-          const data = responseJsonObject.data;
-          console.log('주문 목록 불러오기 성공:', data);
+          const data = responseJsonObject.data || [];
           setOrders(data);
         } else {
-          console.log('주문 목록이 비어있거나 오류 발생');
+          setOrders([]);
         }
       } catch (error) {
-        console.error('주문 목록 불러오기 실패:', error);
+        console.error("주문 목록 불러오기 실패:", error);
+        setOrders([]);
       }
     };
 
     fetchOrders();
-  }, []); // 빈 배열: 컴포넌트 마운트 시 한 번만 실행
+  }, [userId]);
 
-  // ========================================
-  // 주문 추가 (주문 생성)
-  // ========================================
-  // Checkout 페이지에서 호출되어 새 주문을 생성합니다
+  // ✅ 마지막 주문의 billingInfo를 계산해서 제공 (백엔드 응답 필드 매핑 포함)
+  const lastBillingInfo = useMemo(() => {
+    if (!orders || orders.length === 0) return null;
+
+    const sorted = [...orders].sort((a, b) => {
+      const at = new Date(a.createdAt || 0).getTime();
+      const bt = new Date(b.createdAt || 0).getTime();
+      if (bt !== at) return bt - at;
+
+      const ao = Number(a.orderId || 0);
+      const bo = Number(b.orderId || 0);
+      return bo - ao;
+    });
+
+    const last = sorted[0];
+    if (!last) return null;
+
+    // 1) 만약 billingInfo로 오는 경우(프론트에서 쓰던 형태)
+    if (last.billingInfo) return last.billingInfo;
+
+    // 2) ✅ 현재 너 백엔드 응답 형태(customerName, postalCode, shippingAddress, phoneNumber, orderMemo)
+    return {
+      firstName: last.customerName ?? "",
+      lastName: "",
+      companyName: "",
+      country: "",
+      streetAddress:  "",
+      addressLine2: "", // 너는 전송에서 제거했으니 과거 상세주소는 저장/복원 불가
+      city: "",
+      state: "",
+      zip:  "",
+      phone: last.phoneNumber ?? "",
+      email: "",
+      orderNotes: last.orderMemo ?? "",
+    };
+  }, [orders]);
+
+  // 주문 생성
   const addOrder = async (orderData) => {
     try {
-      // 백엔드에 주문 생성 요청
+      if (!userId) {
+        cogoToast.error("로그인이 필요합니다", { position: "bottom-left" });
+        return null;
+      }
+
       const sendData = {
         ...orderData,
-        userId: 'guard1', // 실제로는 로그인한 사용자 ID 사용
-        createdAt: new Date().toISOString(), // 주문 생성 시간
+        userId,
+        createdAt: new Date().toISOString(),
       };
 
-      console.log('주문 생성 요청:', sendData);
       const responseJsonObject = await orderApi.orderCreate(sendData);
 
-      // 응답 성공 시
       if (responseJsonObject.status === 1) {
         const newOrder = responseJsonObject.data;
 
-        // 로컬 상태 업데이트 (UI 즉시 반영)
         setOrders((prev) => [...prev, newOrder]);
-
-        cogoToast.success('주문이 완료되었습니다!', { position: 'bottom-left' });
-        return newOrder; // 생성된 주문 반환
-      } else {
-        cogoToast.error('주문 실패: ' + (responseJsonObject.msg ?? '알 수 없는 오류'), {
-          position: 'bottom-left',
-        });
-        return null;
+        cogoToast.success("주문이 완료되었습니다!", { position: "bottom-left" });
+        return newOrder;
       }
+
+      cogoToast.error(
+        "주문 실패: " + (responseJsonObject.msg ?? "알 수 없는 오류"),
+        { position: "bottom-left" }
+      );
+      return null;
     } catch (error) {
-      console.error('주문 생성 실패:', error);
-      cogoToast.error('주문 중 오류가 발생했습니다', { position: 'bottom-left' });
+      console.error("주문 생성 실패:", error);
+      cogoToast.error("주문 중 오류가 발생했습니다", { position: "bottom-left" });
       return null;
     }
   };
 
-  // ========================================
-  // 주문 취소 (삭제)
-  // ========================================
-  // 특정 주문을 취소하고 목록에서 제거합니다
   const deleteOrder = async (orderId) => {
     try {
-      // 백엔드에 주문 취소 요청
       const responseJsonObject = await orderApi.orderCancel(orderId);
-
-      // 응답 성공 시
       if (responseJsonObject.status === 1) {
-        // 로컬 상태에서 해당 주문 제거
-        setOrders((prev) => prev.filter((order) => order.orderId !== orderId));
-        cogoToast.info('주문이 취소되었습니다', { position: 'bottom-left' });
+        setOrders((prev) => prev.filter((o) => o.orderId !== orderId));
+        cogoToast.info("주문이 취소되었습니다", { position: "bottom-left" });
       } else {
-        cogoToast.error('주문 취소 실패', { position: 'bottom-left' });
+        cogoToast.error("주문 취소 실패", { position: "bottom-left" });
       }
     } catch (error) {
-      console.error('주문 취소 실패:', error);
-      cogoToast.error('주문 취소 중 오류가 발생했습니다', { position: 'bottom-left' });
+      console.error("주문 취소 실패:", error);
+      cogoToast.error("주문 취소 중 오류가 발생했습니다", { position: "bottom-left" });
     }
   };
 
-  // ========================================
-  // 모든 주문 삭제 (개발/테스트용)
-  // ========================================
-  // 사용자의 모든 주문을 삭제합니다
   const deleteAllOrders = async () => {
     try {
-      // 백엔드에 모든 주문 삭제 요청
-      const responseJsonObject = await orderApi.orderDeleteAll('guard1');
-
-      // 응답 성공 시
+      const responseJsonObject = await orderApi.orderDeleteAll(userId);
       if (responseJsonObject.status === 1) {
-        // 로컬 상태 초기화
         setOrders([]);
-        cogoToast.info('모든 주문이 삭제되었습니다', { position: 'bottom-left' });
+        cogoToast.info("모든 주문이 삭제되었습니다", { position: "bottom-left" });
       }
     } catch (error) {
-      console.error('주문 전체 삭제 실패:', error);
-      cogoToast.error('주문 삭제 중 오류가 발생했습니다', { position: 'bottom-left' });
+      console.error("주문 전체 삭제 실패:", error);
+      cogoToast.error("주문 삭제 중 오류가 발생했습니다", { position: "bottom-left" });
     }
   };
 
-  // ========================================
-  // 반환값: 주문 상태 및 함수들
-  // ========================================
-  // Context를 통해 전역에서 사용 가능
-  return { orders, setOrders, addOrder, deleteOrder, deleteAllOrders };
+  return { orders, setOrders, addOrder, deleteOrder, deleteAllOrders, lastBillingInfo };
 };
