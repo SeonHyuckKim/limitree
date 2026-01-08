@@ -18,34 +18,53 @@ import { useParams } from 'react-router-dom';
  * ✅ 서버 저장: POST /api/products (원하는 엔드포인트로 변경)
  */
 
-const AdminProductCreatePage = () => {
+const AdminProductUpdatePage = () => {
 
   const { id } = useParams();
   
+
   useEffect(() => {
 
     const fetchProduct = async () => {
       const responseJsonObject = await productApi.findProductById(id);
       if (responseJsonObject.status === 1) {
         const data = responseJsonObject.data;
-        //setProduct(data.product);
         setProduct({
+          ...emptyProduct,
           ...data,
+          categoryText: Array.isArray(data.category)
+          ? data.category.join(",")
+          : "",
+          tagText: Array.isArray(data.tag)
+          ? data.tag.join(",")
+          : "", 
           id: id
         });        
+
+setVariations(
+  Array.isArray(data.variation) && data.variation.length > 0
+    ? data.variation.map(v => ({
+        id: v.id ?? null,
+        color: v.color ?? "",
+        image: v.image ?? "",
+        size: Array.isArray(v.size)
+          ? v.size.map(s => ({
+              name: s.name ?? "",
+              stock: s.stock ?? 0
+            }))
+          : []
+      }))
+    : [
+        {
+          id: null,
+          color: "",
+          image: "",
+          size: []
+        }
+      ]
+);
+
         console.log("어드민 업데이트  data ::::  ", data);
-        /*
-        const normalized = data.map(item => ({
-          cartItemId: item.cartItemId,
-          quantity: item.quantity,
-          id: item.product.id,
-          userId: item.userId,
-          image: item.product.image,
-          price: item.product.price,
-          name: item.product.name
-        }));
-        setCartItems(normalized);
-        */
       }
     };
     fetchProduct();
@@ -54,7 +73,7 @@ const AdminProductCreatePage = () => {
   // ----------------------------
   // Product 입력(화면 입력용)
   // ----------------------------
-const [product, setProduct] = useState({
+const emptyProduct = {
   id: null,
   sku: "",
   name: "",
@@ -70,24 +89,23 @@ const [product, setProduct] = useState({
   imageText: "",
   shortDescription: "",
   fullDescription: "",
-});
-
+};
+const [product, setProduct] = useState(emptyProduct);
   // ----------------------------
   // Variation 입력(색상 단위) + Size
   // ----------------------------
-  const [variations, setVariations] = useState([
-    {
-      id: null,
-      color: "white",
-      image: "/assets/img/product/fashion/1.jpg",
-      size: [
-        { name: "S", stock: 100 },
-        { name: "M", stock: 150 },
-        { name: "L", stock: 150 },
-        { name: "XL", stock: 100 },
-      ],
-    },
-  ]);
+const emptyVariation = {
+  id: null,
+  color: "",
+  image: "",
+  size: [
+    { name: "", stock: "" }
+  ]
+};
+
+const [variations, setVariations] = useState([emptyVariation]);
+
+
 
   // 신규 Variation 입력 폼
   const [newVar, setNewVar] = useState({
@@ -101,6 +119,7 @@ const [product, setProduct] = useState({
     name: "",
     stock: "",
   });
+
 
   const [saving, setSaving] = useState(false);
 
@@ -397,7 +416,7 @@ const [product, setProduct] = useState({
         </Field>
 
         <Field label="fullDescription">
-          <textarea
+          <input
             name="fullDescription"
             value={product.fullDescription}
             onChange={onChangeProduct}
@@ -639,4 +658,4 @@ const pillBtn = {
   lineHeight: 1,
 };
 
-export default AdminProductCreatePage;
+export default AdminProductUpdatePage;
