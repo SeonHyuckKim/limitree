@@ -18,32 +18,30 @@ export default function UserDetailPage() {
   useEffect(() => {
     const run = async () => {
       try {
-        const res = await userLoginCheck();
-        if (res?.status === 2700 || res?.status === 2701) setMe(res?.data ?? null);
-        else setMe(null);
+        const res = await userLoginCheck(); // {status,message,data}
+        if (res?.status === 2700 || res?.status === 2701) {
+          setMe(res?.data ?? null);
+        } else {
+          setMe(null);
+        }
       } catch {
         setMe(null);
-        const res = await deleteUser(userId);
-        alert(res?.message || "삭제 완료");
-        navigate("/admin-users");
-      } catch (e) {
-        console.error(e);
-        alert("삭제에 실패했습니다.");
-      } finally {
-        setDeleting(false);
       }
     };
     run();
   }, []);
 
   useEffect(() => {
-    if (state) return;
+    if (state) {
+      setLoading(false);
+      return;
+    }
 
     const run = async () => {
       setLoading(true);
       setError(null);
       try {
-        const res = await fetchUserDetail(userId);
+        const res = await fetchUserDetail(userId); // {status,message,data}
         if (res?.status >= 4000) {
           setError(res?.message || "회원 상세를 불러오지 못했습니다.");
           setUser(null);
@@ -92,7 +90,8 @@ export default function UserDetailPage() {
       const res = await deleteUser(userId);
       alert(res?.message || "삭제 완료");
       navigate("/admin/users");
-    } catch {
+    } catch (e) {
+      console.error(e);
       alert("삭제에 실패했습니다.");
     } finally {
       setDeleting(false);
@@ -115,7 +114,13 @@ export default function UserDetailPage() {
       )}
 
       <div style={{ border: "1px solid #eee", borderRadius: 12, padding: 16 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "140px 1fr", rowGap: 10 }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "140px 1fr",
+            rowGap: 10,
+          }}
+        >
           <div style={{ color: "#666" }}>USERID</div>
           <div style={{ fontWeight: 700 }}>{user?.userId ?? userId}</div>
 
