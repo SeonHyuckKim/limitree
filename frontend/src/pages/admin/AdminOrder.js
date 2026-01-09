@@ -1,17 +1,13 @@
-import { Fragment, useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import {  useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import SEO from '../../components/seo';
-import LayoutOne from '../../layouts/LayoutOne';
-import Breadcrumb from '../../wrappers/breadcrumb/Breadcrumb';
 import cogoToast from 'cogo-toast';
 import { orderList, orderCancel } from '../../api/orderApi'; // 주문 API
 
 const AdminOrder = () => {
   const { t } = useTranslation();
   const [orders, setOrders] = useState([]);
-  let { pathname } = useLocation();
 
   useEffect(() => {
     loadOrders();
@@ -105,22 +101,11 @@ const AdminOrder = () => {
   };
 
   return (
-    <Fragment>
-      <SEO titleTemplate="관리자 - 주문 관리" description="전체 주문 목록을 관리합니다" />
-
-      <LayoutOne headerTop="visible">
-        <Breadcrumb
-          pages={[
-            { label: t('breadcrumb.home'), path: process.env.PUBLIC_URL + '/' },
-            { label: '관리자', path: process.env.PUBLIC_URL + '/admin' },
-            { label: '주문 관리', path: process.env.PUBLIC_URL + pathname },
-          ]}
-        />
-
+    <div>
         <div className="cart-main-area pt-90 pb-100">
           <div className="container">
             {orders && orders.length >= 1 ? (
-              <Fragment>
+              <div>
                 <h3 className="cart-page-title">{t('admin.order_list')}</h3>
 
                 <div className="row">
@@ -299,7 +284,7 @@ const AdminOrder = () => {
                     </div>
                   </div>
                 </div>
-              </Fragment>
+              </div>
             ) : (
               <div className="row">
                 <div className="col-lg-12">
@@ -320,8 +305,7 @@ const AdminOrder = () => {
             )}
           </div>
         </div>
-      </LayoutOne>
-    </Fragment>
+    </div>
   );
 };
 
