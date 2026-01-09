@@ -70,7 +70,6 @@ setVariations(
       ]
 );
 
-        console.log("어드민 업데이트  data ::::  ", data);
       }else {
       alert("상품을 찾을 수 없습니다.");
       window.history.back(); // 선택사항
@@ -286,9 +285,6 @@ const [variations, setVariations] = useState([emptyVariation]);
   // 저장
   // ----------------------------
   const handleSubmit = async () => {
-    console.log("여기까진 와?", payload);
-    console.log("전송되는 payload:", JSON.stringify(payload, null, 2));
-    console.log("variations 개수:", payload.variation?.length);
     try{
     const response = await productApi.updateProduct(payload.id, payload);
      if (response.status === 1) {
