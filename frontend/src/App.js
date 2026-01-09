@@ -13,6 +13,7 @@ import { useWishlist } from "./hooks/useWishlist";
 import { useCompare } from "./hooks/useCompare";
 import { useOrders } from "./hooks/useOrders";
 import { useProducts } from "./hooks/useProducts";
+import { AdminRoute } from "./components/ProtectedRoute";
 
 const HomeGridBanner = lazy(() => import("./pages/home/HomeGridBanner"));
 const ShopGridStandard = lazy(() => import("./pages/shop/ShopGridStandard"));
@@ -122,7 +123,12 @@ const App = () => {
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/order-complete" element={<OrderComplete />} />
 
-              <Route path="/admin" element={<AdminLayout />}>
+              {/*Admin 라우트 보호 */}
+              <Route path="/admin" element={
+                <AdminRoute>
+                  <AdminLayout />
+                </AdminRoute>
+              }>
                 <Route path="users" element={<UserListPage />} />
                 <Route path="users/:userId" element={<UserDetailPage />} />
                 <Route path="product" element={<AdminProduct />} />

@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.itwill.product.dto.ProductDto;
 import com.itwill.product.service.ProductService;
+import com.itwill.user.controller.interceptor.AdminCheck;
 
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
@@ -35,6 +36,7 @@ public class AdminProductController {
         ADMIN 상품 리스트 불러오기
     */
    @Operation(summary = "어드민 상품리스트")
+   @AdminCheck("ADMIN")
    @GetMapping("/list")
     public ResponseEntity<Map<String,Object>> adminProductList(){
         Map<String, Object> resultMap = new HashMap<>();
@@ -68,6 +70,7 @@ public class AdminProductController {
         상품 전체삭제
     */
    @Operation(summary = "어드민 상품전체삭제")
+   @AdminCheck("ADMIN")
    @DeleteMapping("/deleteAll")
    public ResponseEntity<Map<String,Object>> deleteAll(){
     Map<String, Object> resultMap = new HashMap<>();

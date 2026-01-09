@@ -42,6 +42,7 @@ export default function UserDetailPage() {
       setError(null);
       try {
         const res = await fetchUserDetail(userId); // {status,message,data}
+        
         if (res?.status >= 4000) {
           setError(res?.message || "회원 상세를 불러오지 못했습니다.");
           setUser(null);
@@ -58,7 +59,7 @@ export default function UserDetailPage() {
 
     run();
   }, [userId, state]);
-
+  console.log("12312312312312",user);
   const isSelf = useMemo(() => {
     const myId = me?.userId;
     if (!myId) return false;
@@ -130,17 +131,9 @@ export default function UserDetailPage() {
           <div style={{ color: "#666" }}>이메일</div>
           <div>{user?.email ?? "-"}</div>
 
-          <div style={{ color: "#666" }}>연락처</div>
-          <div>-</div>
-
           <div style={{ color: "#666" }}>권한</div>
-          <div>USER</div>
+          <div>{user?.role ?? "-"}</div>
 
-          <div style={{ color: "#666" }}>상태</div>
-          <div>ACTIVE</div>
-
-          <div style={{ color: "#666" }}>가입일</div>
-          <div>-</div>
         </div>
       </div>
 
