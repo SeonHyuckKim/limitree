@@ -78,7 +78,7 @@ const LanguageCurrencyChanger = () => {
           </ul>
         </div>
       </div>
-      {loginUser?.userId === "admin" && (
+      {loginUser?.role === "ADMIN" && (
         <div>
           <Link to={adminList()} className="btn-hover">
             <button className="admin-list-btn">{t("admin.admin-list")}</button>

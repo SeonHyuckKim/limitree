@@ -1,6 +1,5 @@
-// src/pages/admin/AdminMenuList.js
 import { Fragment } from "react";
-import { Link, Outlet } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import SEO from "../../components/seo";
@@ -10,12 +9,15 @@ import { useUserContext } from "../../context/UserContext";
 
 const AdminMenuList = () => {
   const { t } = useTranslation();
+  const { pathname } = useLocation();
   const { loginUser } = useUserContext();
+
+  // 🆕 role 필드 사용으로 변경 (하드코딩 제거)
+  const isAdmin = loginUser?.role === "ADMIN";
 
   return (
     <Fragment>
       <SEO titleTemplate="관리자" description="관리자 메뉴" />
-
       <LayoutOne headerTop="visible">
         <Breadcrumb
           pages={[
@@ -24,13 +26,13 @@ const AdminMenuList = () => {
           ]}
         />
 
-        {loginUser?.userId === "admin" && (
+        {isAdmin ? (
           <div style={{ padding: 24, maxWidth: 1200, margin: "0 auto" }}>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 16 }}>
               <Link to={process.env.PUBLIC_URL + "/admin/users"} className="btn-hover">
                 <button className="admin-list-btn">회원 리스트</button>
               </Link>
-              
+
               <Link to={process.env.PUBLIC_URL + "/admin/product"} className="btn-hover">
                 <button className="admin-list-btn">상품 관리</button>
               </Link>
@@ -47,10 +49,15 @@ const AdminMenuList = () => {
                 <button className="admin-list-btn">상품 등록</button>
               </Link>
             </div>
-           
+
+            <Outlet />
+          </div>
+        ) : (
+          <div style={{ padding: 24, textAlign: "center" }}>
+            접근 권한이 없습니다.
+            <div style={{ marginTop: 8, fontSize: 12, color: "#666" }}>{pathname}</div>
           </div>
         )}
-         <Outlet />
       </LayoutOne>
     </Fragment>
   );
