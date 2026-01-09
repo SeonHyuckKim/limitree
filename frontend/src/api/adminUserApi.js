@@ -25,11 +25,7 @@ export async function fetchUsers({ page, size, keyword }) {
         userId: u.userId,
         name: u.name,
         email: u.email,
-
-        phone: "-",
-        role: "USER",
-        status: "ACTIVE",
-        createdAt: "-",
+        role: u.role,
       })),
       totalElements: filtered.length,
     },
