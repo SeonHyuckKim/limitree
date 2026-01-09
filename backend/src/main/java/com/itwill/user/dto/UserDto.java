@@ -16,6 +16,8 @@ public class UserDto {
     private String password;
     private String name;
     private String email;
+    // 추가
+    private String role; 
 
     public static UserDto toDto(User userEntity) {
 
@@ -24,6 +26,7 @@ public class UserDto {
                 .password(userEntity.getPassword())
                 .name(userEntity.getName())
                 .email(userEntity.getEmail())
+                .role(userEntity.getRole())
                 .build();
     }
 }

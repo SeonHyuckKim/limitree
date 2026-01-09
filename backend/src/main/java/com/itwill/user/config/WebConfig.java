@@ -1,14 +1,19 @@
 package com.itwill.user.config;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import com.itwill.user.controller.interceptor.AuthLoginAnnotationInterceptor;
+import com.itwill.user.controller.interceptor.RoleCheckInterceptor;
+import com.itwill.user.repository.UserRepository;
 
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
+	@Autowired
+	private UserRepository userRepository;
 
 	@Override
 	public void addCorsMappings(CorsRegistry registry) {
@@ -48,6 +53,9 @@ public class WebConfig implements WebMvcConfigurer {
 		AuthLoginAnnotationInterceptor authLoginAnnotationInterceptor = new AuthLoginAnnotationInterceptor();
 		registry.addInterceptor(authLoginAnnotationInterceptor)
 				.addPathPatterns("/user/**");
-
+		
+		RoleCheckInterceptor roleCheckInterceptor = new RoleCheckInterceptor(userRepository);	
+		registry.addInterceptor(roleCheckInterceptor)
+				.addPathPatterns("/admin/**");	
 	}
 }

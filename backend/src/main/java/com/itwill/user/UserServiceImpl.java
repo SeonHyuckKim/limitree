@@ -27,6 +27,11 @@ public class UserServiceImpl implements UserService {
 		if (userRepository.existsById(userDto.getUserId())) {
 			throw new ExistedUserException(userDto.getUserId() + " 는 이미존재하는 아이디입니다.");
 		}
+		// roll 이 null 일경우 기본값 "USER" 설정
+		if (userDto.getRole() ==null || userDto.getRole().isEmpty()) {
+			userDto.setRole("USER");
+		}
+
 		User savedUserEntity = userRepository.save(User.toEntity(userDto));
 		return 0;
 	}

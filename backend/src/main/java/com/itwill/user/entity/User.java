@@ -59,6 +59,7 @@ public class User {
 				.password(userDto.getPassword())
 				.name(userDto.getName())
 				.email(userDto.getEmail())
+				.role(userDto.getRole())
 				.build();
 	}
 
