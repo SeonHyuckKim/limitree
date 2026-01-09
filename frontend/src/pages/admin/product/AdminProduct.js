@@ -89,7 +89,7 @@ const { t } = useTranslation();
                               
                               <tr key={product.id}>
                                 <td className="product-thumbnail">
-                                  <Link to={process.env.PUBLIC_URL + '/admin-product-update/' + product.id}>
+                                  <Link to={process.env.PUBLIC_URL + '/admin/product-update/' + product.id}>
                                     <img
                                       className="img-fluid"
                                       src={process.env.PUBLIC_URL + product.image[0]}
