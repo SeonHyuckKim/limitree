@@ -7,7 +7,12 @@ import { useUserContext } from "../context/UserContext";
  * - ADMIN 역할이 아닌 사용자 → 홈으로 리다이렉트
  */
 export const AdminRoute = ({ children }) => {
-  const { loginUser } = useUserContext();
+  const { loginUser,loading } = useUserContext();
+  
+   // 👇 세션 체크 중이면 대기!
+  if (loading) {
+    return null;  // 또는 <div>Loading...</div>
+  }
   
   // 로그인하지 않은 경우
   if (!loginUser) {
