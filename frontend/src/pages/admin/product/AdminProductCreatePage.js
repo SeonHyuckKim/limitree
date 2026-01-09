@@ -51,18 +51,15 @@ const AdminProductCreatePage = () => {
       color: "white",
       image: "/assets/img/product/fashion/1.jpg",
       size: [
-        { name: "S", stock: 100 },
-        { name: "M", stock: 150 },
-        { name: "L", stock: 150 },
-        { name: "XL", stock: 100 },
+        { name: "S", stock: 100 }
       ],
     },
   ]);
 
   // 신규 Variation 입력 폼
   const [newVar, setNewVar] = useState({
-    color: "",
-    image: "",
+    color: "WHITE",
+    image: "/assets/img/product/",
   });
 
   // 신규 Size 입력 폼
