@@ -29,7 +29,75 @@
     "wardrobe": "Wardrobe",
     "drawer": "Drawer"
   },
+   "category": {
+    "error": "Failed to load categories.",
+    "all": "All Products",
 
+    "furniture": "Furniture",
+    "chair": "Chair",
+    "table": "Table",
+    "sofa": "Sofa",
+    "bed": "Bed",
+    "storage": "Storage Furniture",
+    "cabinet": "Cabinet",
+    "shelf": "Shelf",
+
+    "lighting": "Lighting",
+    "lamp": "Lamp",
+
+    "decor": "Home Decor",
+    "rug": "Rug",
+    "curtain": "Curtain",
+
+    "office": "Office Furniture",
+    "desk": "Desk",
+    "officeChair": "Office Chair",
+
+    "kitchen": "Kitchen",
+    "kitchenware": "Kitchenware",
+    "dining": "Dining",
+
+    "electronics": "Electronics",
+    "appliance": "Appliances",
+
+    "kids": "Kids",
+    "kidsFurniture": "Kids Furniture",
+
+    "pet": "Pet",
+    "petFurniture": "Pet Furniture",
+
+    "outdoor": "Outdoor",
+    "garden": "Garden",
+
+    "mattress": "Mattress",
+    "bedding": "Bedding",
+    "bedsideTable": "Bedside Table",
+    "headboard": "Headboard",
+
+    "diningTablesChairs": "Dining Tables & Chairs",
+    "diningFurniture": "Dining Furniture",
+    "coffeeTable": "Coffee Table",
+    "barTableChair": "Bar Table & Chair",
+
+    "bedTent": "Bed Tent",
+    "clock": "Clock",
+    "chestOfDrawers": "Chest of Drawers",
+    "clothesRack": "Clothes Rack",
+    "playKitchenSet": "Play Kitchen Set",
+    "stool": "Stool",
+    "tableChairSet": "Table & Chair Set",
+    "compartmentOrganizer": "Compartment Organizer",
+    "storageCombination": "Storage Combination",
+    "organizingCart": "Organizing Cart",
+
+    "armchairRecliner": "Armchair / Recliner",
+    "sofaBed": "Sofa Bed",
+    "sofaLegs": "Sofa / Armchair Legs",
+    "footstool": "Footstool",
+    "chaiseLounge": "Chaise Lounge",
+    "sofaCover": "Sofa / Armchair Cover",
+    "sofaCushion": "Sofa Cushion"
+  },
   "sidebar": {
     "categoriesTitle": "Categories",
     "allCategories": "All Categories",

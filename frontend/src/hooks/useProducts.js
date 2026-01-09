@@ -9,7 +9,6 @@ export const useProducts = ()=>{
       useEffect(() => {
         (async()=>{
             const productData = await productApi.productListAction();
-            console.log(productData.data);
             setProducts(productData.data);
         })()
     }, []);
