@@ -37,6 +37,9 @@ public class User {
 	@Column(unique = true)
 	private String email;
 
+	//추가 
+	private String role; // ADMIN , USER
+
 	// Compare와 조인 
 	@OneToMany(mappedBy = "user")
 	@JsonIgnore

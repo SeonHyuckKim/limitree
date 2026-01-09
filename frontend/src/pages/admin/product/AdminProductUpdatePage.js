@@ -70,14 +70,13 @@ setVariations(
       ]
 );
 
-        console.log("어드민 업데이트  data ::::  ", data);
       }else {
       alert("상품을 찾을 수 없습니다.");
       window.history.back(); // 선택사항
     }
   };
     fetchProduct();
-  }, [id]);
+  }, []);
 
   // ----------------------------
   // Product 입력(화면 입력용)
@@ -130,7 +129,7 @@ const [variations, setVariations] = useState([emptyVariation]);
   });
 
 
-  const [saving, setSaving] = useState(false);
+  const [saving] = useState(false);
 
   // ----------------------------
   // 유틸
@@ -263,32 +262,11 @@ const [variations, setVariations] = useState([emptyVariation]);
   // ----------------------------
   // 검증
   // ----------------------------
-  const validate = () => {
-    if (!payload.sku) return "SKU는 필수입니다.";
-    if (!payload.name) return "상품명은 필수입니다.";
-    if (payload.price === null || payload.price < 0) return "price는 0 이상의 숫자여야 합니다.";
-    if (!payload.image || payload.image.length === 0) return "image는 최소 1개 필요합니다.";
-    if (!payload.variation || payload.variation.length === 0) return "variation(색상)은 최소 1개 필요합니다.";
-
-    for (const v of payload.variation) {
-      if (!v.color) return "variation.color는 필수입니다.";
-      // size는 필수로 강제할거면 아래 주석 해제
-      // if (!v.size || v.size.length === 0) return `${v.color} variation에 size가 1개 이상 필요합니다.`;
-      for (const s of v.size || []) {
-        if (!s.name) return "size.name은 필수입니다.";
-        if (s.stock === null || s.stock < 0) return "size.stock은 0 이상의 숫자여야 합니다.";
-      }
-    }
-    return null;
-  };
 
   // ----------------------------
   // 저장
   // ----------------------------
   const handleSubmit = async () => {
-    console.log("여기까진 와?", payload);
-    console.log("전송되는 payload:", JSON.stringify(payload, null, 2));
-    console.log("variations 개수:", payload.variation?.length);
     try{
     const response = await productApi.updateProduct(payload.id, payload);
      if (response.status === 1) {
@@ -301,33 +279,7 @@ const [variations, setVariations] = useState([emptyVariation]);
     console.error("상품 수정 중 오류:", error);
     alert("상품 수정 중 오류가 발생했습니다.");
   }
-    /*
-    const msg = validate();
-    if (msg) return alert(msg);
-
-    setSaving(true);
-    try {
-      // ✅ 네 스프링 컨트롤러 URL로 바꿔줘
-          const res =  await fetch(`http://localhost:8080/product/create`, {
-    method: "POST",
-    headers: {"Content-Type":"application/json"},
-    body: JSON.stringify(payload),
-      });
-
-
-      if (!res.ok) {
-        const text = await res.text().catch(() => "");
-        throw new Error(text || `저장 실패 (status: ${res.status})`);
-      }
-
-      alert("상품 등록 성공!");
-    } catch (e) {
-      console.error(e);
-      alert(`에러: ${e.message}`);
-    } finally {
-      setSaving(false);
-    }
-      */
+  
   };
 
   // ----------------------------
