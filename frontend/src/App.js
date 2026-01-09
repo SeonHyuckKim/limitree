@@ -1,136 +1,91 @@
-import { Suspense, createContext, lazy, useState } from 'react';
-import ScrollToTop from './helpers/scroll-top';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+// src/App.js
+import { Suspense, createContext, lazy, useState } from "react";
+import ScrollToTop from "./helpers/scroll-top";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
+import wishlistData from "./data/wishlist.json";
+import compareData from "./data/compare.json";
+import ordersData from "./data/orders.json";
 
-import wishlistData from './data/wishlist.json';
-import compareData from './data/compare.json';
-import ordersData from './data/orders.json';
+import "./i18n";
+import { useCart } from "./hooks/useCart";
+import { useWishlist } from "./hooks/useWishlist";
+import { useCompare } from "./hooks/useCompare";
+import { useOrders } from "./hooks/useOrders";
+import { useProducts } from "./hooks/useProducts";
 
-import './i18n';
-import { useCart } from './hooks/useCart';
-import { useWishlist } from './hooks/useWishlist';
-import { useCompare } from './hooks/useCompare';
-import { useOrders } from './hooks/useOrders';
+const HomeGridBanner = lazy(() => import("./pages/home/HomeGridBanner"));
+const ShopGridStandard = lazy(() => import("./pages/shop/ShopGridStandard"));
+const ShopGridFilter = lazy(() => import("./pages/shop/ShopGridFilter"));
+const ProductFixedImage = lazy(() => import("./pages/shop-product/ProductFixedImage"));
 
-import { useProducts } from './hooks/useProducts';
+const BlogStandard = lazy(() => import("./pages/blog/BlogStandard"));
+const BlogNoSidebar = lazy(() => import("./pages/blog/BlogNoSidebar"));
+const BlogRightSidebar = lazy(() => import("./pages/blog/BlogRightSidebar"));
+const BlogDetailsStandard = lazy(() => import("./pages/blog/BlogDetailsStandard"));
 
+const About = lazy(() => import("./pages/other/About"));
+const Contact = lazy(() => import("./pages/other/Contact"));
+const MyAccount = lazy(() => import("./pages/other/MyAccount"));
+const LoginRegister = lazy(() => import("./pages/other/LoginRegister"));
+const Cart = lazy(() => import("./pages/other/Cart"));
+const Wishlist = lazy(() => import("./pages/other/Wishlist"));
+const Compare = lazy(() => import("./pages/other/Compare"));
+const Checkout = lazy(() => import("./pages/other/Checkout"));
+const NotFound = lazy(() => import("./pages/other/NotFound"));
+const OrderComplete = lazy(() => import("./pages/other/OrderComplete"));
 
+const AdminLayout = lazy(() => import("./pages/admin/AdminMenuList"));
+const UserListPage = lazy(() => import("./pages/admin/users/UserListPage"));
+const UserDetailPage = lazy(() => import("./pages/admin/users/UserDetailPage"));
+const AdminOrder = lazy(() => import("./pages/admin/AdminOrder"));
+const AdminProduct = lazy(() => import("./pages/admin/product/AdminProduct"));
+const AdminProductCreatePage = lazy(() => import("./pages/admin/product/AdminProductCreatePage"));
+const AdminProductUpdatePage = lazy(() => import("./pages/admin/product/AdminProductUpdatePage"));
+const AdminReviewList = lazy(() => import("./pages/admin/review/AdminReviewList"));
 
-
-/* ======================
-   Lazy Pages
-====================== */
-// home pages
-const HomeGridBanner = lazy(() => import('./pages/home/HomeGridBanner'));
-// shop pages
-const ShopGridStandard = lazy(() => import('./pages/shop/ShopGridStandard'));
-const ShopGridFilter = lazy(() => import('./pages/shop/ShopGridFilter'));
-// product pages
-const ProductFixedImage = lazy(() => import('./pages/shop-product/ProductFixedImage'));
-// blog pages
-const BlogStandard = lazy(() => import('./pages/blog/BlogStandard'));
-const BlogNoSidebar = lazy(() => import('./pages/blog/BlogNoSidebar'));
-const BlogRightSidebar = lazy(() => import('./pages/blog/BlogRightSidebar'));
-const BlogDetailsStandard = lazy(() => import('./pages/blog/BlogDetailsStandard'));
-// other pages
-const About = lazy(() => import('./pages/other/About'));
-const Contact = lazy(() => import('./pages/other/Contact'));
-const MyAccount = lazy(() => import('./pages/other/MyAccount'));
-const LoginRegister = lazy(() => import('./pages/other/LoginRegister'));
-const Cart = lazy(() => import('./pages/other/Cart'));
-const Wishlist = lazy(() => import('./pages/other/Wishlist'));
-const Compare = lazy(() => import('./pages/other/Compare'));
-const Checkout = lazy(() => import('./pages/other/Checkout'));
-const NotFound = lazy(() => import('./pages/other/NotFound'));
-const OrderComplete = lazy(() => import('./pages/other/OrderComplete'));
-//admin
-
-const UserListPage = lazy(() => import('./pages/admin/users/UserListPage'));
-const UserDetailPage = lazy(() => import('./pages/admin/users/UserDetailPage'));
-const AdminLayout = lazy(() => import('./pages/admin/AdminMenuList'));
-const AdminOrder = lazy(() => import('./pages/admin/AdminOrder'));
-const AdminProduct = lazy(() => import('./pages/admin/product/AdminProduct'));
-const AdminProductCreatePage = lazy(() => import('./pages/admin/product/AdminProductCreatePage'));
-const AdminProductUpdatePage = lazy(() => import('./pages/admin/product/AdminProductUpdatePage'));
-const AdminReviewList = lazy(() => import('./pages/admin/review/AdminReviewList'));
-
-
-
-
-
-/* ======================
-   Context
-====================== */
 export const ShopGlobalCommonContext = createContext(null);
 
 const App = () => {
-  /* ======================
-     Global StateNotFound
-  ====================== */
-
-
-  // 커스텀 훅으로 제품 데이터에 additionalInfoImage 자동 주입
-  /* const products = useProductsWithAdditionalInfo(productsData); */
-
-
   const [currency, setCurrency] = useState({
-    currencyName: 'KRW',
-    currencySymbol: '₩',
+    currencyName: "KRW",
+    currencySymbol: "₩",
     currencyRate: 1,
     decimal: 0,
   });
-  const { cartItems, addToCart, decreaseCart, deleteFromCart, deleteAllFromCart } =
-    useCart([]);
+
+  const { cartItems, addToCart, decreaseCart, deleteFromCart, deleteAllFromCart } = useCart([]);
   const { wishlistItems, addToWishlist, deleteFromWishlist, deleteAllFromWishlist } =
     useWishlist(wishlistData);
   const { compareItems, addToCompare, deleteFromCompare, deleteAllFromCompare } =
     useCompare(compareData);
   const { orders, setOrders, addOrder, deleteOrder, deleteAllOrders } = useOrders(ordersData);
-  const { products} = useProducts([]);
-  
-  /* ======================
-     user
-    ====================== */
+  const { products } = useProducts([]);
 
-
-
-  /* ======================
-     Provider
-  ====================== */
   return (
     <ShopGlobalCommonContext.Provider
       value={{
         products,
         currency,
-        
         cartItems,
         wishlistItems,
         compareItems,
         orders,
-
         addToCartHandler: addToCart,
         decreaseCartHandler: decreaseCart,
         deleteFromCartHandler: deleteFromCart,
         deleteAllFromCartHandler: deleteAllFromCart,
-
         addToWishlistHandler: addToWishlist,
         deleteFromWishlistHandler: deleteFromWishlist,
         deleteAllFromWishlistHandler: deleteAllFromWishlist,
-
         addToCompareHandler: addToCompare,
         deleteFromCompareHandler: deleteFromCompare,
         deleteAllFromCompareHandler: deleteAllFromCompare,
-
-
-        
         setOrders,
         setCurrency,
         addOrder,
         deleteOrder,
         deleteAllOrders,
-
-       
       }}
     >
       <Router>
@@ -167,20 +122,16 @@ const App = () => {
               <Route path="/checkout" element={<Checkout />} />
               <Route path="/order-complete" element={<OrderComplete />} />
 
+              <Route path="/admin" element={<AdminLayout />}>
+                <Route path="users" element={<UserListPage />} />
+                <Route path="users/:userId" element={<UserDetailPage />} />
+                <Route path="product" element={<AdminProduct />} />
+                <Route path="order" element={<AdminOrder />} />
+                <Route path="product-create" element={<AdminProductCreatePage />} />
+                <Route path="review-list" element={<AdminReviewList />} />
+                <Route path="product-update/:id" element={<AdminProductUpdatePage />} />
+              </Route>
 
-              <Route path="/admin" element={<AdminLayout />}/>
-              <Route path="/admin-users" element={<UserListPage />} />
-              <Route path="/admin/users/:userId" element={<UserDetailPage />} />
-              
-              
-              <Route path="/admin-product" element={<AdminProduct />} />
-              <Route path="/admin-order" element={<AdminOrder />} />
-              <Route path="/admin-product-create" element={<AdminProductCreatePage />} />
-
-              <Route path="/admin-review-list" element={<AdminReviewList />} />
-              <Route path="/admin-product-update/:id" element={<AdminProductUpdatePage />} />
-
-              
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
