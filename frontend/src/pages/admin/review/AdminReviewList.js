@@ -1,17 +1,10 @@
-import { Fragment } from "react";
-import { Outlet } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 
-import SEO from "../../../components/seo";
-import LayoutOne from "../../../layouts/LayoutOne";
-import Breadcrumb from "../../../wrappers/breadcrumb/Breadcrumb";
 import { useUserContext } from "../../../context/UserContext";
 import { useEffect, useMemo, useState } from "react";
 import * as reviewApi from "../../../api/reviewApi";
 import cogoToast from "cogo-toast";
 
 const AdminReviewPage = () => {
-  const { t } = useTranslation();
   const { loginUser } = useUserContext();
   const [reviews, setReviews] = useState([]);
   const [keyword, setKeyword] = useState("");
@@ -78,16 +71,7 @@ const AdminReviewPage = () => {
   };
 
   return (
-    <Fragment>
-      <SEO titleTemplate="관리자 메뉴 모음" description="전체 메뉴" />
-
-      <LayoutOne headerTop="visible">
-        <Breadcrumb
-          pages={[
-            { label: t("breadcrumb.home"), path: process.env.PUBLIC_URL + "/" },
-            { label: "관리자", path: process.env.PUBLIC_URL + "/admin" },
-          ]}
-        />
+    <div>
         {loginUser?.userId === "admin" && (
           <div style={{ padding: 24 }}>
             <h2 style={{ marginBottom: 12 }}>리뷰 관리(Admin)</h2>
@@ -198,9 +182,7 @@ const AdminReviewPage = () => {
             )}
           </div>
         )}
-        <Outlet />
-      </LayoutOne>
-    </Fragment>
+    </div>
   );
 };
 const Th = ({ children }) => (

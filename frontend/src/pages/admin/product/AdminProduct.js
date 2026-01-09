@@ -1,9 +1,7 @@
-import { Fragment, useContext, useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import {useContext, useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 
-import SEO from '../../../components/seo';
 
-import LayoutOne from '../../../layouts/LayoutOne';
 import { ShopGlobalCommonContext } from '../../../App';
 import  * as productApi from "../../../api/productApi";
 import { getSortedProducts } from '../../../helpers/product';
@@ -20,25 +18,19 @@ const AdminProduct = () => {
   const [filterSortType] = useState('');
   const [filterSortValue] = useState('');
   const [offset] = useState(0);
-  const [currentData, setCurrentData] = useState([]);
-  const [sortedProducts, setSortedProducts] = useState([]);
   const { products } = useContext(ShopGlobalCommonContext);
 
-  const pageLimit = 15;
 
 const { t } = useTranslation();
   useEffect(() => {
-    //producApi로 productList 요청
     let sortedProducts = getSortedProducts(products, sortType, sortValue);
     const filterSortedProducts = getSortedProducts(sortedProducts, filterSortType, filterSortValue);
     sortedProducts = filterSortedProducts;
-    setSortedProducts(sortedProducts);
-    setCurrentData(sortedProducts.slice(offset, offset + pageLimit));
   }, [offset, products, sortType, sortValue, filterSortType, filterSortValue]);
   
   const deleteFromAdminProduct=async (productId)=>{
 
-   const test = await productApi.deleteProductById(productId);
+   await productApi.deleteProductById(productId);
   };
 
   const deleteFromAdminProductAll=async ()=>{
@@ -51,16 +43,11 @@ const { t } = useTranslation();
   
 
   return (
-    <Fragment>
-      <SEO titleTemplate={t('cart.title')} description={t('cart.description')} />
-
-      <LayoutOne headerTop="visible">
-
-
+    <div>
         <div className="cart-main-area pt-90 pb-100">
           <div className="container">
             {products && products.length >= 1 ? (
-              <Fragment>
+              <div>
                 <h3 className="cart-page-title">{t('admin.product_list')}</h3>
 
                 <div className="row">
@@ -99,7 +86,7 @@ const { t } = useTranslation();
                                 </td>
 
                                 <td className="product-name">
-                                  <Link to={process.env.PUBLIC_URL + '/admin-product-update/' + product.id}>
+                                  <Link to={process.env.PUBLIC_URL + '/admin/product-update/' + product.id}>
                                     {product.name}
                                   </Link>
                                 </td>
@@ -163,7 +150,7 @@ const { t } = useTranslation();
                   <div className="col-lg-12">
                     <div className="cart-shiping-update-wrapper">
                       <div className="cart-shiping-update">
-                        <Link to={process.env.PUBLIC_URL + '/admin-product-regist'}>
+                        <Link to={process.env.PUBLIC_URL + '/admin/product-create'}>
                           {t('admin.product_regist')}
                         </Link>
                       </div>
@@ -175,7 +162,7 @@ const { t } = useTranslation();
                 </div>
 
 
-              </Fragment>
+              </div>
             ) : (
               <div className="row">
                 <div className="col-lg-12">
@@ -193,8 +180,8 @@ const { t } = useTranslation();
             )}
           </div>
         </div>
-      </LayoutOne>
-    </Fragment>
+
+    </div>
   );
 };
 
