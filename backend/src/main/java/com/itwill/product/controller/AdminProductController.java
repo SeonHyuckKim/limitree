@@ -1,4 +1,4 @@
-package com.itwill.admin.controller;
+package com.itwill.product.controller;
 
 import java.util.ArrayList;
 import java.util.HashMap;
