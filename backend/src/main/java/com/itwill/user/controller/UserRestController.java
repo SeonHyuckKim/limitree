@@ -68,7 +68,6 @@ public class UserRestController {
 			@RequestParam(name = "password") String password,
 			HttpSession session)
 			throws UserNotFoundException, PasswordMismatchException, Exception {
-
 		userService.login(userId, password);
 		session.setAttribute("sUserId", userId);
 		UserDto loginUser = userService.findUser(userId);
