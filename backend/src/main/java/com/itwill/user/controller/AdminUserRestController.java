@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.itwill.user.UserService;
+import com.itwill.user.controller.interceptor.AdminCheck;
 import com.itwill.user.controller.interceptor.LoginCheck;
 import com.itwill.user.dto.UserDto;
 import com.itwill.user.exception.UnauthorizedUserException;
@@ -42,6 +43,7 @@ public class AdminUserRestController {
 
 	@Operation(summary = "회원탈퇴")
 	@LoginCheck
+	@AdminCheck("ADMIN") // 역할 체크 추가 
 	@DeleteMapping("/{userId}")
 	public ResponseEntity<Response> user_remove_action(@PathVariable("userId") String userId,
 			HttpSession session)
@@ -58,6 +60,7 @@ public class AdminUserRestController {
 
 	@Operation(summary = "회원리스트")
 	@LoginCheck
+	@AdminCheck("ADMIN") // 역할 체크 추가 
 	@GetMapping
 	public ResponseEntity<Response> user_list(HttpSession session)
 			throws Exception, UnauthorizedUserException {

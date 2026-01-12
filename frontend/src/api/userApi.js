@@ -73,11 +73,10 @@ export const userListAction = async () => {
   });
   return await response.json();
 };
-
-
 export const adminUserDeleteAction = async (userId) => {
   const response = await fetch(`${BACKEND_SERVER}/admin/users/${userId}`, {
     method: "DELETE",
+    credentials: "include",
       });
   return await response.json();
 };

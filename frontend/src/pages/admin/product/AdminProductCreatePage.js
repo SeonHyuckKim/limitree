@@ -29,7 +29,7 @@ const AdminProductCreatePage = () => {
     name: "클래식 화이트 티셔츠",
     price: "29000", // BigDecimal 대응: 문자열로 입력 받고 전송 시 Number로
     discount: "10",
-    offerEnd: "2025-12-31",
+    offerEnd: "2026-12-31",
     isNew: true,
     rating: "5",
     saleCount: "150",
@@ -51,25 +51,22 @@ const AdminProductCreatePage = () => {
       color: "white",
       image: "/assets/img/product/fashion/1.jpg",
       size: [
-        { name: "S", stock: 100 },
-        { name: "M", stock: 150 },
-        { name: "L", stock: 150 },
-        { name: "XL", stock: 100 },
+        { name: "S", stock: 100 }
       ],
     },
   ]);
 
   // 신규 Variation 입력 폼
   const [newVar, setNewVar] = useState({
-    color: "",
-    image: "",
+    color: "WHITE",
+    image: "/assets/img/product/",
   });
 
   // 신규 Size 입력 폼
   const [newSize, setNewSize] = useState({
     variationIndex: 0,
-    name: "",
-    stock: "",
+    name: "FREE",
+    stock: "100",
   });
 
   const [saving, setSaving] = useState(false);
@@ -230,7 +227,7 @@ const AdminProductCreatePage = () => {
   const handleSubmit = async () => {
     const msg = validate();
     if (msg) return alert(msg);
-
+console.log("payload :: ", payload);
     setSaving(true);
     try {
       // ✅ 네 스프링 컨트롤러 URL로 바꿔줘
