@@ -43,11 +43,6 @@ public class ProductService {
         // 1) Product 저장 (부모 먼저)
         Product savedProduct = productRepository.save(product);
 
-        // 2) variation/size 붙이기
-
-        // ✅ 영속 상태라 save 다시 안 해도 되지만, 명시적으로 flush 원하면 save 해도 됨
-        // productRepository.save(savedProduct);
-
         return savedProduct.toDto();
     }
 
