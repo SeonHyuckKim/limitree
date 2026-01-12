@@ -37,11 +37,13 @@ public class ProductService {
         // SKU 정규화
         productDto.setSku(normalizeSku(productDto.getSku()));
 
+        Product product = productDto.toEntity();
+
+        attachVariationsAndSizes(product, productDto);
         // 1) Product 저장 (부모 먼저)
-        Product savedProduct = productRepository.save(productDto.toEntity());
+        Product savedProduct = productRepository.save(product);
 
         // 2) variation/size 붙이기
-        attachVariationsAndSizes(savedProduct, productDto);
 
         // ✅ 영속 상태라 save 다시 안 해도 되지만, 명시적으로 flush 원하면 save 해도 됨
         // productRepository.save(savedProduct);
@@ -221,36 +223,30 @@ public class ProductService {
     }
 
     // ✅ 신규 생성/업데이트 공통: variation/size add로 붙이기
-    private void attachVariationsAndSizes(Product product, ProductDto dto) {
-        if (product.getProductVariations() == null) {
-            product.setProductVariations(new ArrayList<>());
-        }
-
-        if (dto.getVariation() == null || dto.getVariation().isEmpty())
-            return;
-
-        for (Variation vDto : dto.getVariation()) {
-            ProductVariation pv = vDto.toEntity();
-            pv.setId(null); // ✅ 신규 강제
-            pv.setProduct(product); // ✅ FK
-
-            if (pv.getProductVariationSizes() == null) {
-                pv.setProductVariationSizes(new ArrayList<>());
-            }
-
-            if (vDto.getSize() != null && !vDto.getSize().isEmpty()) {
-                for (Size sDto : vDto.getSize()) {
-                    ProductVariationSize pvs = ProductVariationSize.builder().name(sDto.getName())
-                            .stock(sDto.getStock()).build();
-                    pvs.setId(null); // ✅ 신규 강제
-                    pvs.setProductVariation(pv); // ✅ FK
-                    pv.getProductVariationSizes().add(pvs);
-                }
-            }
-
-            product.getProductVariations().add(pv);
-        }
+  private void attachVariationsAndSizes(Product product, ProductDto dto) {
+    if (product.getProductVariations() == null) {
+        product.setProductVariations(new ArrayList<>());
     }
+
+    if (dto.getVariation() == null || dto.getVariation().isEmpty())
+        return;
+
+    for (Variation vDto : dto.getVariation()) {
+        ProductVariation pv = vDto.toEntity();  // ← 이미 size 포함됨
+        pv.setId(null);
+        pv.setProduct(product);
+        
+        // ✅ size id도 null로 초기화
+        if (pv.getProductVariationSizes() != null) {
+            for (ProductVariationSize pvs : pv.getProductVariationSizes()) {
+                pvs.setId(null);
+                pvs.setProductVariation(pv);  // FK 재설정
+            }
+        }
+        
+        product.getProductVariations().add(pv);
+    }
+}
 
     // ✅ update 전용: 기존 variation/size를 전부 갈아끼우는 방식(가장 확실)
     private void rebuildVariationsAndSizes(Product exist, ProductDto dto) {
