@@ -37,6 +37,11 @@ export const useUser = () => {
         // ✅ 토큰(member) 쿠키 저장 (다음 요청들이 Authorization 붙일 수 있게)
         setCookie('member', JSON.stringify(res.data), 1);
 
+        // ✅ accessToken을 localStorage에도 저장 (추가!)
+      if (res.data?.accessToken) {
+        localStorage.setItem('accessToken', res.data.accessToken);
+      }
+
         setIsLogin(true);
         setLoginUser(res.data);
         cogoToast.success('로그인 성공');
@@ -144,6 +149,8 @@ export const useUser = () => {
     } finally {
       // ✅ 프론트에서 쿠키 삭제가 로그아웃 핵심
       removeCookie('member');
+       // ✅ localStorage에서도 accessToken 삭제 (추가!)
+    localStorage.removeItem('accessToken');
       setIsLogin(false);
       setLoginUser(null);
       setLoading(false);

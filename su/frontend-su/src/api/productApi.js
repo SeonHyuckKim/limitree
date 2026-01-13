@@ -42,7 +42,11 @@ export const updateProduct = async(productId,sendJsonObject)=>{
 export const deleteProductById=async(productId)=>{
   const response= await fetch(`${BACKEND_SERVER}/product/delete/${productId}`,
     {
-        method:"DELETE"
+        method:"DELETE",
+        headers: {
+      "Authorization": `Bearer ${localStorage.getItem('accessToken')}`
+    },
+    credentials: 'include'
     });
     const responseJsonObject= await response.json();
   return responseJsonObject;
@@ -51,12 +55,15 @@ export const deleteProductById=async(productId)=>{
     상품 전체삭제
   */
   export const deleteAll = async()=>{
-    const response = await fetch(`${BACKEND_SERVER}/admin/product/deleteAll`,{
-      method:"DELETE"
-    });
+  const response = await fetch(`${BACKEND_SERVER}/admin/product/deleteAll`,{
+    method:"DELETE",
+    headers: {
+      "Authorization": `Bearer ${localStorage.getItem('accessToken')}`
+    },
+    credentials: 'include'
+  });
   return await response.json();
-
- }
+}
  
  /*
   상품 ID로 조회

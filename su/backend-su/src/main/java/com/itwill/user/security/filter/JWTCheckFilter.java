@@ -94,6 +94,7 @@ public class JWTCheckFilter extends OncePerRequestFilter {
     if (path.startsWith("/product/list")) {
       return true;
     }
+
     if ("POST".equalsIgnoreCase(method) && "/user".equals(path)) {
       return true;
     }
