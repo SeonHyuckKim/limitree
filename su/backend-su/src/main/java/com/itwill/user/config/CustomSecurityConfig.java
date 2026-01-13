@@ -59,7 +59,7 @@ public class CustomSecurityConfig {
     http.authorizeHttpRequests((authorize) -> {
       authorize.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
           //.requestMatchers("/user/login", "/user/context", "/api/member/**", "/error").permitAll()
-          .requestMatchers("/api/**").authenticated()
+          //.requestMatchers("/api/**").authenticated()
           // 회원가입 POST 허용
           //.requestMatchers(HttpMethod.POST, "/user").permitAll()
           //.anyRequest().authenticated();

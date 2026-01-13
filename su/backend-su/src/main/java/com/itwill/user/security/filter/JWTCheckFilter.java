@@ -33,7 +33,7 @@ public class JWTCheckFilter extends OncePerRequestFilter {
     String path = request.getRequestURI();
     log.info("JWTCheckFilter shouldNotFilter - method: {}, path: {}", method, path);
 
-    // 1) Preflight(CORS) OPTIONS는 무조건 제외
+   /*  // 1) Preflight(CORS) OPTIONS는 무조건 제외
     if ("OPTIONS".equalsIgnoreCase(method)) {
       return true;
     }
@@ -63,6 +63,19 @@ public class JWTCheckFilter extends OncePerRequestFilter {
 
     // 그 외는 JWT 체크 대상
     return false;
+ */
+   if (path.startsWith("/api/")) {
+        return true;
+    }
+
+    // 🔓 /api/member/** 는 공개
+    if (path.startsWith("/api/member/")) {
+        return true;
+    }
+
+    // 🔒 나머지 /api/** 만 JWT 체크
+    return false;
+ 
 
   }
 
