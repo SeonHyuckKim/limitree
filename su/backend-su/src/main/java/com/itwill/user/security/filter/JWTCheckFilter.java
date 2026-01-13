@@ -27,11 +27,11 @@ import lombok.extern.log4j.Log4j2;
 public class JWTCheckFilter extends OncePerRequestFilter {
 
   @Override
-  protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
+protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
 
-    String method = request.getMethod();
-    String path = request.getRequestURI();
-    log.info("JWTCheckFilter shouldNotFilter - method: {}, path: {}", method, path);
+  String method = request.getMethod();
+  String path = request.getRequestURI();
+  log.info("JWTCheckFilter shouldNotFilter - method: {}, path: {}", method, path);
 
    /*  // 1) Preflight(CORS) OPTIONS는 무조건 제외
     if ("OPTIONS".equalsIgnoreCase(method)) {
@@ -94,7 +94,6 @@ public class JWTCheckFilter extends OncePerRequestFilter {
     if (path.startsWith("/product/list")) {
       return true;
     }
-
     if ("POST".equalsIgnoreCase(method) && "/user".equals(path)) {
       return true;
     }
