@@ -82,6 +82,9 @@ public class JWTCheckFilter extends OncePerRequestFilter {
     if (path.startsWith("/carts")) {
       return true;
     }
+    if (path.startsWith("/cart")) {
+      return true;
+    }
     if (path.startsWith("/orders")) {
       return true;
     }
