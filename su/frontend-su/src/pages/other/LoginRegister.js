@@ -103,7 +103,7 @@ const LoginRegister = () => {
                                 </div>
 
                                 <button type="submit" disabled={loading}>
-                                  <span>{loading ? t("auth.loggingIn") : t("auth.login")}</span>
+                                  <span>{t("auth.login")}</span>
                                 </button>
                               </div>
                             </form>

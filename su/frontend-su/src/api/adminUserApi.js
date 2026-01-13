@@ -1,56 +1,63 @@
-import { userListAction, userView,  adminUserDeleteAction } from "./userApi";
+// userApi.js (추가/수정 예시)
+import { getCookie } from "../util/cookieUtil";
+import * as ResponseStatusCode from "./ResponseStatusCode";
+import * as ResponseMessage from "../api/ResponseMessage";
 
-export async function fetchUsers({ page, size, keyword }) {
-  const res = await userListAction();
-  console.log("####",res);
-  const all = Array.isArray(res?.data) ? res.data : [];
+export const BACKEND_SERVER = "http://localhost:8080";
 
-  const k = (keyword || "").trim().toLowerCase();
-  const filtered = !k
-    ? all
-    : all.filter((u) => {
-        const name = String(u?.name || "").toLowerCase();
-        const email = String(u?.email || "").toLowerCase();
-        const userId = String(u?.userId || "").toLowerCase();
-        return name.includes(k) || email.includes(k) || userId.includes(k);
-      });
+function getAuthOrError() {
+  const memberStr = getCookie("member");
+  const member = memberStr ? JSON.parse(memberStr) : null;
 
-  const start = page * size;
-  const content = filtered.slice(start, start + size);
+  if (!member?.accessToken) {
+    return {
+      ok: false,
+      error: {
+        data: {},
+        status: ResponseStatusCode.ERROR_NOT_FOUND_ACCESS_TOKEN,
+        message: ResponseMessage.ERROR_NOT_FOUND_ACCESS_TOKEN,
+      },
+    };
+  }
+  return { ok: true, accessToken: member.accessToken };
+}
 
-  return {
-    data: {
-      content: content.map((u, idx) => ({
-        id: start + idx + 1, 
-        userId: u.userId,
-        name: u.name,
-        email: u.email,
-        role: u.role,
-      })),
-      totalElements: filtered.length,
+/** ✅ 어드민: 회원 목록 */
+export const userListAction = async () => {
+  const member = JSON.parse(getCookie("member"));
+  const res = await fetch(`${BACKEND_SERVER}/user`, {
+    method: "GET",
+    headers: { Authorization: `Bearer ${member.accessToken}` }
+  });
+  return await res.json();
+};
+
+/** ✅ 어드민: 회원 1명 상세 */
+export const adminUserViewAction = async (userId) => {
+  const auth = getAuthOrError();
+  if (!auth.ok) return auth.error;
+
+  const res = await fetch(`${BACKEND_SERVER}/admin/users/${userId}`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${auth.accessToken}`,
+      "Content-type": "application/json",
     },
-  };
-}
+  });
+  return await res.json();
+};
 
-/**
- * 2) 회원 상세(시도)
- * userView(userId) -> { status, message, data:{...} }
- * ⚠ 현재 백엔드 구조상 선택 유저 조회가 안 될 수 있음(세션 유저만 반환)
- */
-export async function fetchUserDetail(userId) {
-  const res = await userView(userId);
-  return res; // 그대로 넘김 (status/message/data 포함)
-}
+/** ✅ 어드민: 회원 삭제 */
+export const adminUserDeleteAction = async (userId) => {
+  const auth = getAuthOrError();
+  if (!auth.ok) return auth.error;
 
-/**
- * 3) 회원 삭제(시도)
- * userDeleteAction(userId) -> { status, message, data }
- * ⚠ 현재 백엔드 구조상 선택 유저 삭제가 아니라 세션 유저 삭제일 수 있어 위험
- */
-export async function deleteUser(userId) {
-  const res = await adminUserDeleteAction(userId);
-  return res;
-}
-
-
-
+  const res = await fetch(`${BACKEND_SERVER}/admin/users/${userId}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${auth.accessToken}`,
+      "Content-type": "application/json",
+    },
+  });
+  return await res.json();
+};

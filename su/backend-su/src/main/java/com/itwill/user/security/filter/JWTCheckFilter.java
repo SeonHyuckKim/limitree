@@ -67,7 +67,12 @@ public class JWTCheckFilter extends OncePerRequestFilter {
    if (path.startsWith("/api/")) {
         return true;
     }
-
+    if (path.startsWith("/user/login")) {
+      return true;
+    }
+    if ("POST".equalsIgnoreCase(method) && "/user".equals(path)) {
+      return true;
+    }
     // 🔓 /api/member/** 는 공개
     if (path.startsWith("/api/member/")) {
         return true;

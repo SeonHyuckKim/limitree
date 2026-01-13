@@ -55,11 +55,20 @@ public class UserBackendApplication implements CommandLineRunner {
 				.build();
 		user4.addRole(UserRole.USER);
 		user4.addRole(UserRole.ADMIN);
+
+		User user5 = User.builder()
+				.userId("admin")
+				.name("admin")
+				.email("admin@admin")
+				.password(passwordEncoder.encode("admin")).social(false)
+				.build();
+		user5.addRole(UserRole.ADMIN);
 		
 		userRepository.save(user1);
 		userRepository.save(user2);
 		userRepository.save(user3);
 		userRepository.save(user4);
+		userRepository.save(user5);
 
 	}
 }

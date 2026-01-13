@@ -13,7 +13,8 @@ const AdminMenuList = () => {
   const { loginUser } = useUserContext();
 
   // 🆕 role 필드 사용으로 변경 (하드코딩 제거)
-  const isAdmin = loginUser?.role === 'ADMIN';
+  const isAdmin = loginUser?.roleNames?.includes("ADMIN");
+  
 
   return (
     <Fragment>
