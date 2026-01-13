@@ -8,6 +8,7 @@ export const productListAction = async () => {
     method: "GET"
 
   });
+  
   return await response.json();
 };
 

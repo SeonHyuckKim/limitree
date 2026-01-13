@@ -70,6 +70,27 @@ public class JWTCheckFilter extends OncePerRequestFilter {
     if (path.startsWith("/user/login")) {
       return true;
     }
+    if (path.startsWith("/admin/product/bulk-create")) {
+      return true;
+    }
+    if (path.startsWith("/wishlist")) {
+      return true;
+    }
+    if (path.startsWith("/compare")) {
+      return true;
+    }
+    if (path.startsWith("/carts")) {
+      return true;
+    }
+    if (path.startsWith("/orders")) {
+      return true;
+    }
+    if (path.startsWith("/order")) {
+      return true;
+    }
+    if (path.startsWith("/product/list")) {
+      return true;
+    }
     if ("POST".equalsIgnoreCase(method) && "/user".equals(path)) {
       return true;
     }
