@@ -33,7 +33,7 @@ public class CartRestController {
 	@PostMapping(value="/cart")
 	public ResponseEntity<Map<String, Object>> cart_write_action(@RequestBody CartDtoSingle cartDtoSingle) throws Exception{
 		
-		//System.out.println("############################# cartDtoSingle.getCartItemId()    -- " + cartDtoSingle.getCartItemId());
+		System.out.println("############################# cartDtoSingle.getCartItemId()    -- " + cartDtoSingle.getSelectedProductColor()+ " :: "+cartDtoSingle.getSelectedProductSize());
 		String cartItemId = cartService.cartWriteSingle(cartDtoSingle);
 		//System.out.println("############################# test    -- " + cartItemId);
 
