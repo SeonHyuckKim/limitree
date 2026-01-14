@@ -246,7 +246,12 @@
     "footstool": "풋스툴 / 발받침대",
     "chaiseLounge": "긴의자 / 카우치",
     "sofaCover": "소파 / 암체어용 커버",
-    "sofaCushion": "소파 쿠션"
+    "sofaCushion": "소파 쿠션",
+    "table-texti" :"테이블 택스타일",
+    "plates_bowls": "접시/그릇",
+    "pots_pans": "냄비/팬",
+    "glassware_bottles": "유리컵/병",
+    "kids_tableware": "어린이식기"
   },
   "checkout": {
     "title": "결제",
