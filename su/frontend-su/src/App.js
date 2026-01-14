@@ -64,7 +64,7 @@ const App = () => {
   const { compareItems, addToCompare, deleteFromCompare, deleteAllFromCompare } =
     useCompare(compareData);
   const { orders, setOrders, addOrder, deleteOrder, deleteAllOrders } = useOrders(ordersData);
-  const { products } = useProducts([]);
+  const { products,setProducts } = useProducts([]);
 
   return (
     <ShopGlobalCommonContext.Provider
@@ -86,6 +86,7 @@ const App = () => {
         deleteFromCompareHandler: deleteFromCompare,
         deleteAllFromCompareHandler: deleteAllFromCompare,
         setOrders,
+        setProducts,
         setCurrency,
         addOrder,
         deleteOrder,

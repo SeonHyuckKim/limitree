@@ -40,15 +40,22 @@ public class UserDto {
                 .build();
     }
 
-    @JsonIgnore
-    public Map<String, Object> getClaims() {
-        Map<String, Object> dataMap = new HashMap<>();
-        dataMap.put("userId", userId);
-        dataMap.put("password", password);
-        dataMap.put("name", name);
-        dataMap.put("email", email);
-        dataMap.put("social", social);
-        dataMap.put("roleNames", roles);
-        return dataMap;
-    }
+   @JsonIgnore
+public Map<String, Object> getClaims() {
+    Map<String, Object> dataMap = new HashMap<>();
+    dataMap.put("userId", userId);
+    dataMap.put("name", name);
+    dataMap.put("email", email);
+    dataMap.put("social", social);
+
+    // ✅ 여기!
+    dataMap.put(
+        "roleNames",
+        roles.stream()
+             .map(UserRole::name)
+             .toList()
+    );
+
+    return dataMap;
+}
 }

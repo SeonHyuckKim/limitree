@@ -1,3 +1,5 @@
+import { authHeaders } from "./authHeader";
+
 const BACKEND_SERVER = "http://localhost:8080";
 
 export const reviewListByProductAction = async (productId) => {
@@ -20,6 +22,7 @@ export const reviewList = async () => {
     `${BACKEND_SERVER}/products/${productId}/reviews/admin`,
     {
       method: "GET",
+      headers: authHeaders(), // 토큰 추가
     }
   );
 
@@ -41,9 +44,9 @@ export const createReviewAction = async (productId, sendJsonObject) => {
     `${BACKEND_SERVER}/products/${productId}/reviews/write`, // ✅ 변경 2: URL에 productId 직접 사용
     {
       method: "POST",
-      headers: {
+      headers: authHeaders({
         "Content-Type": "application/json", // ✅ 소문자 content-type → 표준 Content-Type
-      },
+      }),
       body: JSON.stringify(sendJsonObject),
     }
   );
@@ -60,9 +63,9 @@ export const createReviewAction = async (productId, sendJsonObject) => {
 };
 
 export const adminRemoveAction = async (reviewId) => {
-  const response = await fetch(`${BACKEND_SERVER}/reviews/admin/${reviewId}`, {
+  const response = await fetch(`${BACKEND_SERVER}/products/1/reviews/admin/${reviewId}`, {
     method: "DELETE",
-    credentials: "include",
+    headers: authHeaders(),
   });
 
   if (!response.ok) throw new Error("리뷰 삭제 실패");

@@ -18,7 +18,7 @@ const AdminProduct = () => {
   const [filterSortType] = useState('');
   const [filterSortValue] = useState('');
   const [offset] = useState(0);
-  const { products } = useContext(ShopGlobalCommonContext);
+  const { products,setProducts } = useContext(ShopGlobalCommonContext);
 
 
 const { t } = useTranslation();
@@ -30,13 +30,21 @@ const { t } = useTranslation();
   
   const deleteFromAdminProduct=async (productId)=>{
 
-   await productApi.deleteProductById(productId);
+   const result = await productApi.deleteProductById(productId);
+
+   if (result.status ===1) {
+    setProducts(products.filter(p=>p.id !==productId));
+   }
   };
 
   const deleteFromAdminProductAll=async ()=>{
 
    const test = await productApi.deleteAll();
    console.log("왜 안지워져....", test);
+   // 전체 삭제 성공시 상품 목록 다시 불러오기 
+   if (test.status ===1) {
+    window.location.reload(); // 페이지 새로고침 
+   }
   };
 
 

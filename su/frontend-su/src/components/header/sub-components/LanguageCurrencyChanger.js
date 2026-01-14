@@ -11,6 +11,8 @@ const LanguageCurrencyChanger = () => {
   const changeLanguageTrigger = (e) => {
     i18n.changeLanguage(e.target.value);
   };
+  const isAdmin = loginUser?.roleNames?.includes("ADMIN");
+  
 
   const setCurrencyTrigger = (e) => {
     const currencyName = e.target.value;
@@ -78,13 +80,13 @@ const LanguageCurrencyChanger = () => {
           </ul>
         </div>
       </div>
-      {loginUser?.role === "ADMIN" && (
+      {isAdmin? (
         <div>
           <Link to={adminList()} className="btn-hover">
             <button className="admin-list-btn">{t("admin.admin-list")}</button>
           </Link>
         </div>
-      )}
+      ) : ("")}
     </div>
   );
 };

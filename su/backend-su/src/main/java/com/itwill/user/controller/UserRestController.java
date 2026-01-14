@@ -104,13 +104,13 @@ public class UserRestController {
 
 	@Operation(summary = "회원정보보기")
 	@SecurityRequirement(name = "BearerAuth")
-	
+
 	@GetMapping("/{userId}")
 	@PreAuthorize("hasAnyRole('ROLE_USER')")
 	public ResponseEntity<Response> user_view(
 			@PathVariable("userId") String userId)
 			throws Exception {
-		if(!userId.equals(SecurityContextHolder.getContext().getAuthentication().getName())){
+		if (!userId.equals(SecurityContextHolder.getContext().getAuthentication().getName())) {
 			throw new AccessDeniedException("접근 권한 없음");
 		}
 
@@ -134,9 +134,9 @@ public class UserRestController {
 	public ResponseEntity<Response> user_modify_action(@PathVariable("userId") String userId,
 			@RequestBody UserDto userDto)
 			throws Exception {
-		if(!userId.equals(SecurityContextHolder.getContext().getAuthentication().getName())){
+		if (!userId.equals(SecurityContextHolder.getContext().getAuthentication().getName())) {
 			throw new AccessDeniedException("접근 권한 없음");
-		}		
+		}
 
 		userDto.setUserId(userId);
 		userService.update(userDto);
@@ -151,24 +151,21 @@ public class UserRestController {
 		return responseEntity;
 	}
 
-	@Operation(summary = "회원탈퇴")
+	@Operation(summary = "회원삭제(관리자)")
 	@SecurityRequirement(name = "BearerAuth")
-	@PreAuthorize("hasAnyRole('ROLE_USER')")
+	@PreAuthorize("hasRole('ROLE_ADMIN')") // ✅ ADMIN만
 	@DeleteMapping("/{userId}")
-	public ResponseEntity<Response> user_remove_action(@PathVariable("userId") String userId)
-			throws Exception {
-		if(!userId.equals(SecurityContextHolder.getContext().getAuthentication().getName())){
-			throw new AccessDeniedException("접근 권한 없음");
-		}	
+	public ResponseEntity<Response> admin_user_remove(@PathVariable String userId) throws Exception {
+
 		userService.remove(userId);
+
 		Response response = new Response();
 		response.setStatus(ResponseStatusCode.DELETE_USER);
 		response.setMessage(ResponseMessage.DELETE_USER);
 
 		HttpHeaders httpHeaders = new HttpHeaders();
 		httpHeaders.setContentType(new MediaType(MediaType.APPLICATION_JSON, Charset.forName("UTF-8")));
-		ResponseEntity<Response> responseEntity = new ResponseEntity<Response>(response, httpHeaders, HttpStatus.OK);
-		return responseEntity;
+		return new ResponseEntity<>(response, httpHeaders, HttpStatus.OK);
 	}
 
 	@Operation(summary = "회원리스트")

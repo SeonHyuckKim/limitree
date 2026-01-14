@@ -8,6 +8,7 @@ import { useUserContext } from "../context/UserContext";
  */
 export const AdminRoute = ({ children }) => {
   const { loginUser,loading } = useUserContext();
+  console.log("dsadasd",loginUser);
   
    // 👇 세션 체크 중이면 대기!
   if (loading) {
@@ -21,8 +22,8 @@ export const AdminRoute = ({ children }) => {
   }
   
   // ADMIN 역할이 아닌 경우
-  if (loginUser.role !== "ADMIN") {
-    console.log("AdminRoute: 관리자 권한 없음, role=", loginUser.role);
+  if (!loginUser.roleNames.includes("ADMIN")) {
+    console.log("AdminRoute: 관리자 권한 없음, role=", loginUser.roleNames);
     return <Navigate to="/" replace />;
   }
   

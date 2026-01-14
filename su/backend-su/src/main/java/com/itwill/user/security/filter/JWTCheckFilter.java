@@ -27,57 +27,51 @@ import lombok.extern.log4j.Log4j2;
 public class JWTCheckFilter extends OncePerRequestFilter {
 
   @Override
-  protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
+protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
 
-    String method = request.getMethod();
-    String path = request.getRequestURI();
-    log.info("JWTCheckFilter shouldNotFilter - method: {}, path: {}", method, path);
+  String method = request.getMethod();
+  String path = request.getRequestURI();
+  log.info("JWTCheckFilter shouldNotFilter - method: {}, path: {}", method, path);
 
-   /*  // 1) Preflight(CORS) OPTIONS는 무조건 제외
-    if ("OPTIONS".equalsIgnoreCase(method)) {
-      return true;
-    }
-    // 2) Swagger & API Docs (굳이 JWT 필요 없음)
-    if (path.startsWith("/swagger") ||
-        path.startsWith("/v3/api-docs") ||
-        path.startsWith("/swagger-ui") ||
-        path.startsWith("/api-docs") ||
-        path.startsWith("/error")) {
-      return true;
-    }
+  // 1) Preflight(CORS) OPTIONS는 무조건 제외
+  if ("OPTIONS".equalsIgnoreCase(method)) return true;
 
-    // 3) 로그인 페이지 + 로그인 처리 URL (formLogin)
-    if (path.startsWith("/user/login")) {
-      return true;
-    }
+  // 2) 로그인/회원가입/토큰리프레시(토큰 없어도 되어야 함)
+  if (path.equals("/user/login")) return true;
+  if ("POST".equalsIgnoreCase(method) && path.equals("/user")) return true;
+  if (path.startsWith("/api/member/")) return true;
 
-    // 4) 회원가입 (POST /user)
-    if ("POST".equalsIgnoreCase(method) && "/user".equals(path)) {
-      return true;
-    }
+  // 3) ✅ 공개로 둘 API들(네가 쓰는 것만)
+  if ("GET".equalsIgnoreCase(method) && path.equals("/product/list")) return true;
 
-    // 5) /api/member/**는 토큰 없이 permitAll
-    if (path.startsWith("/api/member/")) {
-      return true;
-    }
+  // 카테고리 API 실제 경로에 맞춰서 공개
+  if ("GET".equalsIgnoreCase(method) && (
+        path.equals("/api/categories") ||
+        path.startsWith("/api/categories/")   // /api/categories/tree 포함
+  )) return true;
 
-    // 그 외는 JWT 체크 대상
-    return false;
- */
-   if (path.startsWith("/api/")) {
-        return true;
-    }
+  // 4) ✅ Swagger / 정적 리소스도 필터 제외(원하면)
+  if (path.startsWith("/swagger") || path.startsWith("/v3/api-docs") || path.startsWith("/swagger-ui")
+      || path.startsWith("/error")) return true;
 
-    // 🔓 /api/member/** 는 공개
-    if (path.startsWith("/api/member/")) {
-        return true;
-    }
+  // ---------------------------------------
+  // 🔒 여기부터는 JWT 검사 대상 URL만 지정
+  // ---------------------------------------
+  // 예: 보호할 API prefix 목록
+  boolean protectedPath =
+  path.equals("/user") || 
+      path.startsWith("/user/") ||     // /user/{id}, /user/logout, /user/context 등
+      path.startsWith("/cart") || path.startsWith("/carts") ||
+      path.startsWith("/order") || path.startsWith("/orders") ||
+      path.startsWith("/wishlist") ||
+      path.startsWith("/compare") ||
+      path.startsWith("/admin/") ||    // 관리자 기능
+      path.startsWith("/api/") ||
+      path.startsWith("/reviews");        // API들은 기본 보호
 
-    // 🔒 나머지 /api/** 만 JWT 체크
-    return false;
- 
-
-  }
+  // 보호 대상이 아니면 필터 제외
+  return !protectedPath;
+}
 
   @Override
   protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)

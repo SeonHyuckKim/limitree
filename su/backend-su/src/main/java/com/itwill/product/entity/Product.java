@@ -87,17 +87,17 @@ public class Product {
     private List<ProductVariation> productVariations = new ArrayList<>();
 
     // 카트와 조인 걸음
-    @OneToMany(mappedBy = "product")
+    @OneToMany(mappedBy = "product",cascade = CascadeType.ALL,orphanRemoval = true)
     @JsonIgnore
     private List<Cart> cart = new ArrayList<>();
 
     // Wishlist와 조인 걸음
-    @OneToMany(mappedBy = "product")
+    @OneToMany(mappedBy = "product",cascade = CascadeType.ALL,orphanRemoval = true)
     @JsonIgnore
     private List<Wishlist> wishlist = new ArrayList<>();
 
     // Compare 조인 걸음
-    @OneToMany(mappedBy = "product")
+    @OneToMany(mappedBy = "product",cascade = CascadeType.ALL,orphanRemoval = true)
     @JsonIgnore
     private List<Compare> compare = new ArrayList<>();
 
@@ -198,17 +198,14 @@ public class Product {
                 pv.setId(null); // 새 엔티티 만들기
                 pv.setProduct(this); // 양방향 연관관계 설정
 
-                if (pv.getProductVariationSizes() == null) {
-                    pv.setProductVariationSizes(new ArrayList<>());
-                }
-                if (varDto.getSize() != null) {
+                if (pv.getProductVariationSizes() != null) {
                     for (Size sizeDto : varDto.getSize()) {
                         ProductVariationSize pvs = sizeDto.toEntity();
                         pvs.setId(null);
                         pvs.setProductVariation(pv); // 양방향 연관관계 설정
-                        pv.getProductVariationSizes().add(pvs);
                     }
                 }
+                
                 this.productVariations.add(pv);
             }
         }

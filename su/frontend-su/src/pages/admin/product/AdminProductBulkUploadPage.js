@@ -1,9 +1,10 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import * as XLSX from 'xlsx';
+import { getCookie } from '../../../util/cookieUtil'; // ✅ 경로 맞게 수정
 
 /**
  * ✅ 엑셀(Products 시트 1개) → ProductDto[] payload 생성 → bulk 업로드
- * - 서버: POST http://localhost:8080/product/bulk-create  (너가 원하는 URL로 변경)
+ * - 서버: POST http://localhost:8080/admin/product/bulk-create
  */
 export default function AdminProductBulkUploadPage() {
   const [rows, setRows] = useState([]); // 엑셀 row 원본
@@ -11,7 +12,28 @@ export default function AdminProductBulkUploadPage() {
   const [saving, setSaving] = useState(false);
 
   // ----------------------------
-  // 유틸 (너 코드 그대로)
+  // ✅ JWT Authorization 헤더 생성(쿠키 member에서 accessToken 꺼냄)
+  // ----------------------------
+  const authHeaders = (extra = {}) => {
+    const memberStr = getCookie('member');
+    let member = null;
+
+    try {
+      member = memberStr ? JSON.parse(memberStr) : null;
+    } catch (e) {
+      member = null;
+    }
+
+    const accessToken = member?.accessToken;
+
+    return {
+      ...extra,
+      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+    };
+  };
+
+  // ----------------------------
+  // 유틸
   // ----------------------------
   const splitComma = (text) =>
     (text || '')
@@ -36,7 +58,6 @@ export default function AdminProductBulkUploadPage() {
   // ✅ 핵심: rows(엑셀) -> ProductDto[]
   // ----------------------------
   const buildPayloads = (excelRows) => {
-    // sku 기준으로 상품을 모은다
     const productMap = new Map();
 
     const getOrCreateProduct = (r) => {
@@ -81,7 +102,6 @@ export default function AdminProductBulkUploadPage() {
         };
         product.variation.push(v);
       } else {
-        // variationImage가 비어있으면 채우기
         const img = String(r.variationImage || '').trim();
         if (!v.image && img) v.image = img;
       }
@@ -98,9 +118,7 @@ export default function AdminProductBulkUploadPage() {
       const sizeName = String(r.sizeName || '').trim();
       const sizeStock = toNumberOrNull(r.sizeStock);
 
-      // sizeName이 없으면 size 없이 variation만 생성(원하면 여기서 continue로 막아도 됨)
       if (sizeName) {
-        // 중복 방지
         if (!v.size.some((s) => s.name.toLowerCase() === sizeName.toLowerCase())) {
           v.size.push({
             name: sizeName,
@@ -129,16 +147,15 @@ export default function AdminProductBulkUploadPage() {
       return;
     }
 
-    // defval: "" => 빈 셀도 키가 유지되게
     const excelRows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
 
     setRows(excelRows);
 
     const built = buildPayloads(excelRows);
     setPayloads(built);
-    // 🔥 여기서 찍어야 함
+
     console.log('ROW 0:', excelRows[0]);
-    console.log('ROW 6:', excelRows[6]); // TSH-WH-002 시작 row쯤
+    console.log('ROW 6:', excelRows[6]);
     console.log('ROW 6 keys:', Object.keys(excelRows[6] || {}));
     console.log('ROW 6 color:', excelRows[6]?.color, 'sku:', excelRows[6]?.sku);
   };
@@ -169,28 +186,33 @@ export default function AdminProductBulkUploadPage() {
   };
 
   // ----------------------------
-  // ✅ 서버로 bulk 전송
+  // ✅ 서버로 bulk 전송 (JWT 토큰 포함)
   // ----------------------------
   const handleUpload = async () => {
     const msg = validateAll();
     if (msg) return alert(msg);
+
+    // ✅ 로그인/토큰 없는 경우 업로드 막기(선택이지만 추천)
+    const memberStr = getCookie('member');
+    if (!memberStr) return alert('로그인이 필요합니다.');
 
     setSaving(true);
 
     try {
       const res = await fetch('http://localhost:8080/admin/product/bulk-create', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify(payloads), // ✅ ProductDto[]
+        headers: authHeaders({ 'Content-Type': 'application/json' }), // ✅ 토큰 포함
+        body: JSON.stringify(payloads),
       });
 
+      // 서버가 401/403을 주면 여기서 메시지 확인 가능
       if (!res.ok) {
         const text = await res.text().catch(() => '');
         throw new Error(text || `업로드 실패 (status: ${res.status})`);
       }
 
       alert('엑셀 업로드 성공!');
+      window.location.reload(); // 페이지 새로고침 
     } catch (e) {
       console.error(e);
       alert(`에러: ${e.message}`);
@@ -252,7 +274,7 @@ export default function AdminProductBulkUploadPage() {
             cursor: 'pointer',
           }}
         >
-          {saving ? '업로드 중...' : '엑셀 업로드 (POST /product/bulk-create)'}
+          {saving ? '업로드 중...' : '엑셀 업로드 (POST /admin/product/bulk-create)'}
         </button>
       </section>
     </div>

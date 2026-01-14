@@ -233,7 +233,10 @@ console.log("payload :: ", payload);
       // ✅ 네 스프링 컨트롤러 URL로 바꿔줘
           const res =  await fetch(`http://localhost:8080/product/create`, {
     method: "POST",
-    headers: {"Content-Type":"application/json"},
+    headers: {"Content-Type":"application/json",
+              "Authorization": `Bearer ${localStorage.getItem('accessToken')}` // ← JWT 토큰 추가
+    },
+    credentials: 'include',  // 이 요청에 쿠키(세션, refresh Token 등)도 함께 보낼때 사용.
     body: JSON.stringify(payload),
       });
 
