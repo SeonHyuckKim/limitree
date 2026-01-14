@@ -56,7 +56,7 @@ export const adminUserDeleteAction = async (userId) => {
   const auth = getAuthOrError();
   if (!auth.ok) return auth.error;
 
-  const res = await fetch(`${BACKEND_SERVER}/admin/users/${encodeURIComponent(userId)}`, {
+  const res = await fetch(`${BACKEND_SERVER}/user/${encodeURIComponent(userId)}`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${auth.accessToken}`,
