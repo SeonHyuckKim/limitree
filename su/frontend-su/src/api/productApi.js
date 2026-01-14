@@ -30,7 +30,10 @@ export const addProduct = async (sendJsonObject) => {
 export const updateProduct = async(productId,sendJsonObject)=>{
   const response = await fetch(`${BACKEND_SERVER}/product/update/${productId}`,{
     method:"PUT",
-    headers:{"Content-Type":"application/json"},
+    headers:{"Content-Type":"application/json",
+              "Authorization": `Bearer ${localStorage.getItem('accessToken')}`
+    },
+    credentials: 'include',
     body:JSON.stringify(sendJsonObject)
   });
   return await response.json();
