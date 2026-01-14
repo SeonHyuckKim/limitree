@@ -37,6 +37,8 @@ const NotFound = lazy(() => import('./pages/other/NotFound'));
 const OrderComplete = lazy(() => import('./pages/other/OrderComplete'));
 
 const AdminLayout = lazy(() => import('./pages/admin/AdminMenuList'));
+const UserListPage = lazy(() => import('./pages/admin/users/UserListPage'));
+const UserDetailPage = lazy(() => import('./pages/admin/users/UserDetailPage'));
 const AdminOrder = lazy(() => import('./pages/admin/AdminOrder'));
 const AdminProduct = lazy(() => import('./pages/admin/product/AdminProduct'));
 const AdminProductCreatePage = lazy(() => import('./pages/admin/product/AdminProductCreatePage'));
@@ -134,6 +136,8 @@ const App = () => {
                   </AdminRoute>
                 }
               >
+                <Route path="users" element={<UserListPage />} />
+                <Route path="users/:userId" element={<UserDetailPage />} />
                 <Route path="product" element={<AdminProduct />} />
                 <Route path="order" element={<AdminOrder />} />
                 <Route path="product-create" element={<AdminProductCreatePage />} />

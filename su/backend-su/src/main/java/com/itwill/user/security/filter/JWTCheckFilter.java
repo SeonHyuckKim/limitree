@@ -65,7 +65,8 @@ protected boolean shouldNotFilter(HttpServletRequest request) throws ServletExce
       path.startsWith("/wishlist") ||
       path.startsWith("/compare") ||
       path.startsWith("/admin/") ||    // 관리자 기능
-      path.startsWith("/api/");        // API들은 기본 보호
+      path.startsWith("/api/") ||
+      path.startsWith("/reviews");        // API들은 기본 보호
 
   // 보호 대상이 아니면 필터 제외
   return !protectedPath;
