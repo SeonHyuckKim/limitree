@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-UserBackendApplication<backend-su>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.itwill.UserBackendApplication",
+            "projectName": "backend-su",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

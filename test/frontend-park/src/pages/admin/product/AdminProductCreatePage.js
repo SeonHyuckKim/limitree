@@ -207,7 +207,7 @@ const AdminProductCreatePage = () => {
     if (!payload.name) return "상품명은 필수입니다.";
     if (payload.price === null || payload.price < 0) return "price는 0 이상의 숫자여야 합니다.";
     if (!payload.image || payload.image.length === 0) return "image는 최소 1개 필요합니다.";
-    if (!payload.variation || payload.variation.length === 0) return "variation(색상)은 최소 1개 필요합니다.";
+    // if (!payload.variation || payload.variation.length === 0) return "variation(색상)은 최소 1개 필요합니다.";
 
     for (const v of payload.variation) {
       if (!v.color) return "variation.color는 필수입니다.";
