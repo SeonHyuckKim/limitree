@@ -91,7 +91,7 @@
   }
 }
 .logo {
-  margin-top: 32px;
+  margin: 22px 0 32px 0;
   @media #{$md-layout} {
     margin-top: 0;
   }
@@ -200,7 +200,7 @@
                 width: 7px;
                 height: 7px;
 
-                content: "";
+                content: '';
                 transition: all 0.3s ease-in-out 0s;
 
                 opacity: 0;
@@ -297,7 +297,7 @@
                     width: 7px;
                     height: 7px;
 
-                    content: "";
+                    content: '';
                     transition: all 0.3s ease-in-out 0s;
 
                     opacity: 0;
@@ -365,10 +365,10 @@
 
             margin-left: 1px;
           }
-          @media #{$lg-layout}{
+          @media #{$lg-layout} {
             font-size: 12px;
           }
-          @media #{$xl-layout}{
+          @media #{$xl-layout} {
             font-size: 13px;
           }
         }
@@ -441,10 +441,6 @@
     margin-top: 14px;
   }
 }
-
-
-
-
 
 .header-right-wrap {
   display: flex;
@@ -945,7 +941,6 @@
   }
 }
 
-
 /* header 3 */
 
 .header-padding-2 .container-fluid {
@@ -1026,7 +1021,7 @@
       width: 1px;
       height: 15px;
 
-      content: "";
+      content: '';
       transform: translateY(-50%);
 
       background-color: #d5d4d4;
@@ -1275,8 +1270,6 @@
   }
 }
 
-
-
 .sidebar-menu {
   padding: 0 0 0 108px;
   @media #{$xx-layout} {
@@ -1365,7 +1358,7 @@
                 width: 7px;
                 height: 7px;
 
-                content: "";
+                content: '';
                 transition: all 0.3s ease-in-out 0s;
 
                 opacity: 0;
@@ -1473,7 +1466,7 @@
                     width: 7px;
                     height: 7px;
 
-                    content: "";
+                    content: '';
                     transition: all 0.3s ease-in-out 0s;
 
                     opacity: 0;
@@ -1542,7 +1535,6 @@
   }
 }
 
-
 .header-hm4-none {
   display: none;
   @media #{$xs-layout} {
@@ -1552,7 +1544,6 @@
     display: block;
   }
 }
-
 
 /* home 5 */
 
@@ -1591,8 +1582,6 @@
     padding: 0 15px;
   }
 }
-
-
 
 /* home 7 */
 
@@ -1714,7 +1703,7 @@
           width: 10px;
           height: 1px;
 
-          content: "";
+          content: '';
           transform: translateY(-50%);
 
           background: #999;
@@ -1774,8 +1763,6 @@
     }
   }
 }
-
-
 
 .header-hm-7.stick {
   .clickable-menu {
@@ -1853,7 +1840,6 @@
   }
 }
 
-
 /* home 8 */
 
 .header-hm8 {
@@ -1926,10 +1912,10 @@
   }
   .logo {
     @media #{$md-layout} {
-      text-align: left!important;
+      text-align: left !important;
     }
     @media #{$xs-layout} {
-      text-align: left!important;
+      text-align: left !important;
     }
   }
 }
@@ -1950,8 +1936,6 @@
 }
 
 /* home 9 */
-
-
 
 .header-hm9 {
   .main-menu {
@@ -2016,7 +2000,6 @@
   }
 }
 
-
 /* header hm10 */
 
 @media #{$sm-layout} {
@@ -2038,7 +2021,6 @@
   }
 }
 
-
 @media #{$xs-layout} {
   .header-hm9 {
     .header-right-wrap {
@@ -2053,13 +2035,9 @@
   }
 }
 
-
 .mobile-aside-button {
   padding: 0;
 }
-
-
-
 
 /* offcanvas mobile menu */
 
@@ -2130,7 +2108,6 @@
   transition: 0.6s;
   transform: translateX(100%);
 
-
   &.active {
     transform: translateX(0);
   }
@@ -2158,7 +2135,6 @@
   color: #fff;
   border: none;
   background: #343538;
-
 
   // @media #{$sm-layout}{
   //     width: 50px;
@@ -2334,7 +2310,6 @@
         text-transform: uppercase;
       }
 
-
       &.menu-item-has-children {
         position: relative;
 
@@ -2386,7 +2361,7 @@
 
               width: 100%;
 
-              content: "";
+              content: '';
               transform: rotate(90deg);
 
               border-bottom: 1px solid;
@@ -2453,7 +2428,6 @@
   }
 }
 
-
 .transparent-bar {
   position: absolute;
   z-index: 999;
@@ -2473,7 +2447,6 @@
   }
 }
 
-
 .mobile-menu-middle {
   margin-bottom: 50px;
   .lang-curr-style {
@@ -2485,7 +2458,6 @@
       border: none;
       background: none;
     }
-
 
     .title {
       font-weight: 500;
@@ -2513,10 +2485,10 @@
   }
 }
 
-.home-sidebar-left .header-right-wrap .same-style.cart-wrap .shopping-cart-content ul{
+.home-sidebar-left .header-right-wrap .same-style.cart-wrap .shopping-cart-content ul {
   &::-webkit-scrollbar {
     display: none;
   }
-  -ms-overflow-style: none; 
+  -ms-overflow-style: none;
   scrollbar-width: none;
 }
