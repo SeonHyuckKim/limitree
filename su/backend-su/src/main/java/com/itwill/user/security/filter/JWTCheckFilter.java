@@ -59,6 +59,7 @@ protected boolean shouldNotFilter(HttpServletRequest request) throws ServletExce
   // ---------------------------------------
   // 예: 보호할 API prefix 목록
   boolean protectedPath =
+  path.equals("/user") || 
       path.startsWith("/user/") ||     // /user/{id}, /user/logout, /user/context 등
       path.startsWith("/cart") || path.startsWith("/carts") ||
       path.startsWith("/order") || path.startsWith("/orders") ||

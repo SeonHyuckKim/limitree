@@ -38,6 +38,7 @@ const UserListPage = () => {
         setUsers(res?.data?.content ?? []);
         setTotal(res?.data?.totalElements ?? 0);
       } catch (e) {
+         console.log("fetchUsers error:", e);
         setError("회원 목록을 불러오지 못했습니다.");
         setUsers([]);
         setTotal(0);
