@@ -271,7 +271,7 @@ const [variations, setVariations] = useState([emptyVariation]);
     const response = await productApi.updateProduct(payload.id, payload);
      if (response.status === 1) {
       alert("상품이 성공적으로 수정되었습니다!");
-      // window.location.href = "/admin-product"; // 목록으로 이동 (선택사항)
+       window.location.href = "/admin/product"; // 목록으로 이동 (선택사항)
     } else {
       alert(`상품 수정 실패: ${response.msg || '알 수 없는 오류'}`);
     }

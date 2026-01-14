@@ -38,8 +38,9 @@ export const useCompare = (initialCompare = []) => {
       productId:product.id,
       compareItemId:null
     };
+    console.log('전송할 데이터: ',sendData);
     const responseJsonObject = await compareApi.addToCompareAction(sendData);
-    console.log("CompareAdd: "+responseJsonObject.data);
+    console.log("CompareAdd: ",responseJsonObject);
   }
 };
 
