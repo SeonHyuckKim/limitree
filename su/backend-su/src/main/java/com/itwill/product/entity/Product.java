@@ -87,17 +87,17 @@ public class Product {
     private List<ProductVariation> productVariations = new ArrayList<>();
 
     // 카트와 조인 걸음
-    @OneToMany(mappedBy = "product")
+    @OneToMany(mappedBy = "product",cascade = CascadeType.ALL,orphanRemoval = true)
     @JsonIgnore
     private List<Cart> cart = new ArrayList<>();
 
     // Wishlist와 조인 걸음
-    @OneToMany(mappedBy = "product")
+    @OneToMany(mappedBy = "product",cascade = CascadeType.ALL,orphanRemoval = true)
     @JsonIgnore
     private List<Wishlist> wishlist = new ArrayList<>();
 
     // Compare 조인 걸음
-    @OneToMany(mappedBy = "product")
+    @OneToMany(mappedBy = "product",cascade = CascadeType.ALL,orphanRemoval = true)
     @JsonIgnore
     private List<Compare> compare = new ArrayList<>();
 
