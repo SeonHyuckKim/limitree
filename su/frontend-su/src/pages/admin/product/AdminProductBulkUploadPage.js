@@ -212,6 +212,7 @@ export default function AdminProductBulkUploadPage() {
       }
 
       alert('엑셀 업로드 성공!');
+      window.location.reload(); // 페이지 새로고침 
     } catch (e) {
       console.error(e);
       alert(`에러: ${e.message}`);
