@@ -63,7 +63,7 @@ export const createReviewAction = async (productId, sendJsonObject) => {
 };
 
 export const adminRemoveAction = async (reviewId) => {
-  const response = await fetch(`${BACKEND_SERVER}/reviews/admin/${reviewId}`, {
+  const response = await fetch(`${BACKEND_SERVER}/products/1/reviews/admin/${reviewId}`, {
     method: "DELETE",
     headers: authHeaders(),
   });
