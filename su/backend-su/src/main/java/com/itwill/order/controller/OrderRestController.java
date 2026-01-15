@@ -144,7 +144,7 @@ public class OrderRestController {
 
     @Operation(summary = "주문 삭제")
     @DeleteMapping(value = "/order/{orderId}")
-    public ResponseEntity<Map<String, Object>> order_delete(@PathVariable Long orderId) {
+    public ResponseEntity<Map<String, Object>> order_delete(@PathVariable("orderId") Long orderId) {
         Map<String, Object> resultMap = new HashMap<>();
         int status = 1;
         String msg = "성공";
