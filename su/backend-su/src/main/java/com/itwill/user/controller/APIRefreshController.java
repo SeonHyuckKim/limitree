@@ -44,7 +44,7 @@ public class APIRefreshController {
     //checkTime에 사용할 exp 값 미리 저장
     Long expValue = (Long) claims.get("exp");
 
-    // 불변 Map을 수정 가능한 HashMap으로 복사 후 exp, iat 제거
+    // 불변 Map을 수정 가능한 HashMap으로 복사 후 exp, iat 제거(그래야 1분짜리 토큰을 재발행 가능!)
     Map<String, Object> newClaims = new HashMap<>(claims);
     newClaims.remove("exp");
     newClaims.remove("iat");
