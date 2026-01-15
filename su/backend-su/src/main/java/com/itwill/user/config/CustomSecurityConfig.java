@@ -69,7 +69,8 @@ public class CustomSecurityConfig {
 
     // (원하면) 리뷰 조회 공개
     .requestMatchers(HttpMethod.GET, "/reviews/**").permitAll()
-
+    // 제품 조회 공개
+    .requestMatchers(HttpMethod.GET, "/product/**").permitAll()
     // 나머지 api는 보호
     .requestMatchers("/api/**").authenticated()
 

@@ -1,3 +1,4 @@
+import { authHeaders } from "./authHeader";
 const BACKEND_SERVER='http://localhost:8080';
 
 /* 
@@ -73,7 +74,8 @@ export const deleteProductById=async(productId)=>{
  */
 export const findProductById = async(productId)=>{
   const response =  await fetch(`${BACKEND_SERVER}/product/${productId}`,{
-    method:"GET"
+    method:"GET",
+     headers: authHeaders(),
   });
   return await response.json();
 }
