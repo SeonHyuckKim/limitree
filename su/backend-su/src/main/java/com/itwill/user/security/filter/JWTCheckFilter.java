@@ -27,96 +27,95 @@ import lombok.extern.log4j.Log4j2;
 public class JWTCheckFilter extends OncePerRequestFilter {
 
   @Override
-protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
+  protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
 
-  String method = request.getMethod();
-  String path = request.getRequestURI();
-  log.info("JWTCheckFilter shouldNotFilter - method: {}, path: {}", method, path);
+    String method = request.getMethod();
+    String path = request.getRequestURI();
+    log.info("JWTCheckFilter shouldNotFilter - method: {}, path: {}", method, path);
 
-  // 1) Preflight(CORS) OPTIONS는 무조건 제외
-  if ("OPTIONS".equalsIgnoreCase(method)) return true;
+    // 1) Preflight(CORS) OPTIONS는 무조건 제외
+    if ("OPTIONS".equalsIgnoreCase(method)) return true;
 
-  // 2) 로그인/회원가입/토큰리프레시(토큰 없어도 되어야 함)
-  if (path.equals("/user/login")) return true;
-  if ("POST".equalsIgnoreCase(method) && path.equals("/user")) return true;
-  if (path.startsWith("/api/member/")) return true;
+    // 2) 로그인/회원가입/토큰리프레시(토큰 없어도 되어야 함)
+    if (path.equals("/user/login")) return true;
+    if ("POST".equalsIgnoreCase(method) && path.equals("/user")) return true;
 
-  // 3) ✅ 공개로 둘 API들(네가 쓰는 것만)
-  if ("GET".equalsIgnoreCase(method) && path.equals("/product/list")) return true;
-  
-  // 카테고리 API 실제 경로에 맞춰서 공개
-  if ("GET".equalsIgnoreCase(method) && (
-        path.equals("/api/categories") ||
-        path.startsWith("/api/categories/")   // /api/categories/tree 포함
-  )) return true;
+    // /api/member 또는 /api/member/ 하위 모두 제외
+    if (path.equals("/api/member") || path.startsWith("/api/member/")) return true;
 
-  // 4) ✅ Swagger / 정적 리소스도 필터 제외(원하면)
-  if (path.startsWith("/swagger") || path.startsWith("/v3/api-docs") || path.startsWith("/swagger-ui")
-      || path.startsWith("/error")) return true;
+    // 3) ✅ 공개 조회 API들 (SecurityConfig permitAll과 1:1 일치)
+    if ("GET".equalsIgnoreCase(method)) {
 
-  // ---------------------------------------
-  // 🔒 여기부터는 JWT 검사 대상 URL만 지정
-  // ---------------------------------------
-  // 예: 보호할 API prefix 목록
-  boolean protectedPath =
-  path.equals("/user") || 
-      path.startsWith("/user/") ||     // /user/{id}, /user/logout, /user/context 등
-      path.startsWith("/cart") || path.startsWith("/carts") ||
-      path.startsWith("/order") || path.startsWith("/orders") ||
-      path.startsWith("/wishlist") ||
-      path.startsWith("/compare") ||
-      path.startsWith("/admin/") ||    // 관리자 기능
-      path.startsWith("/api/") ||
-      path.startsWith("/reviews");        // API들은 기본 보호
+      // 상품 목록/상품 조회 공개
+      if (path.equals("/product/list") || path.startsWith("/product/") || path.equals("/product")) return true;
 
-  // 보호 대상이 아니면 필터 제외
-  return !protectedPath;
-}
+      // 카테고리 공개
+      if (path.equals("/api/categories") || path.startsWith("/api/categories/")) return true;
+
+      // 리뷰 조회 공개
+      if (path.startsWith("/reviews/") || path.equals("/reviews")) return true;
+    }
+
+    // 4) Swagger / error 등은 필터 제외(원하면)
+    if (path.startsWith("/swagger") || path.startsWith("/v3/api-docs") || path.startsWith("/swagger-ui")
+        || path.startsWith("/error")) return true;
+
+    // 그 외는 JWT 검사 대상
+    return false;
+  }
 
   @Override
   protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
       throws ServletException, IOException {
-    log.info("1.------------------------JWTCheckFilter.......................");
+
     String authHeaderStr = request.getHeader("Authorization");
-    log.info("2.------------------------JWTCheckFilter.......................");
+
+    // ✅ 토큰이 없거나 Bearer 형식이 아니면 그냥 통과
+    // (최종적으로는 SecurityFilterChain의 authenticated에서 401 처리됨)
+    if (!StringUtils.hasText(authHeaderStr) || !authHeaderStr.startsWith("Bearer ")) {
+      filterChain.doFilter(request, response);
+      return;
+    }
+
+    String accessToken = authHeaderStr.substring(7);
+
     try {
-      String accessToken = "";
-      if (StringUtils.hasText(authHeaderStr) && authHeaderStr.startsWith("Bearer")) {
-        accessToken = authHeaderStr.substring(7);
-      }
-      log.info("3.------------------------JWTCheckFilter.......................");
       Map<String, Object> claims = JWTUtil.validateToken(accessToken);
-      log.info("4.------------------------JWTCheckFilter.......................");
-      log.info("JWT claims: " + claims);
+      log.info("JWT claims: {}", claims);
 
       String userid = (String) claims.get("userId");
-      String password = (String) claims.get("password");
+      String password = (String) claims.get("password"); // 가능하면 토큰에 password 넣는 건 비추천 (아래 설명 참고)
       String name = (String) claims.get("name");
       String email = (String) claims.get("email");
       Boolean social = (Boolean) claims.get("social");
       List<String> roleNames = (List<String>) claims.get("roleNames");
 
-      SecurityUser securityUser = new SecurityUser(userid, password, name, email, social.booleanValue(), roleNames);
+      SecurityUser securityUser = new SecurityUser(
+          userid,
+          password,
+          name,
+          email,
+          social != null && social.booleanValue(),
+          roleNames
+      );
 
-      log.info("-----------------------------------");
-      log.info(securityUser);
-      log.info(securityUser.getAuthorities());
+      UsernamePasswordAuthenticationToken authenticationToken =
+          new UsernamePasswordAuthenticationToken(securityUser, null, securityUser.getAuthorities());
 
-      UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(securityUser,
-          password, securityUser.getAuthorities());
       SecurityContextHolder.getContext().setAuthentication(authenticationToken);
-      
+
       filterChain.doFilter(request, response);
 
     } catch (Exception e) {
 
       log.error("JWT Check Error..............");
-      log.error("예외객체타입  :" + e.getClass().getSimpleName());
-      log.error("예외객체메세지:" + e.getMessage());
-      String message = e.getMessage();
-      Response response2 = new Response();
+      log.error("예외객체타입  : {}", e.getClass().getSimpleName());
+      log.error("예외객체메세지: {}", e.getMessage());
 
-      if (message.equals("Expired")) {
+      Response response2 = new Response();
+      String message = e.getMessage();
+
+      if ("Expired".equals(message)) {
         response2.setStatus(ResponseStatusCode.ERROR_EXPIRED_TOKEN);
         response2.setMessage(ResponseMessage.ERROR_EXPIRED_TOKEN);
       } else {
@@ -124,16 +123,13 @@ protected boolean shouldNotFilter(HttpServletRequest request) throws ServletExce
         response2.setMessage(ResponseMessage.ERROR_ACCESS_TOKEN);
       }
 
-      Gson gson = new Gson();
-      String jsonStr = gson.toJson(response2);
+      response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+      response.setContentType("application/json;charset=UTF-8");
 
-      response.setContentType("application/json");
+      String jsonStr = new Gson().toJson(response2);
       PrintWriter printWriter = response.getWriter();
       printWriter.println(jsonStr);
       printWriter.close();
-
     }
-
   }
-
 }
