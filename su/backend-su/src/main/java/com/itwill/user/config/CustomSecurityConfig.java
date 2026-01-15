@@ -60,7 +60,7 @@ public class CustomSecurityConfig {
     .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
     // 로그인/회원가입/공개
-    .requestMatchers("/user/login", "/user/context", "/api/member/**", "/error").permitAll()
+    .requestMatchers("/user/login", "/user/context", "/api/member/**", "/error","/product/**").permitAll()
     .requestMatchers(HttpMethod.POST, "/user").permitAll()
 
     // ✅ 공개로 둘 API들(필터에서도 제외한 것과 동일하게)
@@ -71,6 +71,7 @@ public class CustomSecurityConfig {
     .requestMatchers(HttpMethod.GET, "/reviews/**").permitAll()
     // 제품 조회 공개
     .requestMatchers(HttpMethod.GET, "/product/**").permitAll()
+    .requestMatchers(HttpMethod.PUT, "/product/**").permitAll()
     // 나머지 api는 보호
     .requestMatchers("/api/**").authenticated()
 
