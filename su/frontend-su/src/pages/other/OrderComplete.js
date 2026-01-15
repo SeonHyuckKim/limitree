@@ -1,40 +1,80 @@
 import { Fragment, useContext, useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import SEO from "../../components/seo";
 import LayoutOne from "../../layouts/LayoutOne";
 import { ShopGlobalCommonContext } from "../../App";
 import { formatPrice } from "../../helpers/price";
 
+const STORAGE_KEY = "lastOrder";
+
+const safeJsonParse = (value) => {
+  try {
+    return JSON.parse(value);
+  } catch (e) {
+    return null;
+  }
+};
+
 const OrderComplete = () => {
   const { t } = useTranslation();
+  const location = useLocation();
 
   // ===============================
   // ✅ Context
   // ===============================
   const { orders, cartItems, currency } = useContext(ShopGlobalCommonContext);
 
-  const [currentOrder, setCurrentOrder] = useState(null);
+  // ===============================
+  // ✅ 첫 렌더부터 "복원"해서 첫 주문 로딩 문제 방지
+  // - 1) location.state
+  // - 2) sessionStorage(lastOrder)
+  // ===============================
+  const [currentOrder, setCurrentOrder] = useState(() => {
+    if (location?.state) return location.state;
+
+    const saved = sessionStorage.getItem(STORAGE_KEY);
+    const parsed = saved ? safeJsonParse(saved) : null;
+    return parsed ?? null;
+  });
 
   useEffect(() => {
-    // 1) orders가 있으면 마지막 주문 사용 (백엔드 응답 기반일 가능성)
+    // 1) location.state가 있으면 최우선 (주문 성공 직후 navigate로 넘어온 값)
+    if (location?.state) {
+      setCurrentOrder(location.state);
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(location.state));
+      return;
+    }
+
+    // 2) orders가 있으면 마지막 주문 사용
     if (orders && orders.length > 0) {
-      setCurrentOrder(orders[orders.length - 1]);
+      const last = orders[orders.length - 1];
+      setCurrentOrder(last);
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(last));
       return;
     }
 
-    // 2) orders가 없으면 cartItems 기반으로 임시 주문 구성 (템플릿 흐름)
+    // 3) orders가 없으면 cartItems 기반 임시 주문
     if (cartItems && cartItems.length > 0) {
-      setCurrentOrder({ cartItems, currency });
+      const temp = { cartItems, currency };
+      setCurrentOrder(temp);
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(temp));
       return;
     }
 
-    // 3) 둘 다 없으면 null 유지 (로딩/안내 화면)
+    // 4) 마지막 방어: storage 재확인
+    const saved = sessionStorage.getItem(STORAGE_KEY);
+    const parsed = saved ? safeJsonParse(saved) : null;
+    if (parsed) {
+      setCurrentOrder(parsed);
+      return;
+    }
+
     setCurrentOrder(null);
-  }, [orders, cartItems, currency]);
+  }, [location?.state, orders, cartItems, currency]);
 
   // ===============================
-  // ✅ OrderComplete에서 사용할 아이템/통화 결정
+  // ✅ items / currency 결정
   // - 템플릿: cartItems
   // - 백엔드: orderItems
   // ===============================
@@ -61,7 +101,6 @@ const OrderComplete = () => {
     );
   }
 
-  // currentOrder는 있는데 items가 없으면(새로고침/데이터 전달 실패 등) 안전 처리
   if (!items || items.length === 0) {
     return (
       <LayoutOne headerTop="visible">
@@ -83,9 +122,7 @@ const OrderComplete = () => {
   }
 
   // ===============================
-  // ✅ 주문 총액 계산 (cartItems / orderItems 모두 대응)
-  // - cartItems: discount 있을 수 있음
-  // - orderItems(백엔드): price가 주문 당시 가격일 가능성이 큼
+  // ✅ 주문 총액 계산
   // ===============================
   const orderTotal = items.reduce((total, item) => {
     const price = Number(item.price ?? 0);
@@ -138,7 +175,7 @@ const OrderComplete = () => {
                   <h4>{t("order.summary")}</h4>
 
                   <ul className="text-start d-inline-block mt-20">
-                    {items.map((item) => {
+                    {items.map((item, idx) => {
                       const price = Number(item.price ?? 0);
                       const qty = Number(item.quantity ?? 1);
 
@@ -147,22 +184,21 @@ const OrderComplete = () => {
                           ? price * (1 - Number(item.discount) / 100)
                           : price;
 
-                      // 이름 필드: cartItems는 name, orderItems는 product 안에 있을 수 있음
                       const itemName =
                         item.name ??
                         item.product?.name ??
                         `Product #${item.productId ?? item.product?.id ?? ""}`;
 
+                      // ✅ key 안정화: 혹시 다 없으면 idx라도 붙임(경고 방지)
+                      const key =
+                        item.cartItemId ??
+                        item.orderItemId ??
+                        item.productId ??
+                        item.product?.id ??
+                        `${itemName}-${idx}`;
+
                       return (
-                        <li
-                          key={
-                            item.cartItemId ??
-                            item.orderItemId ??
-                            item.productId ??
-                            item.product?.id
-                          }
-                          className="fs-6"
-                        >
+                        <li key={key} className="fs-6">
                           {itemName} × {qty}
                           <span className="mx-2">
                             {formatPrice(
