@@ -20,7 +20,7 @@ public class CompareServiceTest {
         dto.setUserId("test11234");
         dto.setProductId(1L);
 
-        int result = compareService.addToCompare(dto);
+        String result = compareService.addToCompare(dto);
 
         assertEquals(1, result);
     }
