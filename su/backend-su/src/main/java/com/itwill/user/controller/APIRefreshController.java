@@ -49,7 +49,7 @@ public class APIRefreshController {
     newClaims.remove("exp");
     newClaims.remove("iat");
 
-    String newAccessToken = JWTUtil.generateToken(newClaims, 1);
+    String newAccessToken = JWTUtil.generateToken(newClaims, 15);
     String newRefreshToken = JWTUtil.generateToken(newClaims, 60*24);
     // String newRefreshToken =  checkTime(expValue) == true ? JWTUtil.generateToken(newClaims, 60*24) : refreshToken;
 
