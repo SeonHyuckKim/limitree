@@ -50,8 +50,8 @@ public class APIRefreshController {
     newClaims.remove("iat");
 
     String newAccessToken = JWTUtil.generateToken(newClaims, 1);
-    
-    String newRefreshToken =  checkTime(expValue) == true ? JWTUtil.generateToken(claims, 60*24) : refreshToken;
+    String newRefreshToken = JWTUtil.generateToken(newClaims, 60*24);
+    // String newRefreshToken =  checkTime(expValue) == true ? JWTUtil.generateToken(newClaims, 60*24) : refreshToken;
 
     
     log.info("newAccessToken: " + newAccessToken);
