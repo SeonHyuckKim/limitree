@@ -1,5 +1,5 @@
 // src/App.js
-import { Suspense, createContext, lazy, useState } from 'react';
+import { Suspense, createContext, lazy, useState, useEffect } from 'react';
 import ScrollToTop from './helpers/scroll-top';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
@@ -14,6 +14,8 @@ import { useCompare } from './hooks/useCompare';
 import { useOrders } from './hooks/useOrders';
 import { useProducts } from './hooks/useProducts';
 import { AdminRoute } from './components/ProtectedRoute';
+import { autoRefreshToken } from './util/jwtUtil';
+import './api/axiosConfig'; // axios interceptor 설정 import
 
 const HomeGridBanner = lazy(() => import('./pages/home/HomeGridBanner'));
 const ShopGridStandard = lazy(() => import('./pages/shop/ShopGridStandard'));
@@ -65,6 +67,19 @@ const App = () => {
     useCompare(compareData);
   const { orders, setOrders, addOrder, deleteOrder, deleteAllOrders } = useOrders(ordersData);
   const { products,setProducts } = useProducts([]);
+
+  // 토큰 자동 갱신 설정 (30초마다 체크)
+  useEffect(() => {
+    // 초기 토큰 체크
+    autoRefreshToken();
+
+    // 30초마다 토큰 만료 여부 체크 및 자동 갱신(setInterval(자바스크립트 표준 내장함수) : 반복 실행)
+    const interval = setInterval(() => { 
+      autoRefreshToken();
+    }, 30000); // 30초
+
+    return () => clearInterval(interval); // clearInterval : 앱 종료시 setInterval 종료하기 위해 return (반복 중지)
+  }, []);
 
   return (
     <ShopGlobalCommonContext.Provider
