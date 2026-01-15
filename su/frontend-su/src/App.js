@@ -64,7 +64,7 @@ const App = () => {
   const { wishlistItems, addToWishlist, deleteFromWishlist, deleteAllFromWishlist } =
     useWishlist(wishlistData);
   const { compareItems, addToCompare, deleteFromCompare, deleteAllFromCompare } =
-    useCompare(compareData);
+    useCompare([]);
   const { orders, setOrders, addOrder, deleteOrder, deleteAllOrders } = useOrders(ordersData);
   const { products,setProducts } = useProducts([]);
 

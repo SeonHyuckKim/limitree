@@ -39,7 +39,7 @@ public class CompareController {
         Map<String, Object> resultMap = new HashMap<>();
 		int status ;
 		String msg ;
-        int data;
+        String data;
 
         try{
             data = compareService.addToCompare(compareDto);
@@ -49,7 +49,7 @@ public class CompareController {
             e.printStackTrace();
             status=2;
             msg="비교목록 상품추가 실패";
-            data =0;
+            data =null;
         }
         resultMap.put("status", status);
         resultMap.put("msg", msg);

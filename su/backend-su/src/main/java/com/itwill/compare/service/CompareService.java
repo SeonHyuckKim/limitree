@@ -37,7 +37,7 @@ public class CompareService {
     /*
         비교 목록에 상품 추가
     */
-    public int addToCompare(CompareDto compareDto) throws Exception{
+    public String addToCompare(CompareDto compareDto) throws Exception{
 
         User user =userRepository.findById(compareDto.getUserId()).orElseThrow(()->new RuntimeException("존재하지 않는 회원입니다."));
         Product product = productRepository.findById(compareDto.getProductId()).orElseThrow(()->new RuntimeException("존재하지 않는 상품입니다."));
@@ -45,11 +45,11 @@ public class CompareService {
         try{
             // 중복 체크
             if (compareRepository.existsByUserUserIdAndProductId(compareDto.getUserId(), compareDto.getProductId())) {
-                return 0; // 이미 존재
+                return null; // 이미 존재
             }
             //최대 개수 체크
             if (!canAddMore(compareDto.getUserId())) {
-                return 0; // 가득참
+                return null; // 가득참
             }
             //UUID 생성
             if (compareDto.getCompareItemId() == null || compareDto.getCompareItemId().isBlank()) {
@@ -58,10 +58,10 @@ public class CompareService {
             //Entity 변환 및 저장
             Compare compare = CompareDto.toEntity(compareDto);
             compareRepository.save(compare);
-            return 1;
+            return compareDto.getCompareItemId(); // UUID 반환 
     }catch(Exception e){
         e.printStackTrace();
-        return 0;
+        return null;
     }
     }
     /*
