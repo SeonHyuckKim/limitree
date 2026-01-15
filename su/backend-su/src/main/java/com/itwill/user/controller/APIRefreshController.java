@@ -1,4 +1,5 @@
 package com.itwill.user.controller;
+import java.util.HashMap;
 import java.util.Map;
 
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -40,9 +41,18 @@ public class APIRefreshController {
     //Refresh토큰 검증 
     Map<String, Object> claims = JWTUtil.validateToken(refreshToken);
     log.info("refresh ... claims: " + claims);
+    //checkTime에 사용할 exp 값 미리 저장
+    Long expValue = (Long) claims.get("exp");
 
-    String newAccessToken = JWTUtil.generateToken(claims, 60);
-    String newRefreshToken =  checkTime((Long)claims.get("exp")) == true ? JWTUtil.generateToken(claims, 60*24) : refreshToken;
+    // 불변 Map을 수정 가능한 HashMap으로 복사 후 exp, iat 제거
+    Map<String, Object> newClaims = new HashMap<>(claims);
+    newClaims.remove("exp");
+    newClaims.remove("iat");
+
+    String newAccessToken = JWTUtil.generateToken(newClaims, 1);
+    
+    String newRefreshToken =  checkTime(expValue) == true ? JWTUtil.generateToken(claims, 60*24) : refreshToken;
+
     
     log.info("newAccessToken: " + newAccessToken);
     log.info("newRefreshToken: " + newRefreshToken);
