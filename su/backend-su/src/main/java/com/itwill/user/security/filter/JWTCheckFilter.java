@@ -43,7 +43,7 @@ protected boolean shouldNotFilter(HttpServletRequest request) throws ServletExce
 
   // 3) ✅ 공개로 둘 API들(네가 쓰는 것만)
   if ("GET".equalsIgnoreCase(method) && path.equals("/product/list")) return true;
-
+  
   // 카테고리 API 실제 경로에 맞춰서 공개
   if ("GET".equalsIgnoreCase(method) && (
         path.equals("/api/categories") ||
