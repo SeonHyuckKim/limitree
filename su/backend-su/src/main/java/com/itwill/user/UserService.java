@@ -13,7 +13,8 @@ public interface UserService {
 	 * Kakao
 	 */
 	UserDto getKakaoMember(String accessToken);
-
+	UserDto getKakaoMemberByCode(String code);
+	
 	/*
 	 * 회원가입
 	 */
@@ -48,5 +49,6 @@ public interface UserService {
 	 * 아이디중복체크
 	 */
 	boolean isDuplicateId(String userId) throws Exception;
+
 
 }

@@ -77,14 +77,13 @@ public class JWTCheckFilter extends OncePerRequestFilter {
       return;
     }
 
-    String accessToken = authHeaderStr.substring(7);
+    String accessToken = authHeaderStr.substring(7).trim();
 
     try {
       Map<String, Object> claims = JWTUtil.validateToken(accessToken);
       log.info("JWT claims: {}", claims);
 
       String userid = (String) claims.get("userId");
-      String password = (String) claims.get("password"); // 가능하면 토큰에 password 넣는 건 비추천 (아래 설명 참고)
       String name = (String) claims.get("name");
       String email = (String) claims.get("email");
       Boolean social = (Boolean) claims.get("social");
@@ -92,7 +91,7 @@ public class JWTCheckFilter extends OncePerRequestFilter {
 
       SecurityUser securityUser = new SecurityUser(
           userid,
-          password,
+          "",
           name,
           email,
           social != null && social.booleanValue(),

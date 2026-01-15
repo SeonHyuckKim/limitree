@@ -4,6 +4,7 @@ import cogoToast from 'cogo-toast';
 import * as responseStatusCode from '../api/ResponseStatusCode';
 import { getCookie, setCookie, removeCookie } from '../util/cookieUtil';
 
+
 export const useUser = () => {
   const [loginUser, setLoginUser] = useState(null);
   const [isLogin, setIsLogin] = useState(false);
@@ -24,7 +25,10 @@ export const useUser = () => {
     }
     setLoading(false);
   }, []);
-
+  const applyLogin = (memberData) => {
+  setLoginUser(memberData);
+  setIsLogin(true);
+};
   /**
    * 로그인
    */
@@ -167,5 +171,6 @@ export const useUser = () => {
     logout,
     userWriteAtion,
     userModifyAtion,
+    applyLogin,
   };
 };

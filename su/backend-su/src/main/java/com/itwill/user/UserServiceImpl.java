@@ -8,12 +8,15 @@ import java.util.stream.Collectors;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponents;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -30,6 +33,17 @@ import lombok.extern.log4j.Log4j2;
 @Service
 @Log4j2
 public class UserServiceImpl implements UserService {
+	@Value("${kakao.client-id}")
+	private String kakaoClientId;
+
+	@Value("${kakao.client-secret:}")
+	private String kakaoClientSecret;
+
+	@Value("${kakao.redirect-uri}")
+	private String kakaoRedirectUri;
+
+	@Value("${kakao.token-uri}")
+	private String kakaoTokenUri;
 	@Autowired
 	private UserRepository userRepository;
 	@Autowired
@@ -38,36 +52,36 @@ public class UserServiceImpl implements UserService {
 	@Autowired
 	private ModelMapper modelMapper;
 
-	public void modelMapperUse(){
-		UserDto userDto=new UserDto();
-		User userEntity=new User();
+	public void modelMapperUse() {
+		UserDto userDto = new UserDto();
+		User userEntity = new User();
 
-		modelMapper.map(userDto,userEntity);
-		User mappedUserEntity=  modelMapper.map(userDto,User.class);
-		modelMapper.map(userEntity,userDto);
-		UserDto mappUserDto= modelMapper.map(userEntity,UserDto.class);
+		modelMapper.map(userDto, userEntity);
+		User mappedUserEntity = modelMapper.map(userDto, User.class);
+		modelMapper.map(userEntity, userDto);
+		UserDto mappUserDto = modelMapper.map(userEntity, UserDto.class);
 
 		/*
-
-		User user = modelMapper.map(userDto, User.class);
-
-		// 양방향 매핑 필수 처리
-		if (user.getAuthorities() != null) {
-			user.getAuthorities().forEach(auth -> auth.setUser(user));
-			3
-
-
-		
-		}
-		✔ ModelMapper가 자동으로 해주는 것
-			List<AuthorityDto> → Set<Authority> 변환
-			필드 매핑 자동 수행
-		✔ 직접 해야 하는 것
-			authority.setUser(user) (양방향 연결)	
-		*/
-    	
+		 * 
+		 * User user = modelMapper.map(userDto, User.class);
+		 * 
+		 * // 양방향 매핑 필수 처리
+		 * if (user.getAuthorities() != null) {
+		 * user.getAuthorities().forEach(auth -> auth.setUser(user));
+		 * 3
+		 * 
+		 * 
+		 * 
+		 * }
+		 * ✔ ModelMapper가 자동으로 해주는 것
+		 * List<AuthorityDto> → Set<Authority> 변환
+		 * 필드 매핑 자동 수행
+		 * ✔ 직접 해야 하는 것
+		 * authority.setUser(user) (양방향 연결)
+		 */
 
 	}
+
 	/*************************************************** */
 	/*
 	 * 카카오API서버로부터 사용자이메일받아오기
@@ -191,30 +205,47 @@ public class UserServiceImpl implements UserService {
 	}
 
 	private String getEmailFromKakaoAccessToken(String accessToken) {
+
 		String kakaoGetUserURL = "https://kapi.kakao.com/v2/user/me";
-		if (accessToken == null) {
+		if (accessToken == null || accessToken.isBlank()) {
 			throw new RuntimeException("Access Token is null");
 		}
+
 		RestTemplate restTemplate = new RestTemplate();
 
 		HttpHeaders headers = new HttpHeaders();
 		headers.add("Authorization", "Bearer " + accessToken);
-		headers.add("Content-Type", "application/x-www-form-urlencoded");
+		headers.add("Content-Type", "application/x-www-form-urlencoded;charset=utf-8");
+
 		HttpEntity<String> entity = new HttpEntity<>(headers);
-		UriComponents uriBuilder = UriComponentsBuilder.fromHttpUrl(kakaoGetUserURL).build();
+
 		ResponseEntity<LinkedHashMap> response = restTemplate.exchange(
-				uriBuilder.toString(),
+				kakaoGetUserURL,
 				HttpMethod.GET,
 				entity,
 				LinkedHashMap.class);
-		log.info(response);
 
-		LinkedHashMap<String, LinkedHashMap> bodyMap = response.getBody();
-		log.info("------------------------------------");
-		log.info(bodyMap);
-		LinkedHashMap<String, String> kakaoAccount = bodyMap.get("kakao_account");
-		log.info("kakaoAccount: " + kakaoAccount);
-		return kakaoAccount.get("email");
+		LinkedHashMap body = response.getBody();
+		if (body == null) {
+			throw new RuntimeException("KAKAO_USER_RESPONSE_EMPTY");
+		}
+
+		Object accountObj = body.get("kakao_account");
+		if (!(accountObj instanceof LinkedHashMap)) {
+			throw new RuntimeException("KAKAO_ACCOUNT_MISSING");
+		}
+
+		LinkedHashMap account = (LinkedHashMap) accountObj;
+		Object emailObj = account.get("email");
+
+		if (emailObj == null) {
+			// ✅ 여기서 정책 선택:
+			// 1) 이메일 동의를 필수로 요구한다면 예외
+			throw new RuntimeException("KAKAO_EMAIL_REQUIRED");
+			// 2) 아니면 kakao id로 계정 만들고 email 없이 운영(근데 너 엔티티는 email unique라서 어려움)
+		}
+
+		return String.valueOf(emailObj);
 	}
 
 	private User makeSocialMember(String email) {
@@ -258,4 +289,50 @@ public class UserServiceImpl implements UserService {
 		}
 		return buffer.toString();
 	}
+
+	@Override
+	public UserDto getKakaoMemberByCode(String code) {
+		String kakaoAccessToken = getKakaoAccessTokenByCode(code);
+		return getKakaoMember(kakaoAccessToken);
+	}
+
+	private String getKakaoAccessTokenByCode(String code) {
+
+		if (code == null || code.isBlank()) {
+			throw new RuntimeException("KAKAO_CODE_EMPTY");
+		}
+
+		RestTemplate restTemplate = new RestTemplate();
+
+		HttpHeaders headers = new HttpHeaders();
+		headers.add("Content-Type", "application/x-www-form-urlencoded;charset=utf-8");
+
+		// application/x-www-form-urlencoded Body
+		MultiValueMap<String, String> params = new LinkedMultiValueMap<>();
+		params.add("grant_type", "authorization_code");
+		params.add("client_id", kakaoClientId);
+		params.add("redirect_uri", kakaoRedirectUri);
+		params.add("code", code);
+
+		// client_secret을 쓰는 앱이면 같이 전송
+		if (kakaoClientSecret != null && !kakaoClientSecret.isBlank()) {
+			params.add("client_secret", kakaoClientSecret);
+		}
+
+		HttpEntity<MultiValueMap<String, String>> request = new HttpEntity<>(params, headers);
+
+		ResponseEntity<LinkedHashMap> response = restTemplate.postForEntity(
+				kakaoTokenUri,
+				request,
+				LinkedHashMap.class);
+
+		LinkedHashMap body = response.getBody();
+		if (body == null || body.get("access_token") == null) {
+			log.error("Kakao token response body: {}", body);
+			throw new RuntimeException("KAKAO_TOKEN_FAILED");
+		}
+
+		return String.valueOf(body.get("access_token"));
+	}
+
 }

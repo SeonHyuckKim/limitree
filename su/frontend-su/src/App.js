@@ -16,6 +16,7 @@ import { useProducts } from './hooks/useProducts';
 import { AdminRoute } from './components/ProtectedRoute';
 import { autoRefreshToken } from './util/jwtUtil';
 import './api/axiosConfig'; // axios interceptor 설정 import
+import KakaoCallback from "./pages/other/KakaoCallback.js";
 
 const HomeGridBanner = lazy(() => import('./pages/home/HomeGridBanner'));
 const ShopGridStandard = lazy(() => import('./pages/shop/ShopGridStandard'));
@@ -135,6 +136,7 @@ const App = () => {
               <Route path="/contact" element={<Contact />} />
               <Route path="/my-account" element={<MyAccount />} />
               <Route path="/login-register" element={<LoginRegister />} />
+              <Route path="/auth/kakao/callback" element={<KakaoCallback />} />
 
               <Route path="/cart" element={<Cart />} />
               <Route path="/wishlist" element={<Wishlist />} />

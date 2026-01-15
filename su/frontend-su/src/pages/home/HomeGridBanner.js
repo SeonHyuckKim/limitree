@@ -8,7 +8,7 @@ const HomeGridBanner = () => {
   const bg = (path) => ({
     backgroundImage: `url(${process.env.PUBLIC_URL}${path})`,
   });
-
+  
   return (
     <Fragment>
       <SEO
