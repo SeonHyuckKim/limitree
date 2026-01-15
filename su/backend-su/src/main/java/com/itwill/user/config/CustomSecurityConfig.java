@@ -56,15 +56,26 @@ public class CustomSecurityConfig {
     http.sessionManagement(sessionConfig -> sessionConfig.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
     http.csrf(csrf -> csrf.disable());
 
-    http.authorizeHttpRequests((authorize) -> {
-      authorize.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-          //.requestMatchers("/user/login", "/user/context", "/api/member/**", "/error").permitAll()
-          //.requestMatchers("/api/**").authenticated()
-          // 회원가입 POST 허용
-          //.requestMatchers(HttpMethod.POST, "/user").permitAll()
-          //.anyRequest().authenticated();
-          .anyRequest().permitAll();
-    });
+    http.authorizeHttpRequests(authorize -> authorize
+    .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
+    // 로그인/회원가입/공개
+    .requestMatchers("/user/login", "/user/context", "/api/member/**", "/error").permitAll()
+    .requestMatchers(HttpMethod.POST, "/user").permitAll()
+
+    // ✅ 공개로 둘 API들(필터에서도 제외한 것과 동일하게)
+    .requestMatchers(HttpMethod.GET, "/product/list").permitAll()
+    .requestMatchers(HttpMethod.GET, "/api/categories", "/api/categories/**").permitAll()
+
+    // (원하면) 리뷰 조회 공개
+    .requestMatchers(HttpMethod.GET, "/reviews/**").permitAll()
+    // 제품 조회 공개
+    .requestMatchers(HttpMethod.GET, "/product/**").permitAll()
+    // 나머지 api는 보호
+    .requestMatchers("/api/**").authenticated()
+
+    .anyRequest().authenticated()
+);
     http.formLogin(config -> {
       config.loginProcessingUrl("/user/login");
       config.successHandler(new APILoginSuccessHandler());

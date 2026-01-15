@@ -52,6 +52,7 @@ public class APIRefreshController {
     String newAccessToken = JWTUtil.generateToken(newClaims, 1);
     
     String newRefreshToken =  checkTime(expValue) == true ? JWTUtil.generateToken(claims, 60*24) : refreshToken;
+
     
     log.info("newAccessToken: " + newAccessToken);
     log.info("newRefreshToken: " + newRefreshToken);
