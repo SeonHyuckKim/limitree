@@ -305,10 +305,10 @@ const placeOrderHandler = async () => {
                             {cartItems.map((cartItem) => {
                               const discountedPrice = getDiscountPrice(cartItem.price, cartItem.discount);
 
-                              const finalProductPrice = (cartItem.price * currency.currencyRate).toFixed(2);
+                              const finalProductPrice = (cartItem.price * currency.currencyRate);
 
                               const finalDiscountedPrice = discountedPrice
-                                ? (discountedPrice * currency.currencyRate).toFixed(2)
+                                ? (discountedPrice * currency.currencyRate)
                                 : null;
 
                               discountedPrice
@@ -323,9 +323,9 @@ const placeOrderHandler = async () => {
                                   <span className="order-price">
                                     {discountedPrice
                                       ? currency.currencySymbol +
-                                        (finalDiscountedPrice * cartItem.quantity).toFixed(2)
+                                        (finalDiscountedPrice * cartItem.quantity)
                                       : currency.currencySymbol +
-                                        (finalProductPrice * cartItem.quantity).toFixed(2)}
+                                        (finalProductPrice * cartItem.quantity)}
                                   </span>
                                 </li>
                               );
@@ -343,7 +343,7 @@ const placeOrderHandler = async () => {
                         <div className="your-order-total">
                           <ul>
                             <li className="order-total">{t("checkout.total")}</li>
-                            <li>{currency.currencySymbol + cartTotalPrice.toFixed(2)}</li>
+                            <li>{currency.currencySymbol + cartTotalPrice}</li>
                           </ul>
                         </div>
                       </div>
