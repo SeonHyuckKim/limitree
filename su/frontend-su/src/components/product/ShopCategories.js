@@ -5,12 +5,7 @@ import { setActiveSort } from "../../helpers/product";
 const ShopCategories = ({ categories, getSortParams }) => {
   const { t } = useTranslation();
 
-  const labelOf = (categoryKey) => {
-    const k = `shopCategory.${categoryKey}`;
-    const translated = t(k);
-    // 번역 없으면 키 대신 원본값 표시
-    return translated === k ? categoryKey : translated;
-  };
+  const labelOf = (categoryKey) => categoryKey;
 
   return (
     <div className="sidebar-widget">

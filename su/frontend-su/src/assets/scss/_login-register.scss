@@ -45,6 +45,17 @@
       }
     }
   }
+  .button-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .kakaobutton-login {
+     background-color: #ffd900 !important;
+    margin-left: auto; // ✅ 카카오만 오른쪽으로 밀림
+  }
+}
+
   .login-form-container {
     background: transparent none repeat scroll 0 0;
     box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);

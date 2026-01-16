@@ -38,4 +38,7 @@ public interface OrderService {
      //주문 삭제
      
     int deleteOrder(Long orderId) throws Exception;
+
+    int deleteAllOrders() throws Exception;
+
 }

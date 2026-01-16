@@ -106,11 +106,12 @@ const kakaoAuthUrl =
                                     {t("auth.forgotPassword")}
                                   </Link>
                                 </div>
-
+                                <div className="button-row">
                                 <button type="submit" disabled={loading}>
                                   <span>{t("auth.login")}</span>
                                 </button>
-                                <button onClick={() => window.location.href = kakaoAuthUrl}>카카오 로그인</button>
+                                <button type="button" className="kakaobutton-login" onClick={() => window.location.href = kakaoAuthUrl}>카카오 로그인</button>
+                                </div>
                               </div>
                             </form>
                           </div>

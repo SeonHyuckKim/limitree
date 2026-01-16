@@ -63,35 +63,31 @@ public class OrderServiceImpl implements OrderService {
             // productId 유효성 검증
             if (itemDto.getProductId() == null || itemDto.getProductId() <= 0) {
                 throw new IllegalArgumentException(
-                    "유효하지 않은 상품 ID입니다. productId=" + itemDto.getProductId()
-                );
+                        "유효하지 않은 상품 ID입니다. productId=" + itemDto.getProductId());
             }
 
             // quantity 유효성 검증
             if (itemDto.getQuantity() == null || itemDto.getQuantity() <= 0) {
                 throw new IllegalArgumentException(
-                    "수량은 1 이상이어야 합니다. productId=" + itemDto.getProductId()
-                );
+                        "수량은 1 이상이어야 합니다. productId=" + itemDto.getProductId());
             }
 
             // 상품 조회
             Product product = productRepository.findById(itemDto.getProductId())
-                .orElseThrow(() -> new IllegalArgumentException(
-                    "상품을 찾을 수 없습니다. 상품 ID: " + itemDto.getProductId()
-                ));
+                    .orElseThrow(() -> new IllegalArgumentException(
+                            "상품을 찾을 수 없습니다. 상품 ID: " + itemDto.getProductId()));
 
             // ✅ 여기서부터 추가된 핵심 코드 (가격 null 체크)
             // ⚠️ product.getPrice()가 컴파일 에러면 Product 엔티티의 실제 가격 getter로 바꿔야 함!
             if (product.getPrice() == null) {
                 throw new IllegalStateException(
-                    "상품 가격이 null 입니다. productId=" + itemDto.getProductId()
-                );
+                        "상품 가격이 null 입니다. productId=" + itemDto.getProductId());
             }
 
             // DTO → Entity 변환
             OrderItem orderItem = itemDto.toEntity();
-            orderItem.setProduct(product);              // Product 설정
-            orderItem.setPrice(product.getPrice());     // ✅ 서버에서 가격 결정
+            orderItem.setProduct(product); // Product 설정
+            orderItem.setPrice(product.getPrice()); // ✅ 서버에서 가격 결정
 
             // 양방향 관계 설정
             order.addOrderItem(orderItem);
@@ -110,7 +106,7 @@ public class OrderServiceImpl implements OrderService {
     @Transactional
     public OrderDto getOrderById(Long orderId) throws Exception {
         Order order = orderRepository.findById(orderId)
-            .orElseThrow(() -> new Exception("Order not found: " + orderId));
+                .orElseThrow(() -> new Exception("Order not found: " + orderId));
         return OrderDto.toDto(order);
     }
 
@@ -136,7 +132,7 @@ public class OrderServiceImpl implements OrderService {
         }
 
         Order order = orderRepository.findById(orderId)
-            .orElseThrow(() -> new Exception("Order not found: " + orderId));
+                .orElseThrow(() -> new Exception("Order not found: " + orderId));
 
         order.setOrderStatus(orderStatus);
 
@@ -148,7 +144,7 @@ public class OrderServiceImpl implements OrderService {
     public int deleteOrder(Long orderId) throws Exception {
         try {
             Order order = orderRepository.findById(orderId)
-                .orElseThrow(() -> new Exception("Order not found: " + orderId));
+                    .orElseThrow(() -> new Exception("Order not found: " + orderId));
 
             orderRepository.delete(order);
             return 1;
@@ -157,4 +153,16 @@ public class OrderServiceImpl implements OrderService {
             return 0;
         }
     }
+
+    @Override
+    @Transactional
+    public int deleteAllOrders() {
+
+        // ✅ 1) 자식 먼저 삭제 (FK 때문에 필수)
+        orderItemRepository.deleteAllOrderItems();
+
+        // ✅ 2) 부모 삭제
+        return orderRepository.deleteAllOrders();
+    }
+
 }

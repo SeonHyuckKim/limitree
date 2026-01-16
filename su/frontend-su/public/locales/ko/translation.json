@@ -100,6 +100,12 @@
     "blackFridayTwo": "블랙프라이데이 2",
     "valentinesDay": "발렌타인데이"
   },
+  "menu":{
+    "myaccount":"내정보",
+    "Logout":"로그아웃",
+    "Login":"로그인",
+    "Register":"회원가입"
+  },
   "shop": {
     "layout": "쇼핑 레이아웃",
     "gridStandard": "상품 그리드 기본형",
@@ -368,6 +374,7 @@
       "category": "category",
       "tag": "tag"
     },
+    "order_list":"전체 주문 리스트",
     "delete": "삭제",
     "empty": "등록된 제품이 없습니다.",
     "product_regist": "제품 등록하기",
