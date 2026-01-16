@@ -3,18 +3,25 @@ import { authHeaders } from "./authHeader";
 const BACKEND_SERVER = "http://localhost:8080";
 
 export const reviewListByProductAction = async (productId) => {
-  const response = await fetch(
-    `${BACKEND_SERVER}/products/${productId}/reviews`,
-    {
-      method: "GET",
-    }
-  );
+  const response = await fetch(`${BACKEND_SERVER}/products/${productId}/reviews`, {
+    method: "GET",
+  });
+
+  // ✅ 리뷰 없음 케이스를 정상으로 처리
+  if (response.status === 204) return []; // No Content
+  if (response.status === 404) return []; // Not Found (백엔드가 이렇게 주는 경우)
 
   if (!response.ok) {
     throw new Error("리뷰 목록 조회 실패");
   }
 
-  return await response.json();
+  const data = await response.json();
+
+  // 백엔드가 [] 또는 {data:[...]} 등 어떤 형태든 안전하게
+  if (Array.isArray(data)) return data;
+  if (Array.isArray(data?.data)) return data.data;
+
+  return [];
 };
 export const reviewList = async () => {
   const productId = 1;

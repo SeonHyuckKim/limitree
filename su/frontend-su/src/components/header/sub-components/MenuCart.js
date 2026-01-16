@@ -22,10 +22,10 @@ const MenuCart = () => {
 
               const finalProductPrice = (
                 item.price * currency.currencyRate
-              ).toFixed(2);
+              );
 
               const finalDiscountedPrice = discountedPrice
-                ? (discountedPrice * currency.currencyRate).toFixed(2)
+                ? (discountedPrice * currency.currencyRate)
                 : null;
 
               // ✅ 총 금액 계산
@@ -106,7 +106,7 @@ const MenuCart = () => {
               Total :{' '}
               <span className="shop-total">
                 {currency.currencySymbol +
-                  cartTotalPrice.toFixed(2)}
+                  cartTotalPrice}
               </span>
             </h4>
           </div>

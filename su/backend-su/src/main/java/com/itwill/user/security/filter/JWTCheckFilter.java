@@ -38,6 +38,7 @@ public class JWTCheckFilter extends OncePerRequestFilter {
 
     // 2) 로그인/회원가입/토큰리프레시(토큰 없어도 되어야 함)
     if (path.equals("/user/login")) return true;
+    if (path.equals("/user/logout")) return true;   // ✅ 추가
     if ("POST".equalsIgnoreCase(method) && path.equals("/user")) return true;
 
     // /api/member 또는 /api/member/ 하위 모두 제외

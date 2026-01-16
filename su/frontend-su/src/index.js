@@ -16,9 +16,7 @@ const root = createRoot(container);
 
 root.render(
   <UserProvider>
-  <React.StrictMode>
     <App />
-  </React.StrictMode>
   </UserProvider>
 );
 

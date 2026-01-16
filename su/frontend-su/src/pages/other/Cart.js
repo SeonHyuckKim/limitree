@@ -63,10 +63,10 @@ const Cart = () => {
 
                             const finalProductPrice = (
                               cartItem.price * currency.currencyRate
-                            ).toFixed(2);
+                            );
 
                             const finalDiscountedPrice = discountedPrice
-                              ? (discountedPrice * currency.currencyRate).toFixed(2)
+                              ? (discountedPrice * currency.currencyRate)
                               : null;
 
                             discountedPrice
@@ -146,9 +146,9 @@ const Cart = () => {
                                 <td className="product-subtotal">
                                   {discountedPrice
                                     ? currency.currencySymbol +
-                                      (finalDiscountedPrice * cartItem.quantity).toFixed(2)
+                                      (finalDiscountedPrice * cartItem.quantity)
                                     : currency.currencySymbol +
-                                      (finalProductPrice * cartItem.quantity).toFixed(2)}
+                                      (finalProductPrice * cartItem.quantity)}
                                 </td>
 
                                 <td className="product-remove">
@@ -183,63 +183,13 @@ const Cart = () => {
                   </div>
                 </div>
 
-                {/* 하단 3컬럼 */}
+                {/* 하단 1컬럼 */}
                 <div className="row">
-                  <div className="col-lg-4 col-md-6">
-                    <div className="cart-tax">
-                      <div className="title-wrap">
-                        <h4 className="cart-bottom-title section-bg-gray">
-                          {t('cart.shipping_tax')}
-                        </h4>
-                      </div>
-                      <div className="tax-wrapper">
-                        <p>{t('cart.shipping_desc')}</p>
+                  <div className="col-lg-6 col-md-12">
 
-                        <div className="tax-select-wrapper">
-                          <div className="tax-select">
-                            <label>{t('cart.country')}</label>
-                            <select className="email s-email s-wid">
-                              <option>Bangladesh</option>
-                              <option>Albania</option>
-                              <option>Belgium</option>
-                            </select>
-                          </div>
-                          <div className="tax-select">
-                            <label>{t('cart.state')}</label>
-                            <select className="email s-email s-wid">
-                              <option>Dhaka</option>
-                              <option>Tirana</option>
-                              <option>Brussels</option>
-                            </select>
-                          </div>
-                          <div className="tax-select">
-                            <label>{t('cart.zip')}</label>
-                            <input type="text" />
-                          </div>
-                          <button className="cart-btn-2">{t('cart.get_quote')}</button>
-                        </div>
-                      </div>
-                    </div>
                   </div>
-
-                  <div className="col-lg-4 col-md-6">
-                    <div className="discount-code-wrapper">
-                      <div className="title-wrap">
-                        <h4 className="cart-bottom-title section-bg-gray">
-                          {t('cart.coupon_title')}
-                        </h4>
-                      </div>
-                      <div className="discount-code">
-                        <p>{t('cart.coupon_desc')}</p>
-                        <form>
-                          <input type="text" />
-                          <button className="cart-btn-2">{t('cart.apply_coupon')}</button>
-                        </form>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="col-lg-4 col-md-12">
+                  
+                  <div className="col-lg-6 col-md-12">
                     <div className="grand-totall">
                       <div className="title-wrap">
                         <h4 className="cart-bottom-title section-bg-gary-cart">
@@ -248,11 +198,11 @@ const Cart = () => {
                       </div>
                       <h5>
                         {t('cart.total_products')}{' '}
-                        <span>{currency.currencySymbol + cartTotalPrice.toFixed(2)}</span>
+                        <span>{currency.currencySymbol + cartTotalPrice}</span>
                       </h5>
                       <h4 className="grand-totall-title">
                         {t('cart.grand_total')}{' '}
-                        <span>{currency.currencySymbol + cartTotalPrice.toFixed(2)}</span>
+                        <span>{currency.currencySymbol + cartTotalPrice}</span>
                       </h4>
                       <Link to={process.env.PUBLIC_URL + '/checkout'}>{t('cart.checkout')}</Link>
                     </div>

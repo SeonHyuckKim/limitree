@@ -2,7 +2,6 @@ import React, { Fragment } from "react";
 import { Link } from "react-router-dom";
 import SEO from "../../components/seo";
 import LayoutThree from "../../layouts/LayoutThree";
-import NewsletterTwo from "../../wrappers/newsletter/NewsletterTwo";
 
 const HomeGridBanner = () => {
   const bg = (path) => ({
@@ -187,7 +186,7 @@ const HomeGridBanner = () => {
         </div>
 
         {/* newsletter */}
-        <NewsletterTwo spaceBottomClass="pb-100" />
+        
       </LayoutThree>
     </Fragment>
   );

@@ -21,6 +21,7 @@ const ProductDescriptionTab = ({
     handleSubmitReview,
   } = useReview(product);
   const { loginUser } = useUserContext();
+  console.log("제품 확인",product);
 
   return (
     <div className={clsx("description-review-area", spaceBottomClass)}>
@@ -50,7 +51,7 @@ const ProductDescriptionTab = ({
                     <img
                       src={
                         process.env.PUBLIC_URL +
-                        (product?.additionalInfoImage ||
+                        (product?.image[1] ||
                           "/assets/img/product/fashion/1.jpg")
                       }
                       alt="Additional Information"

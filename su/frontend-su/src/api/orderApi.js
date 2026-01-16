@@ -130,12 +130,8 @@ export const orderCancel = async (orderId) => {
 };
 
 // ========================================
-// 모든 주문 삭제 API (백엔드 미구현)
+// 모든 주문 삭제 API 
 // ========================================
 export const orderDeleteAll = async () => {
-  return {
-    status: 2,
-    msg: "백엔드에 전체 삭제 API가 없습니다. (DELETE /orders 등 추가 필요)",
-    data: null,
-  };
+  return await request(`/admin/orders`, { method: "DELETE" });
 };

@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.itwill.order.OrderService;
 import com.itwill.order.dto.OrderDto;
+import com.itwill.user.entity.User;
 
 import io.swagger.v3.oas.annotations.Operation;
 
@@ -173,4 +174,34 @@ public class OrderRestController {
                 .header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
                 .body(resultMap);
     }
+
+    @Operation(summary = "관리자 - 전체 주문 삭제")
+    @DeleteMapping("/admin/orders")
+    public ResponseEntity<Map<String, Object>> admin_order_delete_all() {
+
+        Map<String, Object> resultMap = new HashMap<>();
+        int status = 1;
+        String msg = "성공";
+        int deletedCount = 0;
+
+        try {
+            deletedCount = orderService.deleteAllOrders(); // ✅ 서비스 메서드
+            status = 1;
+            msg = "전체 주문 삭제 성공";
+        } catch (Exception e) {
+            e.printStackTrace();
+            status = 2;
+            msg = "전체 주문 삭제 실패: " + e.getMessage();
+        }
+
+        resultMap.put("status", status);
+        resultMap.put("msg", msg);
+        resultMap.put("data", Map.of("deletedCount", deletedCount));
+
+        return ResponseEntity
+                .status(status == 1 ? HttpStatus.OK : HttpStatus.BAD_REQUEST)
+                .header(HttpHeaders.CONTENT_TYPE, "application/json;charset=UTF-8")
+                .body(resultMap);
+    }
+
 }

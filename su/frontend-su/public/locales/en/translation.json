@@ -25,6 +25,12 @@
     "wardrobe": "Wardrobe",
     "drawer": "Drawer"
   },
+  "menu":{
+    "myaccount":"my account",
+    "Logout":"Logout",
+    "Login":"Login",
+    "Register":"Register"
+  },
   "category": {
     "error": "Failed to load categories.",
     "all": "All Products",

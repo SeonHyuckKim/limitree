@@ -63,13 +63,14 @@ public class CustomSecurityConfig {
       .requestMatchers("/user/login").permitAll()
       .requestMatchers(HttpMethod.POST, "/user").permitAll()
       .requestMatchers("/api/member/**").permitAll()
-
+      .requestMatchers("/user/logout").permitAll()
+      
       // 3) 공개 조회 API (GET만)
       .requestMatchers(HttpMethod.GET, "/product/list").permitAll()
       .requestMatchers(HttpMethod.GET, "/product/**").permitAll()
       .requestMatchers(HttpMethod.GET, "/api/categories", "/api/categories/**").permitAll()
       .requestMatchers(HttpMethod.GET, "/reviews/**").permitAll()
-
+      
       // 4) error
       .requestMatchers("/error").permitAll()
 
