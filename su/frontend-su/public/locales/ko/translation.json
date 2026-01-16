@@ -156,7 +156,8 @@
     "success_message": "주문 내역",
     "continue_shopping": "쇼핑 계속하기",
     "complete_title": "주문 완료",
-    "complete_description": "주문"
+    "complete_description": "주문",
+    "go_to_orders":"주문 내역"
   },
   "cart": {
     "title": "장바구니",

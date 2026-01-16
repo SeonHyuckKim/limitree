@@ -13,6 +13,15 @@ import cogoToast from "cogo-toast";
 const MyAccount = () => {
   const { pathname } = useLocation();
   const { t } = useTranslation();
+  const STORAGE_KEY = "lastOrder";
+
+const safeJsonParse = (value) => {
+  try {
+    return JSON.parse(value);
+  } catch (e) {
+    return null;
+  }
+};
 
   // ========================================
   // Context에서 주문 목록 가져오기
@@ -21,7 +30,18 @@ const MyAccount = () => {
   const { loginUser,loading, userModifyAtion } = useUserContext();
   const [password, setPassword] = useState("");
   const [password2, setPassword2] = useState("");
+  // ✅ orders가 늦게 들어오는 경우를 대비해서 lastOrder로 fallback
+const ordersToShow = (() => {
+  if (Array.isArray(orders) && orders.length > 0) return orders;
 
+  const saved = sessionStorage.getItem(STORAGE_KEY);
+  const parsed = saved ? safeJsonParse(saved) : null;
+
+  // lastOrder가 "단일 주문 객체"라면 배열로 감싸서 표시
+  if (parsed && typeof parsed === "object") return [parsed];
+
+  return [];
+})();
   const handleModifyAction = async (e)=>{
     e.preventDefault();
     const success =await userModifyAtion({
