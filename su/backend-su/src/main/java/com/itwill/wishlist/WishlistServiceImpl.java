@@ -35,7 +35,7 @@ public class WishlistServiceImpl implements WishlistService{
         wishlistDto.setWishlistId(null); // 신규 생성이므로 ID를 null로 설정
         Wishlist wishlistEntity = Wishlist.toEntity(wishlistDto);
 
-        System.out.println("!!!!!!!!!!!!!!!!!!!!!!!!!wishlistEntity.getWishlistId    :::: " + wishlistEntity.getWishlistId());
+        System.out.println("!!!!!!!!!!!!!!!!!!!!!!!!!wishlistDto.getWishlistId    :::: " + wishlistDto.getWishlistId() + " :: " + wishlistDto.getProduct());
         Wishlist saved = wishlistRepository.save(wishlistEntity);
         return saved.getWishlistId();
    
