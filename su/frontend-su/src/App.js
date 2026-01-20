@@ -4,7 +4,6 @@ import ScrollToTop from './helpers/scroll-top';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 import wishlistData from './data/wishlist.json';
-import compareData from './data/compare.json';
 import ordersData from './data/orders.json';
 
 import './i18n';
