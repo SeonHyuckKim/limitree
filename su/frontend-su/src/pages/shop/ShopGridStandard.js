@@ -11,113 +11,72 @@ import ShopProducts from "../../wrappers/product/ShopProducts";
 import { ShopGlobalCommonContext } from "../../App";
 
 const ShopGridStandard = () => {
-  /* ===========================
-     레이아웃 / 정렬 상태
-  =========================== */
   const [layout, setLayout] = useState("grid three-column");
   const [sortType, setSortType] = useState("");
   const [sortValue, setSortValue] = useState("");
   const [filterSortType, setFilterSortType] = useState("");
   const [filterSortValue, setFilterSortValue] = useState("");
-
-  /* ===========================
-     페이지네이션 상태
-  =========================== */
   const [offset, setOffset] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [currentData, setCurrentData] = useState([]);
   const [sortedProducts, setSortedProducts] = useState([]);
-
-  /* ===========================
-     🔥 전역 Context
-     products         : 전체 상품
-     selectedCategory : 선택된 카테고리
-  =========================== */
-  const { products, selectedCategory } =
-    useContext(ShopGlobalCommonContext);
+  const { products } = useContext(ShopGlobalCommonContext);
 
   const pageLimit = 15;
-  const { pathname } = useLocation();
+  let { pathname, search } = useLocation(); // ✅ (추가) search(querystring) 사용
 
-  /* ===========================
-     레이아웃 변경
-  =========================== */
   const getLayout = (layout) => {
     setLayout(layout);
   };
 
-  /* ===========================
-     정렬 (가격, 이름 등)
-  =========================== */
-  const getSortParams = (type, value) => {
-    setSortType(type);
-    setSortValue(value);
+  const getSortParams = (sortType, sortValue) => {
+    setSortType(sortType);
+    setSortValue(sortValue);
   };
 
-  /* ===========================
-     Topbar 필터 정렬
-  =========================== */
-  const getFilterSortParams = (type, value) => {
-    setFilterSortType(type);
-    setFilterSortValue(value);
+  const getFilterSortParams = (sortType, sortValue) => {
+    setFilterSortType(sortType);
+    setFilterSortValue(sortValue);
   };
 
-  /* ===========================
-     🔥 핵심 로직
-     - 정렬
-     - 카테고리 필터
-     - 페이지네이션
-  =========================== */
+  // ==========================================
+  // ✅ (추가) URL Query로 들어온 카테고리를 자동 적용
+  // - 예) /shop-grid-standard?cat=침대
+  // - 예) /shop-grid-standard?category=침대
+  //
+  // ⚠️ sortValue는 getSortedProducts가 제품에서 비교하는
+  //    "카테고리 문자열"과 동일해야 필터가 걸림
+  // ==========================================
   useEffect(() => {
-    if (!products || products.length === 0) {
-      setCurrentData([]);
-      return;
+    const params = new URLSearchParams(search);
+
+    // cat 또는 category 둘 중 하나로 받을 수 있게 처리
+    const catFromQuery = params.get("cat") || params.get("category") || "";
+
+    // query에 카테고리가 있으면 자동으로 필터 적용
+    if (catFromQuery) {
+      // ✅ 여기 sortType은 네 getSortedProducts 구현에서
+      //    카테고리 필터로 쓰는 키에 맞춰야 함.
+      //    (기존 ShopCategories에서 getSortParams("category", category) 쓰는 걸 기준으로 "category" 유지)
+      getSortParams("category", catFromQuery);
+
+      // ✅ 카테고리 바뀌면 페이지/오프셋도 초기화 (UX)
+      setCurrentPage(1);
+      setOffset(0);
     }
+  }, [search]); // ✅ URL query가 바뀌면 다시 적용
 
-    // 1️⃣ 기본 정렬
-    let result = getSortedProducts(products, sortType, sortValue);
-
-    // 2️⃣ ✅ 카테고리 필터 (모든 구조 대응)
-    if (selectedCategory) {
-      result = result.filter((product) => {
-        // case 1: category가 배열 (Flone 기본)
-        if (Array.isArray(product.category)) {
-          return product.category.includes(selectedCategory);
-        }
-
-        // case 2: categoryId 단일 값
-        if (product.categoryId !== undefined) {
-          return product.categoryId === selectedCategory;
-        }
-
-        // case 3: category 객체
-        if (product.category?.id !== undefined) {
-          return product.category.id === selectedCategory;
-        }
-
-        return false;
-      });
-    }
-
-    // 3️⃣ 추가 필터 정렬
-    result = getSortedProducts(
-      result,
+  useEffect(() => {
+    let sortedProducts = getSortedProducts(products, sortType, sortValue);
+    const filterSortedProducts = getSortedProducts(
+      sortedProducts,
       filterSortType,
-      filterSortValue
+      filterSortValue,
     );
-
-    // 4️⃣ 상태 반영
-    setSortedProducts(result);
-    setCurrentData(result.slice(offset, offset + pageLimit));
-  }, [
-    products,
-    sortType,
-    sortValue,
-    filterSortType,
-    filterSortValue,
-    selectedCategory,
-    offset,
-  ]);
+    sortedProducts = filterSortedProducts;
+    setSortedProducts(sortedProducts);
+    setCurrentData(sortedProducts.slice(offset, offset + pageLimit));
+  }, [offset, products, sortType, sortValue, filterSortType, filterSortValue]);
 
   return (
     <Fragment>
@@ -138,35 +97,29 @@ const ShopGridStandard = () => {
         <div className="shop-area pt-95 pb-100">
           <div className="container">
             <div className="row">
-              {/* ===========================
-                  왼쪽 사이드바
-              =========================== */}
               <div className="col-lg-3 order-2 order-lg-1">
+                {/* shop sidebar */}
                 <ShopSidebar
                   products={products}
                   getSortParams={getSortParams}
                   sideSpaceClass="mr-30"
+                  // ✅ (추가) 현재 선택된 카테고리 값을 사이드바로 전달
+                  selectedCategory={sortType === "category" ? sortValue : ""}
                 />
               </div>
-
-              {/* ===========================
-                  상품 영역
-              =========================== */}
               <div className="col-lg-9 order-1 order-lg-2">
+                {/* shop topbar default */}
                 <ShopTopbar
                   getLayout={getLayout}
                   getFilterSortParams={getFilterSortParams}
                   productCount={products.length}
-                  sortedProductCount={sortedProducts.length}
+                  sortedProductCount={currentData.length}
                 />
 
-                {/* 상품 리스트 */}
-                <ShopProducts
-                  layout={layout}
-                  products={currentData}
-                />
+                {/* shop page content default */}
+                <ShopProducts layout={layout} products={currentData} />
 
-                {/* 페이지네이션 */}
+                {/* shop product pagination */}
                 <div className="pro-pagination-style text-center mt-30">
                   <Paginator
                     totalRecords={sortedProducts.length}

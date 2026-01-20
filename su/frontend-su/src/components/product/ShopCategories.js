@@ -1,15 +1,14 @@
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import { setActiveSort } from "../../helpers/product";
-import { useContext } from "react";
-import { ShopGlobalCommonContext } from "../../App";
 
-const ShopCategories = ({ categories, getSortParams }) => {
-  const { t } = useTranslation();
-  const { selectedCategory, setSelectedCategory } =
-    useContext(ShopGlobalCommonContext);
+const ShopCategories = ({ categories, getSortParams, selectedCategory }) => {
+  const { t, i18n } = useTranslation();
 
-  const labelOf = (categoryKey) => categoryKey;
+  const labelOf = (categoryValue) => {
+    if (i18n.language?.startsWith("ko")) return categoryValue;
+    return t(categoryValue, { defaultValue: categoryValue });
+  };
 
   return (
     <div className="sidebar-widget">
@@ -17,13 +16,11 @@ const ShopCategories = ({ categories, getSortParams }) => {
       <div className="sidebar-widget-list mt-30">
         {categories && categories.length > 0 ? (
           <ul>
-            {/* 전체 */}
             <li>
               <div className="sidebar-widget-list-left">
                 <button
-                  className={!selectedCategory ? "active" : ""}
+                  className={!selectedCategory ? "active" : ""} // ✅ (추가) 전체면 active
                   onClick={(e) => {
-                    setSelectedCategory(null);      // ✅ 추가
                     getSortParams("category", "");
                     setActiveSort(e);
                   }}
@@ -33,16 +30,12 @@ const ShopCategories = ({ categories, getSortParams }) => {
               </div>
             </li>
 
-            {/* 카테고리 */}
             {categories.map((category, key) => (
               <li key={key}>
                 <div className="sidebar-widget-list-left">
                   <button
-                    className={
-                      selectedCategory === category ? "active" : ""
-                    }
+                    className={selectedCategory === category ? "active" : ""} // ✅ (추가) 선택된 버튼 active
                     onClick={(e) => {
-                      setSelectedCategory(category); // ✅ 추가
                       getSortParams("category", category);
                       setActiveSort(e);
                     }}
@@ -64,6 +57,7 @@ const ShopCategories = ({ categories, getSortParams }) => {
 ShopCategories.propTypes = {
   categories: PropTypes.array,
   getSortParams: PropTypes.func,
+  selectedCategory: PropTypes.string // ✅ (추가)
 };
 
 export default ShopCategories;
