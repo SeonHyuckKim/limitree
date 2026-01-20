@@ -60,7 +60,7 @@ const App = () => {
     currencyRate: 1,
     decimal: 0,
   });
-
+  const [selectedCategory, setSelectedCategory] = useState(null);
   const { cartItems, addToCart, decreaseCart, deleteFromCart, deleteAllFromCart } = useCart([]);
   const { wishlistItems, addToWishlist, deleteFromWishlist, deleteAllFromWishlist } =
     useWishlist(wishlistData);
@@ -68,7 +68,6 @@ const App = () => {
     useCompare([]);
   const { orders, setOrders, addOrder, deleteOrder, deleteAllOrders } = useOrders(ordersData);
   const { products,setProducts } = useProducts([]);
-
   // 토큰 자동 갱신 설정 (30초마다 체크)
   useEffect(() => {
     // 초기 토큰 체크
@@ -91,6 +90,8 @@ const App = () => {
         wishlistItems,
         compareItems,
         orders,
+    selectedCategory,
+    setSelectedCategory,        
         addToCartHandler: addToCart,
         decreaseCartHandler: decreaseCart,
         deleteFromCartHandler: deleteFromCart,
