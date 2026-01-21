@@ -5,12 +5,17 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.itwill.user.entity.User;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.SequenceGenerator;
@@ -29,7 +34,7 @@ import lombok.ToString;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-@ToString(exclude = {"orderItems"})
+@ToString(exclude = { "orderItems" })
 public class Order {
 
     @Id
@@ -65,10 +70,16 @@ public class Order {
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderItem> orderItems = new ArrayList<>();
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "userid", nullable = false)
+    private User user;
+
     @PrePersist
     public void prePersist() {
-        if (this.orderDate == null) this.orderDate = LocalDateTime.now();
-        if (this.orderStatus == null) this.orderStatus = "PENDING";
+        if (this.orderDate == null)
+            this.orderDate = LocalDateTime.now();
+        if (this.orderStatus == null)
+            this.orderStatus = "PENDING";
     }
 
     public void addOrderItem(OrderItem orderItem) {
