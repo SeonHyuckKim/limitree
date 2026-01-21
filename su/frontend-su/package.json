@@ -10,6 +10,7 @@
     "clsx": "^1.2.1",
     "cogo-toast": "https://github.com/hasanm95/cogo-toast",
     "google-map-react": "^2.2.0",
+    "i": "^0.3.7",
     "i18next": "^22.0.4",
     "i18next-browser-languagedetector": "^7.0.0",
     "i18next-http-backend": "^2.0.1",
