@@ -135,3 +135,7 @@ export const orderCancel = async (orderId) => {
 export const orderDeleteAll = async () => {
   return await request(`/admin/orders`, { method: "DELETE" });
 };
+
+export const orderMyList = async () => {
+  return await request("/orders/my", { method: "GET" });
+};

@@ -4,6 +4,85 @@ import cogoToast from "cogo-toast";
 import * as orderApi from "../api/orderApi";
 import * as responseStatusCode from "../api/ResponseStatusCode"; // ✅ 만료코드 쓰면
 
+
+// ✅ (추가) 내 주문 전용 훅
+export const useMyOrders = (userId, initialOrders = []) => {
+  const [orders, setOrders] = useState(
+    Array.isArray(initialOrders) ? initialOrders : []
+  );
+
+  useEffect(() => {
+    if (!userId) {
+      setOrders([]);
+      return;
+    }
+
+    const fetchMyOrders = async () => {
+      try {
+        const res = await orderApi.orderMyList(); // ✅ 내 주문만
+        console.log("orderMyList res =", res);
+        // ✅ JWT 만료/토큰 에러 대응
+        if (
+          res?.status === responseStatusCode.ERROR_EXPIRED_TOKEN ||
+          res?.status === responseStatusCode.ERROR_ACCESS_TOKEN
+        ) {
+          setOrders([]);
+          cogoToast.warn(res?.message || "로그인이 만료되었습니다. 다시 로그인 해주세요.", {
+            position: "bottom-left",
+          });
+          return;
+        }
+
+        // ✅ 성공인데 data가 배열인지 확인
+        const list = Array.isArray(res?.data) ? res.data : [];
+        // 혹시 data 안에 content로 오는 경우도 방어
+        const list2 = Array.isArray(res?.data?.content) ? res.data.content : null;
+
+        setOrders(list2 ?? list);
+      } catch (error) {
+        console.error("내 주문 목록 불러오기 실패:", error);
+        setOrders([]);
+      }
+    };
+
+    fetchMyOrders();
+  }, [userId]);
+
+  // (선택) 너가 쓰던 lastBillingInfo 유지하고 싶으면 같이 제공
+  const lastBillingInfo = useMemo(() => {
+    if (!Array.isArray(orders) || orders.length === 0) return null;
+
+    const sorted = [...orders].sort((a, b) => {
+      const at = new Date(a.createdAt || a.orderDate || 0).getTime();
+      const bt = new Date(b.createdAt || b.orderDate || 0).getTime();
+      if (bt !== at) return bt - at;
+      return Number(b.orderId || 0) - Number(a.orderId || 0);
+    });
+
+    const last = sorted[0];
+    if (!last) return null;
+
+    if (last.billingInfo) return last.billingInfo;
+
+    return {
+      firstName: last.customerName ?? "",
+      lastName: "",
+      companyName: "",
+      country: "",
+      streetAddress: last.shippingAddress ?? "",
+      addressLine2: "",
+      city: "",
+      state: "",
+      zip: last.postalCode ?? "",
+      phone: last.phoneNumber ?? "",
+      email: "",
+      orderNotes: last.orderMemo ?? "",
+    };
+  }, [orders]);
+
+  return { orders, setOrders, lastBillingInfo };
+};
+
 export const useOrders = (userId, initialOrders = []) => {
   const [orders, setOrders] = useState(Array.isArray(initialOrders) ? initialOrders : []);
 
@@ -137,7 +216,7 @@ export const useOrders = (userId, initialOrders = []) => {
 
   const deleteAllOrders = async () => {
     try {
-      const res = await orderApi.orderDeleteAll(userId);
+      const res = await orderApi.orderDeleteAll();
       if (res?.status === 1) {
         setOrders([]);
         cogoToast.info("모든 주문이 삭제되었습니다", { position: "bottom-left" });
