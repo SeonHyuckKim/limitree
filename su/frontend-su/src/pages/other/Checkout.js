@@ -345,7 +345,7 @@ const Checkout = () => {
                       </div>
                     </div>
 
-                    <div className="payment-method">
+                    <div className="payment-method" >
                       <div className="place-order mt-25">
                         <button className="btn-hover" type="button" onClick={placeOrderHandler}>
                           {t("checkout.place_order")}

@@ -216,7 +216,7 @@ const OrderComplete = () => {
         <div className="checkout-area pt-90 pb-100">
           <div className="container">
             <div className="checkout-wrapper">
-              <div className="checkout-success text-center">
+              <div className="checkout-success text-center" >
                 <div className="checkout-success-content">
                   <h2>{t("order.thank_you")}</h2>
                   <p>{t("order.success_message")}</p>
