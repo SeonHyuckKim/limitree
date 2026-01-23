@@ -1,7 +1,9 @@
-import { useEffect, useState, useCallback } from "react";
-import * as userApi from "../api/userApi";
-import * as responseStatusCode from "../api/ResponseStatusCode";
-import cogoToast from "cogo-toast";
+import { useEffect, useState } from 'react';
+import * as userApi from '../api/userApi';
+import cogoToast from 'cogo-toast';
+import * as responseStatusCode from '../api/ResponseStatusCode';
+import { getCookie, setCookie, removeCookie } from '../util/cookieUtil';
+
 
 export const useUser = () => {
   const [loginUser, setLoginUser] = useState(null);
@@ -9,31 +11,24 @@ export const useUser = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  /**
-   * 로그인 상태 체크 (페이지 새로고침 시)
-   */
-  const loginCheck = useCallback(async () => {
-    try {
-      setLoading(true);
-      const res = await userApi.userLoginCheck();
-
-      if (res.status === responseStatusCode.LOGIN_CHECK_SUCCESS_USER) {
+  // ✅ 새로고침 시 쿠키로 로그인 상태 복구
+  useEffect(() => {
+    const memberStr = getCookie('member');
+    if (memberStr) {
+      try {
+        const member = JSON.parse(memberStr);
+        setLoginUser(member);
         setIsLogin(true);
-        setLoginUser(res.data);
-        console.log("asdasdasdasd",res.data.userId);
-      } else {
-        setIsLogin(false);
-        setLoginUser(null);
+      } catch (e) {
+        removeCookie('member');
       }
-    } catch (err) {
-      setError(err);
-      setIsLogin(false);
-      setLoginUser(null);
-    } finally {
-      setLoading(false);
     }
+    setLoading(false);
   }, []);
-
+  const applyLogin = (memberData) => {
+  setLoginUser(memberData);
+  setIsLogin(true);
+};
   /**
    * 로그인
    */
@@ -43,115 +38,108 @@ export const useUser = () => {
       const res = await userApi.userLoginAction({ userId, password });
 
       if (res.status === responseStatusCode.LOGIN_SUCCESS) {
+        // ✅ 토큰(member) 쿠키 저장 (다음 요청들이 Authorization 붙일 수 있게)
+        setCookie('member', JSON.stringify(res.data), 1);
+
+        // ✅ accessToken을 localStorage에도 저장 (추가!)
+      if (res.data?.accessToken) {
+        localStorage.setItem('accessToken', res.data.accessToken);
+      }
+
         setIsLogin(true);
         setLoginUser(res.data);
-        cogoToast.success("로그인 성공");
+        cogoToast.success('로그인 성공');
         return true;
       } else {
-        cogoToast.warn(res.message || "로그인 실패");
+        cogoToast.warn(res.message || '로그인 실패');
         return false;
       }
     } catch (err) {
       setError(err);
-      cogoToast.error("로그인 중 오류 발생");
+      cogoToast.error('로그인 중 오류 발생');
       return false;
     } finally {
       setLoading(false);
     }
   };
-  const userModifyAtion= async({ userId,password ,password2})=>{
-     if(password ===""){
-        cogoToast.error("비번을 입력하십시요.");
-        return;
-      }
-      if(password2 ===""){
-        cogoToast.error("비번확인을 입력하십시요.");
-        return;
-      }
-      if(password !==password2){
-        cogoToast.error("비밀번호와 비밀번호 확인은 일치하여야합니다.");
-        return;
-      }
-      const requestBody = {
-        userId,
-        password
-      };
-      try{
+
+  const userModifyAtion = async ({ userId, password, password2 }) => {
+    if (password === '') return cogoToast.error('비번을 입력하십시요.');
+    if (password2 === '') return cogoToast.error('비번확인을 입력하십시요.');
+    if (password !== password2) return cogoToast.error('비밀번호와 비밀번호 확인은 일치하여야합니다.');
+
+    const requestBody = { userId, password };
+    const res = await userApi.userModifyAction(requestBody);
+
+    if (res.status === 401 || res.status === 403) {
+      removeCookie('member');
+      setIsLogin(false);
+      setLoginUser(null);
+      cogoToast.info('로그인이 만료되었습니다. 다시 로그인 해주세요.');
+      return false;
+    }
+
+    try {
       setLoading(true);
-      const responseJsonObject = await userApi.userModifyAction(requestBody);
-      console.log(responseJsonObject)
-      if (responseJsonObject.status === responseStatusCode.UPDATE_USER) {
+      const res = await userApi.userModifyAction(requestBody);
+
+      if (res.status === responseStatusCode.UPDATE_USER) {
+        // (선택) 서버가 갱신된 member를 준다면 쿠키도 갱신
+        if (res.data?.accessToken) {
+          setCookie('member', JSON.stringify(res.data), 1);
+        }
         setIsLogin(true);
-        setLoginUser(responseJsonObject.data);
-        cogoToast.success("비밀번호 변경 성공");
+        setLoginUser(res.data);
+        cogoToast.success('비밀번호 변경 성공');
         return true;
       } else {
-        cogoToast.warn(responseJsonObject.message || "비밀번호 변경 실패");
+        cogoToast.warn(res.message || '비밀번호 변경 실패');
         return false;
       }
+    } catch (err) {
+      setError(err);
+      // ✅ 토큰 만료/권한 문제면 로그아웃 처리
+      if (err?.status === 401 || err?.status === 403) {
+        removeCookie('member');
+        setIsLogin(false);
+        setLoginUser(null);
       }
-      catch(err){
-        setError(err);
-        cogoToast.error("비밀번호 변경 중 오류 발생");
-        return false;
-      }finally {
+      cogoToast.error('비밀번호 변경 중 오류 발생');
+      return false;
+    } finally {
       setLoading(false);
-      }
+    }
   };
 
-  const userWriteAtion= async({userId, password ,password2,name,email})=>{
-      if(userId ===""){
-        cogoToast.error("아이디를 입력하십시요.");
-        return;
-      }
-      if(password ===""){
-        cogoToast.error("비번을 입력하십시요.");
-        return;
-      }
-      if(password2 ===""){
-        cogoToast.error("비번확인을 입력하십시요.");
-        return;
-      }
-      if(name ===""){
-        cogoToast.error("이름을 입력하십시요.");
-        return;
-      }
-      if(email ===""){
-        cogoToast.error("메일을 입력하십시요.");
-        return;
-      }
-      if(password !==password2){
-        cogoToast.error("비밀번호와 비밀번호 확인은 일치하여야합니다.");
-        return;
-      }
-      const requestBody = {
-      userId,
-      password,
-      name,
-      email,
-      };
-      try{
+  const userWriteAtion = async ({ userId, password, password2, name, email }) => {
+    if (userId === '') return cogoToast.error('아이디를 입력하십시요.');
+    if (password === '') return cogoToast.error('비번을 입력하십시요.');
+    if (password2 === '') return cogoToast.error('비번확인을 입력하십시요.');
+    if (name === '') return cogoToast.error('이름을 입력하십시요.');
+    if (email === '') return cogoToast.error('메일을 입력하십시요.');
+    if (password !== password2) return cogoToast.error('비밀번호와 비밀번호 확인은 일치하여야합니다.');
+
+    const requestBody = { userId, password, name, email };
+
+    try {
       setLoading(true);
-      const responseJsonObject = await userApi.userWriteAction(requestBody);
-      console.log(responseJsonObject)
-      if (responseJsonObject.status === responseStatusCode.CREATED_USER) {
-        setIsLogin(true);
-        setLoginUser(responseJsonObject.data);
-        cogoToast.success("회원가입 성공");
+      const res = await userApi.userWriteAction(requestBody);
+
+      if (res.status === responseStatusCode.CREATED_USER) {
+        cogoToast.success('회원가입 성공');
         return true;
       } else {
-        cogoToast.warn(responseJsonObject.message || "회원가입 실패");
+        cogoToast.warn(res.message || '회원가입 실패');
         return false;
       }
-      }
-      catch(err){
-        setError(err);
-        cogoToast.error("회원가입 중 오류 발생");
-        return false;
-      }finally {
+    } catch (err) {
+      setError(err);
+      cogoToast.error('회원가입 중 오류 발생');
+      return false;
+    } finally {
       setLoading(false);
-      }
-      };
+    }
+  };
 
   /**
    * 로그아웃
@@ -159,27 +147,20 @@ export const useUser = () => {
   const logout = async () => {
     try {
       setLoading(true);
-      const res = await userApi.userLogoutAction();
-
-      if (res.status === responseStatusCode.LOGOUT_USER) {
-        setIsLogin(false);
-        setLoginUser(null);
-        cogoToast.info("로그아웃 되었습니다");
-      }
-    } catch (err) {
-      setError(err);
-      cogoToast.error("로그아웃 실패");
+      await userApi.userLogoutAction(); // 서버 실패해도 상관없게 처리해도 됨
+    } catch (e) {
+      // ignore
     } finally {
+      // ✅ 프론트에서 쿠키 삭제가 로그아웃 핵심
+      removeCookie('member');
+       // ✅ localStorage에서도 accessToken 삭제 (추가!)
+    localStorage.removeItem('accessToken');
+      setIsLogin(false);
+      setLoginUser(null);
       setLoading(false);
+      cogoToast.info('로그아웃 되었습니다');
     }
   };
-
-  /**
-   * 최초 마운트 시 로그인 체크
-   */
-  useEffect(() => {
-    loginCheck();
-  }, [loginCheck]);
 
   return {
     isLogin,
@@ -188,8 +169,8 @@ export const useUser = () => {
     error,
     login,
     logout,
-    loginCheck,
     userWriteAtion,
-    userModifyAtion
+    userModifyAtion,
+    applyLogin,
   };
 };

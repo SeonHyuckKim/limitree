@@ -22,15 +22,14 @@ const ProductDescriptionInfo = ({
     addToCompareHandler,
   } = useContext(ShopGlobalCommonContext);
 
-  const [selectedProductColor, setSelectedProductColor] = useState(
-    product.variation ? product.variation[0].color : ''
-  );
-  const [selectedProductSize, setSelectedProductSize] = useState(
-    product.variation ? product.variation[0].size[0].name : ''
-  );
-  const [productStock, setProductStock] = useState(
-    product.variation ? product.variation[0].size[0].stock : product.stock
-  );
+const hasVariation = Array.isArray(product?.variation) && product.variation.length > 0;
+const firstVar = hasVariation ? product.variation[0] : null;
+const hasSize = Array.isArray(firstVar?.size) && firstVar.size.length > 0;
+const firstSize = hasSize ? firstVar.size[0] : null;
+
+const [selectedProductColor, setSelectedProductColor] = useState(firstVar?.color ?? ''); // ?? ->만약 설정값 없을시 자동 기본값 설정해줌으로써 오류 발생 x 
+const [selectedProductSize, setSelectedProductSize] = useState(firstSize?.name ?? '');
+const [productStock, setProductStock] = useState(firstSize?.stock ?? product?.stock ?? 0);
   const [quantityCount, setQuantityCount] = useState(1);
 
   // 3️⃣ 현재 제품의 장바구니 수량 계산

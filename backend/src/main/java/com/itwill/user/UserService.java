@@ -3,28 +3,32 @@ package com.itwill.user;
 import java.util.List;
 
 import com.itwill.user.dto.UserDto;
-
 import com.itwill.user.exception.ExistedUserException;
 
-public interface UserService {
+import jakarta.transaction.Transactional;
 
+@Transactional
+public interface UserService {
+	/*
+	 * Kakao
+	 */
+	UserDto getKakaoMember(String accessToken);
+	UserDto getKakaoMemberByCode(String code);
+	
 	/*
 	 * 회원가입
 	 */
 	int create(UserDto userDto) throws ExistedUserException, Exception;
 
 	/*
-	 * 회원로그인
-	 * 0:아이디존재안함
-	 * 1:패쓰워드 불일치
-	 * 2:로그인성공(세션)
+	 * 회원상세보기
 	 */
-	int login(String userId, String password) throws Exception;
+	UserDto findUser(String userId) throws Exception;
 
 	/*
 	 * 회원상세보기
 	 */
-	UserDto findUser(String userId) throws Exception;
+	UserDto findUserByEmail(String email) throws Exception;
 
 	/*
 	 * 회원수정
@@ -37,9 +41,14 @@ public interface UserService {
 	int remove(String userId) throws Exception;
 
 	/*
+	 * 회원리스트
+	 */
+	List<UserDto> findUserList() throws Exception;
+
+	/*
 	 * 아이디중복체크
 	 */
 	boolean isDuplicateId(String userId) throws Exception;
 
-	List<UserDto> findUserList() throws Exception;
+
 }

@@ -12,22 +12,23 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
   if (loading) return null;
   if (error) return <div>카테고리를 불러올 수 없습니다.</div>;
 
-  const toShopByCat = (catName) =>
-    process.env.PUBLIC_URL +"/shop-grid-standard";
+const toShopByCat = (nameKey) =>
+  process.env.PUBLIC_URL +
+  `/shop-grid-standard?cat=${encodeURIComponent(t(nameKey))}`;
 
   return (
     <div
       className={clsx(
         sidebarMenu
           ? "sidebar-menu"
-          : `main-menu ${menuWhiteClass ? menuWhiteClass : ""}`
+          : `main-menu ${menuWhiteClass ? menuWhiteClass : ""}`,
       )}
     >
       <nav>
         <ul>
           {categoryTree?.map((menu) => (
             <li key={menu.categoryId}>
-              <Link to={toShopByCat(t(menu.nameKey))}>
+              <Link to={toShopByCat(menu.nameKey)}>
                 {t(menu.nameKey)}
                 {menu.children?.length > 0 &&
                   (sidebarMenu ? (
@@ -45,7 +46,7 @@ const NavMenu = ({ menuWhiteClass, sidebarMenu }) => {
                     <ul>
                       {menu.children.map((child) => (
                         <li key={child.categoryId}>
-                          <Link to={toShopByCat(t(child.nameKey))}>
+                          <Link to={toShopByCat(child.nameKey)}>
                             {t(child.nameKey)}
                           </Link>
                         </li>

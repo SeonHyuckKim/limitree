@@ -1,8 +1,81 @@
-import { userListAction, userView,  adminUserDeleteAction } from "./userApi";
+// userApi.js
+import { getCookie } from "../util/cookieUtil";
+import * as ResponseStatusCode from "./ResponseStatusCode";
+import * as ResponseMessage from "../api/ResponseMessage";
 
+export const BACKEND_SERVER = "http://localhost:8080";
+
+function getAuthOrError() {
+  const memberStr = getCookie("member");
+  const member = memberStr ? JSON.parse(memberStr) : null;
+
+  if (!member?.accessToken) {
+    return {
+      ok: false,
+      error: {
+        data: {},
+        status: ResponseStatusCode.ERROR_NOT_FOUND_ACCESS_TOKEN,
+        message: ResponseMessage.ERROR_NOT_FOUND_ACCESS_TOKEN,
+      },
+    };
+  }
+  return { ok: true, accessToken: member.accessToken };
+}
+
+/** ✅ 어드민: 회원 목록 */
+export const userListAction = async () => {
+  const auth = getAuthOrError();
+  if (!auth.ok) return auth.error;
+
+  const res = await fetch(`${BACKEND_SERVER}/user`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${auth.accessToken}`,
+    },
+  });
+  return await res.json();
+};
+
+/** ✅ 어드민: 회원 1명 상세 */
+export const adminUserViewAction = async (userId) => {
+  const auth = getAuthOrError();
+  if (!auth.ok) return auth.error;
+
+  const res = await fetch(`${BACKEND_SERVER}/admin/users/${encodeURIComponent(userId)}`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${auth.accessToken}`,
+      "Content-type": "application/json",
+    },
+  });
+  return await res.json();
+};
+
+/** ✅ 어드민: 회원 삭제 */
+export const adminUserDeleteAction = async (userId) => {
+  const auth = getAuthOrError();
+  if (!auth.ok) return auth.error;
+
+  const res = await fetch(`${BACKEND_SERVER}/user/${encodeURIComponent(userId)}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${auth.accessToken}`,
+      "Content-type": "application/json",
+    },
+  });
+  return await res.json();
+};
+
+// =======================================================
+// ✅ 여기부터가 “페이지에서 import 하던 이름” 맞춰주는 래퍼들
+// =======================================================
+
+/**
+ * UserListPage가 import 하는 fetchUsers
+ * - 백엔드가 페이징을 안 하면, 프론트에서 필터 + slice로 페이징 흉내냄
+ */
 export async function fetchUsers({ page, size, keyword }) {
-  const res = await userListAction();
-  console.log("####",res);
+  const res = await userListAction(); // {status,message,data:[...]} 형태 기대
   const all = Array.isArray(res?.data) ? res.data : [];
 
   const k = (keyword || "").trim().toLowerCase();
@@ -21,11 +94,16 @@ export async function fetchUsers({ page, size, keyword }) {
   return {
     data: {
       content: content.map((u, idx) => ({
-        id: start + idx + 1, 
+        id: start + idx + 1,
         userId: u.userId,
         name: u.name,
         email: u.email,
-        role: u.role,
+        // u.role / u.roleNames / u.roles 어떤 형태로 오든 표시 가능
+        role: Array.isArray(u?.roleNames)
+          ? u.roleNames.join(", ")
+          : Array.isArray(u?.roles)
+          ? u.roles.join(", ")
+          : u?.role ?? "-",
       })),
       totalElements: filtered.length,
     },
@@ -33,24 +111,15 @@ export async function fetchUsers({ page, size, keyword }) {
 }
 
 /**
- * 2) 회원 상세(시도)
- * userView(userId) -> { status, message, data:{...} }
- * ⚠ 현재 백엔드 구조상 선택 유저 조회가 안 될 수 있음(세션 유저만 반환)
+ * UserDetailPage가 import 하는 fetchUserDetail
  */
 export async function fetchUserDetail(userId) {
-  const res = await userView(userId);
-  return res; // 그대로 넘김 (status/message/data 포함)
+  return await adminUserViewAction(userId);
 }
 
 /**
- * 3) 회원 삭제(시도)
- * userDeleteAction(userId) -> { status, message, data }
- * ⚠ 현재 백엔드 구조상 선택 유저 삭제가 아니라 세션 유저 삭제일 수 있어 위험
+ * UserDetailPage가 import 하는 deleteUser
  */
 export async function deleteUser(userId) {
-  const res = await adminUserDeleteAction(userId);
-  return res;
+  return await adminUserDeleteAction(userId);
 }
-
-
-

@@ -2,11 +2,13 @@ import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import clsx from "clsx";
 import MenuCart from "./sub-components/MenuCart";
+import { useTranslation } from "react-i18next";
 import { ShopGlobalCommonContext } from "../../App";
 import { useContext } from "react";
 import { useUserContext } from "../../context/UserContext"; //로그아웃 기능을 위한
 
 const IconGroup = ({ iconWhiteClass }) => {
+  const { t } = useTranslation();
   const { isLogin, logout } = useUserContext();//JH
   const handleClick = e => {
     e.currentTarget.nextSibling.classList.toggle("active");
@@ -53,28 +55,23 @@ const IconGroup = ({ iconWhiteClass }) => {
               <>
                 <li>
                   <Link to={process.env.PUBLIC_URL + "/my-account"}>
-                    my account
+                   {t("menu.myaccount")}
                   </Link>
                 </li>
                 <li>
                   <Link to={process.env.PUBLIC_URL + "/login-register"} onClick={handleLogout}>
-                     Logout
+                     {t("menu.Logout")}
                   </Link>
                 </li>
               </>
             ) : (
               <>
                 <li>
-                  <Link to={process.env.PUBLIC_URL + "/login-register"}>Login</Link>
+                  <Link to={process.env.PUBLIC_URL + "/login-register"}>{t("menu.Login")}</Link>
                 </li>
                 <li>
                   <Link to={process.env.PUBLIC_URL + "/login-register"}>
-                    Register
-                  </Link>
-                </li>
-                <li>
-                  <Link to={process.env.PUBLIC_URL + "/my-account"}>
-                    my account
+                   {t("menu.Register")}
                   </Link>
                 </li>
               </>

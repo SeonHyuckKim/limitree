@@ -1,36 +1,39 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { deleteUser, fetchUserDetail } from "../../../api/adminUserApi";
-import { userLoginCheck } from "../../../api/userApi";
+import { getMemberFromCookie, hasAdminRole } from "../../../util/auth";
 
 export default function UserDetailPage() {
   const { userId } = useParams();
   const navigate = useNavigate();
   const { state } = useLocation();
 
+  // state로 넘어오면 빠르게 표시
   const [loading, setLoading] = useState(!state);
   const [user, setUser] = useState(state ?? null);
   const [error, setError] = useState(null);
 
-  const [me, setMe] = useState(null);
-  const [deleting, setDeleting] = useState(false);
+  // ✅ me는 서버 호출하지 않고 쿠키(member)로만
+  const [me, setMe] = useState(() => getMemberFromCookie());
 
+  // ✅ 페이지 진입 시 쿠키 다시 한번 동기화(새로고침/로그인 직후 반영)
   useEffect(() => {
-    const run = async () => {
-      try {
-        const res = await userLoginCheck(); // {status,message,data}
-        if (res?.status === 2700 || res?.status === 2701) {
-          setMe(res?.data ?? null);
-        } else {
-          setMe(null);
-        }
-      } catch {
-        setMe(null);
-      }
-    };
-    run();
+    setMe(getMemberFromCookie());
   }, []);
 
+  const deleting = false; // 아래에서 state로 관리할거라면 useState로 바꿔도 됨
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  // ✅ 권한 체크 (admin만 접근 가능하게 막고 싶으면 여기서)
+  useEffect(() => {
+    if (!me) return; // 로그인 안 한 케이스는 라우트 가드에서 막는게 보통
+    if (!hasAdminRole(me)) {
+      alert("관리자 권한이 없습니다.");
+      navigate("/", { replace: true });
+    }
+  }, [me, navigate]);
+
+  // ✅ state 없으면 상세를 서버에서 다시 가져오기
   useEffect(() => {
     if (state) {
       setLoading(false);
@@ -42,12 +45,14 @@ export default function UserDetailPage() {
       setError(null);
       try {
         const res = await fetchUserDetail(userId); // {status,message,data}
-        
-        if (res?.status >= 4000) {
+
+        // 백엔드 규약에 맞게 에러 판정(너 프로젝트에 맞춰 조절)
+        if (!res || res?.status >= 4000) {
           setError(res?.message || "회원 상세를 불러오지 못했습니다.");
           setUser(null);
           return;
         }
+
         setUser(res?.data ?? null);
       } catch {
         setError("회원 상세를 불러오지 못했습니다.");
@@ -59,14 +64,20 @@ export default function UserDetailPage() {
 
     run();
   }, [userId, state]);
-  console.log("12312312312312",user);
+
   const isSelf = useMemo(() => {
     const myId = me?.userId;
     if (!myId) return false;
     return String(myId) === String(userId);
   }, [me, userId]);
 
-  const ADMIN_DELETE_READY = true;
+  // ✅ 권한 표시: roleNames/roles 배열 대응
+  const roleText = useMemo(() => {
+    const roles = user?.roleNames || user?.roles || [];
+    if (!Array.isArray(roles)) return String(roles || "-");
+    const roleStrings = roles.map((r) => (typeof r === "string" ? r : r?.name ?? String(r)));
+    return roleStrings.length ? roleStrings.join(", ") : "-";
+  }, [user]);
 
   const onDelete = async () => {
     if (isSelf) {
@@ -74,28 +85,19 @@ export default function UserDetailPage() {
       return;
     }
 
-    if (!ADMIN_DELETE_READY) {
-      alert(
-        "현재 백엔드는 선택한 유저 삭제 API가 없습니다.\n" +
-          "백엔드에 관리자 삭제 API가 생기면 연결할게요:\n" +
-          "DELETE /admin/users/{userId}"
-      );
-      return;
-    }
-
     const ok = window.confirm(`정말로 '${userId}' 회원을 삭제할까요?`);
     if (!ok) return;
 
-    setDeleting(true);
+    setIsDeleting(true);
     try {
-      const res = await deleteUser(userId);
+      const res = await deleteUser(userId); // adminUserApi에서 토큰 헤더 붙어있어야 함
       alert(res?.message || "삭제 완료");
-      navigate("/admin/users");
+      navigate("/admin/users", { replace: true });
     } catch (e) {
       console.error(e);
       alert("삭제에 실패했습니다.");
     } finally {
-      setDeleting(false);
+      setIsDeleting(false);
     }
   };
 
@@ -132,8 +134,7 @@ export default function UserDetailPage() {
           <div>{user?.email ?? "-"}</div>
 
           <div style={{ color: "#666" }}>권한</div>
-          <div>{user?.role ?? "-"}</div>
-
+          <div>{roleText}</div>
         </div>
       </div>
 
@@ -153,20 +154,20 @@ export default function UserDetailPage() {
 
         <button
           onClick={onDelete}
-          disabled={deleting || isSelf}
+          disabled={isDeleting || isSelf}
           title={isSelf ? "본인 계정 삭제는 제한됩니다." : ""}
           style={{
             padding: "10px 14px",
             borderRadius: 10,
             border: "1px solid #ffdddd",
-            background: deleting || isSelf ? "#fff0f0" : "#fff5f5",
-            cursor: deleting || isSelf ? "not-allowed" : "pointer",
+            background: isDeleting || isSelf ? "#fff0f0" : "#fff5f5",
+            cursor: isDeleting || isSelf ? "not-allowed" : "pointer",
             color: "#c92a2a",
             marginLeft: "auto",
-            opacity: deleting || isSelf ? 0.6 : 1,
+            opacity: isDeleting || isSelf ? 0.6 : 1,
           }}
         >
-          {deleting ? "삭제 중..." : "삭제"}
+          {isDeleting ? "삭제 중..." : "삭제"}
         </button>
       </div>
     </div>

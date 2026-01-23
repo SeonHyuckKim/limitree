@@ -20,28 +20,32 @@ export const useCompare = (initialCompare = []) => {
       return;
     }
 
-    setCompareItems((prev) => {
-      if (prev.find((item) => item.id === product.id)) { // find() 로 돌려서 해당 같은 product.id를 찾으면 비교 종료한다. 
-        cogoToast.info('Product already in compare', { position: 'bottom-left' });
-        return prev; // 해당하는 같은 제품이 있을 경우 기존의 cartItems 반환. 
-      }
-      cogoToast.success('Added to compare', { position: 'bottom-left' });
-      return [...prev, product]; // 해당하는 제품이 cartItems에 없는경우 기존 배열에 해당 제품을 추가하여 반환. 
-    });
-  
+    const exist = compareItems.find(item => item.id === product.id);
+    if (exist) {
+      cogoToast.info('Product already in compare', { position: 'bottom-left' });
+      return;
+    }
 
-  const exist = compareItems.find(item =>item.id ===product.id );
-  if (!exist) {
-    const sendData ={
+    // API 호출
+    const sendData = {
       ...product,
-      userId:userId,
-      productId:product.id,
-      compareItemId:null
+      userId: userId,
+      productId: product.id,
+      compareItemId: null
     };
+    console.log('전송할 데이터: ', sendData);
     const responseJsonObject = await compareApi.addToCompareAction(sendData);
-    console.log("CompareAdd: "+responseJsonObject.data);
-  }
-};
+    console.log("CompareAdd: ", responseJsonObject);
+
+    // API 성공 시 compareItemId와 함께 state에 추가
+    if (responseJsonObject.status === 1) {
+      setCompareItems((prev) => [
+        ...prev, 
+        { ...product, compareItemId: responseJsonObject.data }
+      ]);
+      cogoToast.success('Added to compare', { position: 'bottom-left' });
+    }
+  };
 
 //compare 목록 불러오기
 useEffect(()=>{
@@ -72,20 +76,26 @@ useEffect(()=>{
     const productId = typeof product === 'object' ? product.id : product;
     console.log('추출된 productId: ',productId);
 
-    //compareItemId 찾기
-    const targetItem = compareItems.find(item => item.id === productId);
+    // compareItemId 찾기 - 전달된 객체에서 직접 가져오거나 배열에서 찾기
+    let compareId = null;
+    if (typeof product === 'object' && product.compareItemId) {
+      compareId = product.compareItemId;
+    } else {
+      const targetItem = compareItems.find(item => item.id === productId);
       console.log('targetItem:', targetItem);
-    if(!targetItem){
-      console.log('해당 상품을 찾을 수 없습니다.');
-      return;
+      if(!targetItem){
+        console.log('해당 상품을 찾을 수 없습니다.');
+        return;
+      }
+      compareId = targetItem.compareItemId;
     }
-    const compareId = targetItem.compareItemId;
 
-    const responseJsonObject = await compareApi.compareDeleteCompareId(compareId);
     console.log("Delete CompareItemId: ",compareId);
-    
+    const responseJsonObject = await compareApi.compareDeleteCompareId(compareId);
+    console.log("Delete response: ",responseJsonObject);
+
     if(responseJsonObject.status ===1){
-    setCompareItems((prev) => prev.filter((item) => item.id !== productId)); // 삭제할 상품과 다른 상품들을 한해서 새로운 배열 생성. 
+      setCompareItems((prev) => prev.filter((item) => item.id !== productId));
     }
   };
 

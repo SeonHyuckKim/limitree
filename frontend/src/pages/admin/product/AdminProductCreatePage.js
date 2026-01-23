@@ -207,7 +207,7 @@ const AdminProductCreatePage = () => {
     if (!payload.name) return "상품명은 필수입니다.";
     if (payload.price === null || payload.price < 0) return "price는 0 이상의 숫자여야 합니다.";
     if (!payload.image || payload.image.length === 0) return "image는 최소 1개 필요합니다.";
-    if (!payload.variation || payload.variation.length === 0) return "variation(색상)은 최소 1개 필요합니다.";
+    // if (!payload.variation || payload.variation.length === 0) return "variation(색상)은 최소 1개 필요합니다.";
 
     for (const v of payload.variation) {
       if (!v.color) return "variation.color는 필수입니다.";
@@ -233,7 +233,10 @@ console.log("payload :: ", payload);
       // ✅ 네 스프링 컨트롤러 URL로 바꿔줘
           const res =  await fetch(`http://localhost:8080/product/create`, {
     method: "POST",
-    headers: {"Content-Type":"application/json"},
+    headers: {"Content-Type":"application/json",
+              "Authorization": `Bearer ${localStorage.getItem('accessToken')}` // ← JWT 토큰 추가
+    },
+    credentials: 'include',  // 이 요청에 쿠키(세션, refresh Token 등)도 함께 보낼때 사용.
     body: JSON.stringify(payload),
       });
 

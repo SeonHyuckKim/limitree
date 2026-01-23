@@ -83,21 +83,21 @@ public class Product {
     @Column(name = "full_description", length = 3500)
     private String fullDescription;
 
-    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL,orphanRemoval = true)
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ProductVariation> productVariations = new ArrayList<>();
 
     // 카트와 조인 걸음
-    @OneToMany(mappedBy = "product")
+    @OneToMany(mappedBy = "product",cascade = CascadeType.ALL,orphanRemoval = true)
     @JsonIgnore
     private List<Cart> cart = new ArrayList<>();
 
     // Wishlist와 조인 걸음
-    @OneToMany(mappedBy = "product")
+    @OneToMany(mappedBy = "product",cascade = CascadeType.ALL,orphanRemoval = true)
     @JsonIgnore
     private List<Wishlist> wishlist = new ArrayList<>();
 
     // Compare 조인 걸음
-    @OneToMany(mappedBy = "product")
+    @OneToMany(mappedBy = "product",cascade = CascadeType.ALL,orphanRemoval = true)
     @JsonIgnore
     private List<Compare> compare = new ArrayList<>();
 
@@ -105,7 +105,8 @@ public class Product {
     // (추가) category 한글 -> "키"로 변환
     // 1안 시작 버전: DB는 한국어여도, 응답은 키로 내려가게 함
     private String categoryKoToKey(String ko) {
-        if (ko == null) return null;
+        if (ko == null)
+            return null;
 
         return switch (ko.trim()) {
             case "의류" -> "CLOTHES";
@@ -132,57 +133,63 @@ public class Product {
         if (this.category == null || this.category.trim().isEmpty()) {
             return new ArrayList<>();
         }
-        return Arrays.stream(this.category.split(","))
-                .map(String::trim)
-                .filter(s -> !s.isEmpty())
-                .map(this::categoryKoToKey)
-                .collect(Collectors.toList());
+        return Arrays.stream(this.category.split(",")).map(String::trim).filter(s -> !s.isEmpty())
+                .map(this::categoryKoToKey).collect(Collectors.toList());
     }
 
     public ProductDto toDto() {
-        return ProductDto.builder()
-                .id(id)
-                .sku(sku)
-                .name(name)
-                .price(price)
-                .discount(discount)
-                .offerEnd(offerEnd)
-                .isNew(isNew)
-                .rating(rating)
-                .saleCount(saleCount)
+        return ProductDto.builder().id(id).sku(sku).name(name).price(price).discount(discount)
+                .offerEnd(offerEnd).isNew(isNew).rating(rating).saleCount(saleCount)
 
                 // 기존: Arrays.asList(category.split(","))
                 // 변경: 키로 변환해서 내려감
                 .category(toCategoryKeyList())
 
-                .tag(tag != null && !tag.isEmpty() ? Arrays.asList(tag.split(",")) : new ArrayList<>())
+                .tag(tag != null && !tag.isEmpty() ? Arrays.asList(tag.split(","))
+                        : new ArrayList<>())
                 .stock(stock)
-                .image(image != null && !image.isEmpty() ? Arrays.asList(image.split(",")) : new ArrayList<>())
-                .shortDescription(shortDescription)
-                .fullDescription(fullDescription)
-                .variation(productVariations.stream()
-                        .map(pv -> pv.toDto()) // ProductVariation -> Variation(DTO)으로 변환
+                .image(image != null && !image.isEmpty() ? Arrays.asList(image.split(","))
+                        : new ArrayList<>())
+                .shortDescription(shortDescription).fullDescription(fullDescription)
+                .variation(productVariations.stream().map(pv -> pv.toDto()) // ProductVariation ->
+                                                                            // Variation(DTO)으로 변환
                         .collect(Collectors.toList()))
                 .build();
     }
 
+    public void addVariation(ProductVariation pv) {
+        this.productVariations.add(pv);
+        pv.setProduct(this);
+    }
+
     public void update(ProductDto dto) {
-        if (dto.getName() != null) this.name = dto.getName();
-        if (dto.getPrice() != null) this.price = dto.getPrice();
-        if (dto.getDiscount() != null) this.discount = dto.getDiscount();
-        if (dto.getOfferEnd() != null) this.offerEnd = dto.getOfferEnd();
-        if (dto.getIsNew() != null) this.isNew = dto.getIsNew();
-        if (dto.getStock() != null) this.stock = dto.getStock();
-        
+        if (dto.getName() != null)
+            this.name = dto.getName();
+        if (dto.getPrice() != null)
+            this.price = dto.getPrice();
+        if (dto.getDiscount() != null)
+            this.discount = dto.getDiscount();
+        if (dto.getOfferEnd() != null)
+            this.offerEnd = dto.getOfferEnd();
+        if (dto.getIsNew() != null)
+            this.isNew = dto.getIsNew();
+        if (dto.getStock() != null)
+            this.stock = dto.getStock();
+
         // 여기(update)는 “저장” 로직이야.
         // 1안 정석은 DB에도 키를 저장하는 거지만,
         // 지금은 "응답만 키"로 바꾸는 단계이므로 우선 그대로 둬도 됨.
-        if (dto.getCategory() != null) this.category = String.join(",", dto.getCategory());
+        if (dto.getCategory() != null)
+            this.category = String.join(",", dto.getCategory());
 
-        if (dto.getTag() != null) this.tag = String.join(",", dto.getTag());
-        if (dto.getImage() != null) this.image = String.join(",", dto.getImage());
-        if (dto.getShortDescription() != null) this.shortDescription = dto.getShortDescription();
-        if (dto.getFullDescription() != null) this.fullDescription = dto.getFullDescription();
+        if (dto.getTag() != null)
+            this.tag = String.join(",", dto.getTag());
+        if (dto.getImage() != null)
+            this.image = String.join(",", dto.getImage());
+        if (dto.getShortDescription() != null)
+            this.shortDescription = dto.getShortDescription();
+        if (dto.getFullDescription() != null)
+            this.fullDescription = dto.getFullDescription();
 
         if (dto.getVariation() != null) {
             this.productVariations.clear(); // 기존 variation 전체 삭제
@@ -191,17 +198,14 @@ public class Product {
                 pv.setId(null); // 새 엔티티 만들기
                 pv.setProduct(this); // 양방향 연관관계 설정
 
-                if (pv.getProductVariationSizes() == null) {
-                    pv.setProductVariationSizes(new ArrayList<>());
-                }
-                if (varDto.getSize() != null) {
+                if (pv.getProductVariationSizes() != null) {
                     for (Size sizeDto : varDto.getSize()) {
                         ProductVariationSize pvs = sizeDto.toEntity();
                         pvs.setId(null);
                         pvs.setProductVariation(pv); // 양방향 연관관계 설정
-                        pv.getProductVariationSizes().add(pvs);
                     }
                 }
+                
                 this.productVariations.add(pv);
             }
         }

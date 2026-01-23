@@ -43,6 +43,11 @@ const LoginRegister = () => {
       navigate("/");
     }
   };
+  const clientId = process.env.REACT_APP_KAKAO_CLIENT_ID;
+const redirectUri = encodeURIComponent(process.env.REACT_APP_KAKAO_REDIRECT_URI);
+
+const kakaoAuthUrl =
+  `https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=${clientId}&redirect_uri=${redirectUri}`;
 
   return (
     <Fragment>
@@ -101,10 +106,12 @@ const LoginRegister = () => {
                                     {t("auth.forgotPassword")}
                                   </Link>
                                 </div>
-
+                                <div className="button-row">
                                 <button type="submit" disabled={loading}>
-                                  <span>{loading ? t("auth.loggingIn") : t("auth.login")}</span>
+                                  <span>{t("auth.login")}</span>
                                 </button>
+                                <button type="button" className="kakaobutton-login" onClick={() => window.location.href = kakaoAuthUrl}>카카오 로그인</button>
+                                </div>
                               </div>
                             </form>
                           </div>

@@ -1,3 +1,4 @@
+import { authHeaders } from "./authHeader";
 const BACKEND_SERVER='http://localhost:8080';
 
 /* 
@@ -8,6 +9,7 @@ export const productListAction = async () => {
     method: "GET"
 
   });
+  
   return await response.json();
 };
 
@@ -29,7 +31,10 @@ export const addProduct = async (sendJsonObject) => {
 export const updateProduct = async(productId,sendJsonObject)=>{
   const response = await fetch(`${BACKEND_SERVER}/product/update/${productId}`,{
     method:"PUT",
-    headers:{"Content-Type":"application/json"},
+    headers:{"Content-Type":"application/json",
+              "Authorization": `Bearer ${localStorage.getItem('accessToken')}`
+    },
+    credentials: 'include',
     body:JSON.stringify(sendJsonObject)
   });
   return await response.json();
@@ -41,7 +46,11 @@ export const updateProduct = async(productId,sendJsonObject)=>{
 export const deleteProductById=async(productId)=>{
   const response= await fetch(`${BACKEND_SERVER}/product/delete/${productId}`,
     {
-        method:"DELETE"
+        method:"DELETE",
+        headers: {
+      "Authorization": `Bearer ${localStorage.getItem('accessToken')}`
+    },
+    credentials: 'include'
     });
     const responseJsonObject= await response.json();
   return responseJsonObject;
@@ -50,19 +59,23 @@ export const deleteProductById=async(productId)=>{
     상품 전체삭제
   */
   export const deleteAll = async()=>{
-    const response = await fetch(`${BACKEND_SERVER}/admin/product/deleteAll`,{
-      method:"DELETE"
-    });
+  const response = await fetch(`${BACKEND_SERVER}/admin/product/deleteAll`,{
+    method:"DELETE",
+    headers: {
+      "Authorization": `Bearer ${localStorage.getItem('accessToken')}`
+    },
+    credentials: 'include'
+  });
   return await response.json();
-
- }
+}
  
  /*
   상품 ID로 조회
  */
 export const findProductById = async(productId)=>{
   const response =  await fetch(`${BACKEND_SERVER}/product/${productId}`,{
-    method:"GET"
+    method:"GET",
+     headers: authHeaders(),
   });
   return await response.json();
 }

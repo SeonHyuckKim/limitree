@@ -1,9 +1,9 @@
-// src/pages/admin/users/UserListPage.js
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import UserFilters from "../../../components/admin/users/UserFilters";
 import UserTable from "../../../components/admin/users/UserTable";
 import { fetchUsers } from "../../../api/adminUserApi";
+import { getMemberFromCookie, hasAdminRole } from "../../../util/auth";
 
 const UserListPage = () => {
   const navigate = useNavigate();
@@ -18,6 +18,15 @@ const UserListPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  // ✅ admin 권한 체크(프론트 가드)
+  useEffect(() => {
+    const me = getMemberFromCookie();
+    if (!me || !hasAdminRole(me)) {
+      alert("관리자 권한이 없습니다.");
+      navigate("/", { replace: true });
+    }
+  }, [navigate]);
+
   useEffect(() => setPage(1), [keyword]);
 
   useEffect(() => {
@@ -29,6 +38,7 @@ const UserListPage = () => {
         setUsers(res?.data?.content ?? []);
         setTotal(res?.data?.totalElements ?? 0);
       } catch (e) {
+         console.log("fetchUsers error:", e);
         setError("회원 목록을 불러오지 못했습니다.");
         setUsers([]);
         setTotal(0);

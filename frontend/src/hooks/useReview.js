@@ -33,7 +33,7 @@ export const useReview = (product) => {
         const data = await reviewApi.reviewListByProductAction(productId);
         setReviews(Array.isArray(data) ? data : []);
       } catch (error) {
-        console.error("리뷰 조회 실패", error);
+         setReviews([]);
       } finally {
         setLoading(false);
       }

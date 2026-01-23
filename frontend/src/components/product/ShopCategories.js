@@ -2,14 +2,12 @@ import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import { setActiveSort } from "../../helpers/product";
 
-const ShopCategories = ({ categories, getSortParams }) => {
-  const { t } = useTranslation();
+const ShopCategories = ({ categories, getSortParams, selectedCategory }) => {
+  const { t, i18n } = useTranslation();
 
-  const labelOf = (categoryKey) => {
-    const k = `shopCategory.${categoryKey}`;
-    const translated = t(k);
-    // 번역 없으면 키 대신 원본값 표시
-    return translated === k ? categoryKey : translated;
+  const labelOf = (categoryValue) => {
+    if (i18n.language?.startsWith("ko")) return categoryValue;
+    return t(categoryValue, { defaultValue: categoryValue });
   };
 
   return (
@@ -21,6 +19,7 @@ const ShopCategories = ({ categories, getSortParams }) => {
             <li>
               <div className="sidebar-widget-list-left">
                 <button
+                  className={!selectedCategory ? "active" : ""} // ✅ (추가) 전체면 active
                   onClick={(e) => {
                     getSortParams("category", "");
                     setActiveSort(e);
@@ -35,8 +34,8 @@ const ShopCategories = ({ categories, getSortParams }) => {
               <li key={key}>
                 <div className="sidebar-widget-list-left">
                   <button
+                    className={selectedCategory === category ? "active" : ""} // ✅ (추가) 선택된 버튼 active
                     onClick={(e) => {
-                      // 필터 값은 키(CLOTHES 등) 그대로
                       getSortParams("category", category);
                       setActiveSort(e);
                     }}
@@ -58,6 +57,7 @@ const ShopCategories = ({ categories, getSortParams }) => {
 ShopCategories.propTypes = {
   categories: PropTypes.array,
   getSortParams: PropTypes.func,
+  selectedCategory: PropTypes.string // ✅ (추가)
 };
 
 export default ShopCategories;

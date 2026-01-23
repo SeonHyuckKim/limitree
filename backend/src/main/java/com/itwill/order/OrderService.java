@@ -14,28 +14,30 @@ import jakarta.transaction.Transactional;
 @Transactional
 public interface OrderService {
 
-    
-     //주문 생성
-     
+    // 주문 생성
+
     OrderDto createOrder(OrderDto orderDto) throws Exception;
 
-    
-    //주문 ID로 조회
-     
+    // 주문 ID로 조회
+
     OrderDto getOrderById(Long orderId) throws Exception;
 
-    
-     //전체 주문 목록 조회
-     
+    // 전체 주문 목록 조회
+
     List<OrderDto> getAllOrders() throws Exception;
 
-    
-     //주문 상태 업데이트
-     
+    // 주문 상태 업데이트
+
     OrderDto updateOrderStatus(Long orderId, String orderStatus) throws Exception;
 
-    
-     //주문 삭제
-     
+    // 주문 삭제
+
     int deleteOrder(Long orderId) throws Exception;
+
+    int deleteAllOrders() throws Exception;
+
+    // ✅ 내 주문 목록 조회 (JWT 기반)
+    OrderDto createOrder(OrderDto orderDto, String userId) throws Exception; // 추가
+List<OrderDto> getMyOrders(String userId) throws Exception;             // 추가
+
 }

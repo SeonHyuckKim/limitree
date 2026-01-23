@@ -35,7 +35,8 @@ import lombok.ToString;
 public class ProductVariation {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "product_variation_seq")
-    @SequenceGenerator(name = "product_variation_seq", sequenceName = "PRODUCT_VARIATION_SEQ", allocationSize = 1)
+    @SequenceGenerator(name = "product_variation_seq", sequenceName = "PRODUCT_VARIATION_SEQ",
+            allocationSize = 1)
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -45,20 +46,18 @@ public class ProductVariation {
     private String image;
 
 
-    @OneToMany(mappedBy = "productVariation",cascade = CascadeType.ALL,orphanRemoval = true)
+    @OneToMany(mappedBy = "productVariation", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ProductVariationSize> productVariationSizes = new ArrayList<>();
 
+    public void addSize(ProductVariationSize pvs) {
+        this.productVariationSizes.add(pvs);
+        pvs.setProductVariation(this);
+    }
 
 
-
-    public Variation toDto(){
-        return Variation.builder()
-                        .id(id)
-                        .color(color)
-                        .image(image)
-                        .size(productVariationSizes.stream()
-                              .map(pvs->pvs.toDto())
-                              .collect(Collectors.toList()))           
-                        .build();
+    public Variation toDto() {
+        return Variation.builder().id(id).color(color).image(image).size(
+                productVariationSizes.stream().map(pvs -> pvs.toDto()).collect(Collectors.toList()))
+                .build();
     }
 }

@@ -5,7 +5,6 @@ import com.itwill.review.dto.ReviewDto;
 import com.itwill.user.controller.Response;
 import com.itwill.user.controller.ResponseMessage;
 import com.itwill.user.controller.ResponseStatusCode;
-import com.itwill.user.controller.interceptor.LoginCheck;
 
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpSession;
@@ -68,7 +67,6 @@ public class ReviewController {
     }
 
     @Operation(summary = "리뷰 삭제")
-    @LoginCheck
     @DeleteMapping("/admin/{reviewId}")
     public ResponseEntity<Response> admin_reviews_remove_action(@PathVariable("reviewId") Long reviewId,
             HttpSession session)
